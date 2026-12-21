@@ -292,3 +292,52 @@
 .app-layout .tx.still .dot { animation-play-state: paused; }
 .app-layout .tx-s a { display: inline-flex; align-items: center; min-height: 44px; margin-left: auto; }
 .app-layout .tx-s code { white-space: nowrap; }
+
+.app-layout .trip-state .sq { display: inline-block; width: 8px; height: 8px; border-radius: 2px; background: var(--y); margin-right: 8px; vertical-align: 1px; }
+.app-layout .trip-state .sq.done { background: var(--back); }
+.app-layout .trip-state .sq.no { background: var(--ink3); }
+.app-layout .trip-link { display: inline-flex; flex-direction: column; justify-content: center; min-height: 44px; }
+.app-layout .quote-input { max-width: 280px; }
+.app-layout .inline-button { min-height: 44px; color: var(--ink2); text-decoration: underline; text-underline-offset: 3px; }
+.app-layout .custom-times { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.app-layout .custom-times label { flex-direction: column; gap: 8px; }
+.app-layout .custom-times label:last-child { grid-column: 1 / -1; }
+.app-layout .create-submit { min-width: 220px; }
+.app-layout .lad.best .bar i { background: var(--y); }
+.app-layout .crumb a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; }
+.app-layout .rider-address { display: block; min-height: 44px; margin-top: -7px; margin-bottom: -12px; text-align: left; }
+.app-layout .rider-address:hover small { color: var(--ink); }
+.app-layout .refund-preview { display: block; font-family: var(--mono); }
+.app-layout .close-button { margin-top: 16px; }
+.app-layout .settlement-status { margin: 0 0 12px; }
+.app-layout .recon-bar > * { transform: scaleX(0); transform-origin: left; transition: transform 1.1s var(--out); }
+.app-layout .recon.in .recon-bar > * { transform: none; }
+.app-layout .recon-bar u { transition-delay: .15s; }
+.app-layout .claim-ops { display: flex; align-items: center; justify-content: end; flex-wrap: wrap; }
+.app-layout .claim-ops a, .app-layout .linkish { display: inline-flex; align-items: center; min-height: 44px; }
+.app-layout .claim-ops a { font-size: 12px; }
+.app-layout .claim-error { padding-top: 0; }
+.app-layout .event-table .ext, .app-layout .event-table summary { min-height: 44px; align-content: center; }
+.app-layout .event-table summary { cursor: pointer; }
+.app-layout .event-table dl { margin: 0; font-size: 13px; }
+.app-layout .event-table dd { margin: 0 0 6px; overflow-wrap: anywhere; }
+.app-layout .tbl tr.fresh td { position: relative; }
+.app-layout .tbl tr.fresh td::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: var(--y); animation: pledge-flash 2.2s var(--out) both; }
+@keyframes pledge-flash { from { opacity: .12; } to { opacity: 0; } }
+@media (max-width: 640px) {
+  .app-layout .claims { table-layout: auto; }
+  .app-layout .claims :is(th, td) { padding-right: 5px; overflow-wrap: anywhere; }
+  .app-layout .claims .who { gap: 5px; }
+  .app-layout .claims .who .idn { display: none; }
+  .app-layout .claims .linkish { margin-left: 0; }
+  .app-layout .claims .btn { padding-inline: 8px; }
+  .app-layout .claim-ops { flex-direction: column; align-items: flex-end; }
+  .app-layout .claim-ops .claimed { justify-content: end; flex-wrap: wrap; gap: 2px; }
+  .app-layout .event-table .ev { overflow-wrap: anywhere; font-size: 12px; }
+  .app-layout .event-table .ext { gap: 3px; }
+  .app-layout .event-table .ext .ico { display: none; }
+  .app-layout .tx-s { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-layout .recon-bar > * { transform: none; }
+}

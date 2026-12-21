@@ -26,7 +26,8 @@ export type Signer = {
   address: string;
   sign: (tx: Transaction) => Promise<Transaction>;
 };
-export type TransactionNotice = (hash: string | null, label: string) => void;
+export type TransactionProgress = { phase: "signing" | "submitted" | "confirmed"; ledger?: number };
+export type TransactionNotice = (hash: string | null, label: string, progress?: TransactionProgress) => void;
 
 let checkedNetwork: Promise<void> | undefined;
 export function checkNetwork(): Promise<void> {
@@ -104,12 +105,13 @@ async function submit(
   const resourceFee = simulation.transactionData.build().resourceFee;
   simulation.transactionData.setResourceFee(resourceFee + 50_000n);
   const prepared = rpc.assembleTransaction(unsigned, simulation).build();
+  onNotice?.(null, label, { phase: "signing" });
   const signed = await signer.sign(prepared);
   const sent = await server.sendTransaction(signed);
   if (sent.status !== "PENDING" && sent.status !== "DUPLICATE") {
     throw new Error(`Testnet did not accept the transaction (${sent.status}).`);
   }
-  onNotice?.(sent.hash, label);
+  onNotice?.(sent.hash, label, { phase: "submitted" });
   const result = await server.pollTransaction(sent.hash, { attempts: 32, sleepStrategy: () => 1_500 });
   if (result.status === rpc.Api.GetTransactionStatus.FAILED) {
     const diagnostics = result.diagnosticEventsXdr ?? [];
@@ -134,6 +136,7 @@ async function submit(
       ? "Testnet has not confirmed the transaction yet. Check its receipt before retrying."
       : "Testnet rejected the transaction. Check its receipt for details.");
   }
+  onNotice?.(sent.hash, label, { phase: "confirmed", ledger: result.ledger });
   return result.returnValue;
 }
 

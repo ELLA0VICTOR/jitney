@@ -1,125 +1,39 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { countdown, jny, short } from "./format";
-import {
-  displayError, explorer, getTrip, jitneyId, tokenId,
-  type TransactionNotice, type TripSnapshot,
-} from "./network";
-import { demoNames, useWallets } from "./wallets";
-
-export function BusMark() {
-  return <svg width="26" height="24" viewBox="0 0 26 24" fill="none" aria-hidden="true">
-    <path d="M4 17V6l2-3h14l2 3v11H4Zm0-9h18M8 17v3m10-3v3M7 13h3m6 0h3" stroke="currentColor" strokeWidth="1.3" />
-  </svg>;
-}
-
-export function Copy({ value, label, abbreviated = false }: { value: string; label: string; abbreviated?: boolean }) {
-  const [feedback, setFeedback] = useState("");
-  const timeout = useRef<number>(0);
-  useEffect(() => () => window.clearTimeout(timeout.current), []);
-  return <button type="button" className="copy mono" title={value} aria-label={`Copy ${label}`} onClick={async () => {
-    try {
-      await navigator.clipboard.writeText(value);
-      setFeedback("Copied");
-    } catch {
-      setFeedback("Copy failed");
-    }
-    window.clearTimeout(timeout.current);
-    timeout.current = window.setTimeout(() => setFeedback(""), 1_600);
-  }}>
-    <span>{abbreviated ? short(value) : value}</span>
-    <span className="copy-feedback" aria-live="polite">{feedback || "Copy"}</span>
-  </button>;
-}
+import { Button, TxSteps, type TxStep } from "./components";
+import { Icon } from "./icon";
+import { countdown, contractErrorCode } from "./format";
+import { displayError, getTrip, TransactionError, type TransactionNotice, type TripSnapshot } from "./network";
 
 export function ErrorLine({ error, retry }: { error: string; retry?: () => void }) {
-  return <div className="error-line" role="alert">
-    <span>{error}</span>
-    {retry && <button type="button" className="text-link" onClick={retry}>Retry</button>}
+  return <div className="err" role="alert"><Icon name="x" /><span>{error}</span>{retry && <Button small tone="g" onClick={retry}>Retry</Button>}</div>;
+}
+
+export function Crumb({ children }: { children: ReactNode }) {
+  return <div className="crumb"><Link to="/">Jitney</Link><span aria-hidden="true">/</span>{children}</div>;
+}
+
+export function PageHead({ title, children, actions }: { title: string; children?: ReactNode; actions?: ReactNode }) {
+  return <div className="head"><div><h1 className="h1">{title}</h1>{children && <div className="status">{children}</div>}</div>
+    {actions && <div className="head-a">{actions}</div>}
   </div>;
 }
 
-export function Header() {
-  const wallets = useWallets();
-  const [connecting, setConnecting] = useState(false);
-  const [error, setError] = useState("");
-  async function connect() {
-    setConnecting(true);
-    setError("");
-    try {
-      await wallets.connect();
-    } catch (cause) {
-      setError(displayError(cause));
-    } finally {
-      setConnecting(false);
-    }
-  }
-  return <header className="header">
-    <div className="shell nav-row">
-      <Link to="/" className="brand"><BusMark /> Jitney</Link>
-      <nav aria-label="Main navigation">
-        <Link to="/new">Start a trip</Link>
-        <Link to="/about">About</Link>
-      </nav>
-      <div className="wallet-control">
-        <label className="sr-only" htmlFor="active-wallet">Active wallet</label>
-        <select id="active-wallet" value={wallets.active} onChange={(event) => {
-          setError("");
-          wallets.select(event.target.value as Parameters<typeof wallets.select>[0]);
-        }}>
-          {demoNames.map((name) => <option key={name}>{name}</option>)}
-          {wallets.connected && <option>Connected wallet</option>}
-        </select>
-        <button className="text-link" type="button" onClick={() => void connect()} disabled={connecting}>
-          {connecting ? "Connecting…" : "Connect wallet"}
-        </button>
-      </div>
-    </div>
-    <div className="shell wallet-note">
-      <span>{wallets.active === "Connected wallet" ? "Connected wallet, Testnet only" : "Demo wallet in this browser, Testnet only"}</span>
-      <span className="mono">{short(wallets.address)}</span>
-    </div>
-    {error && <div className="shell"><ErrorLine error={error} retry={() => void connect()} /></div>}
-  </header>;
+export function State({ children, tone = "open" }: { children: ReactNode; tone?: "open" | "done" | "no" }) {
+  return <span className="trip-state"><i className={"sq " + tone} />{children}</span>;
 }
 
-export function Footer() {
-  return <footer className="shell footer">
-    <div className="footer-links">
-      <span className="mono">Stellar Testnet</span>
-      <a href="https://github.com/ELLA0VICTOR/jitney">GitHub</a>
-      <Link to="/about">Limits and demo wallets</Link>
-    </div>
-    <dl className="contract-list">
-      <div><dt>Jitney contract</dt><dd><Copy value={jitneyId} label="Jitney contract ID" /></dd></div>
-      <div><dt>JNY token</dt><dd><Copy value={tokenId} label="JNY token contract ID" /></dd></div>
-    </dl>
-  </footer>;
-}
-
-export function SeatPlan({ capacity, seated, waiting }: { capacity: number; seated: number; waiting: number }) {
-  return <div className="seat-plan" role="img" aria-label={`${seated} of ${capacity} seats filled, ${waiting} waiting`}>
-    <div className="vehicle">
-      <div className="windshield" aria-hidden="true"><span /><span /></div>
-      <div className="seat-grid" aria-hidden="true">
-        {Array.from({ length: capacity }, (_, i) => <span key={i} className={`seat${i < seated ? " is-seated" : ""}`}>{i + 1}</span>)}
-      </div>
-      <div className="tail" aria-hidden="true"><span /><span /></div>
-    </div>
-    <div className="waitlist" aria-hidden="true">
-      <span>Waitlist</span>
-      {waiting > 0 ? <div className="waiting-seats">
-        {Array.from({ length: waiting }, (_, index) => <span key={index} className="seat wait-seat" />)}
-      </div> : <span className="mono">0</span>}
-    </div>
+export function AmountInput({ id, value, label, onChange, onStep, stepLabels, suffix, required }: {
+  id: string; value: string; label: string; onChange: (value: string) => void; onStep: (delta: number) => void;
+  stepLabels: [string, string]; suffix?: string; required?: boolean;
+}) {
+  return <div className="amt">
+    <button type="button" aria-label={stepLabels[0]} onClick={() => onStep(-1)}><Icon name="minus" /></button>
+    <input id={id} value={value} onChange={(event) => onChange(event.target.value)} inputMode={suffix ? "decimal" : "numeric"}
+      autoComplete="off" aria-label={label} required={required} />
+    {suffix && <span className="u">{suffix}</span>}
+    <button type="button" aria-label={stepLabels[1]} onClick={() => onStep(1)}><Icon name="plus" /></button>
   </div>;
-}
-
-export function UnlockHint({ snapshot }: { snapshot: TripSnapshot }) {
-  const { unlock_cap: cap, unlock_seated: seats } = snapshot.preview;
-  return <p className="hint">{cap != null
-    ? <>One more rider who can pay up to <span className="mono">{jny(cap)}</span> seats <span className="mono">{seats}</span> at up to <span className="mono">{jny(cap)}</span> each.</>
-    : "No single pledge can add a seat right now."}</p>;
 }
 
 export function useTrip(id: bigint | undefined) {
@@ -173,7 +87,8 @@ type Action = (notice: TransactionNotice) => Promise<void>;
 export function useAction() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [notice, setNotice] = useState<{ label: string; hash: string | null }>();
+  const [errorCode, setErrorCode] = useState<number>();
+  const [steps, setSteps] = useState<TxStep[]>([]);
   const previous = useRef<{ work: Action; lock?: number }>(undefined);
   const active = useRef(false);
 
@@ -183,10 +98,18 @@ export function useAction() {
     previous.current = { work, lock };
     setBusy(true);
     setError("");
-    setNotice(undefined);
+    setErrorCode(undefined);
+    setSteps([]);
     try {
-      await work((hash, label) => setNotice({ label, hash }));
+      await work((hash, label, progress) => {
+        setSteps((current) => {
+          const step: TxStep = { label, hash: hash ?? undefined, phase: progress?.phase ?? "ready", ledger: progress?.ledger };
+          const index = current.findIndex((entry) => entry.label === label);
+          return index < 0 ? [...current, step] : current.map((entry, i) => i === index ? step : entry);
+        });
+      });
     } catch (cause) {
+      setErrorCode(cause instanceof TransactionError ? cause.code : contractErrorCode(cause));
       setError(displayError(cause, lock));
     } finally {
       active.current = false;
@@ -198,27 +121,14 @@ export function useAction() {
     const last = previous.current;
     if (last) void run(last.work, last.lock);
   }
-  return { busy, notice, error, run, retry };
+  return { busy, error, errorCode, steps, run, retry };
 }
 
-export function ActionStatus({ action }: { action: ReturnType<typeof useAction> }) {
+export function ActionStatus({ action, showError = true }: { action: ReturnType<typeof useAction>; showError?: boolean }) {
   return <>
-    {action.notice && <p className="transaction-status" aria-live="polite">
-      <span>{action.busy ? `${action.notice.label}…` : action.error ? action.notice.label : "Confirmed on Testnet"}</span>
-      {action.notice.hash && <a className="mono" href={`${explorer}/tx/${action.notice.hash}`} target="_blank" rel="noreferrer">
-        {short(action.notice.hash, 9, 7)}
-      </a>}
-    </p>}
-    {action.error && <ErrorLine error={action.error} retry={action.retry} />}
+    <TxSteps steps={action.steps} busy={action.busy} />
+    {showError && action.error && <ErrorLine error={action.error} retry={action.errorCode ? undefined : action.retry} />}
   </>;
-}
-
-export function Facts({ children }: { children: ReactNode }) {
-  return <dl className="facts">{children}</dl>;
-}
-
-export function Fact({ label, children }: { label: string; children: ReactNode }) {
-  return <div><dt>{label}</dt><dd className="mono">{children}</dd></div>;
 }
 
 export function parseTripId(input: string | undefined): bigint | undefined {

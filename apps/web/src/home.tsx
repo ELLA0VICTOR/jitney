@@ -1,20 +1,42 @@
-import { useRef } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { jny } from "./format";
-import { deployment, getTrip, ledgerNow, tokenId, writeTrip } from "./network";
-import { ActionStatus, ErrorLine, Fact, Facts, SeatPlan, TimeRemaining, UnlockHint, parseTripId, useAction, useTrip } from "./ui";
+import { useEffect, useRef } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Button, TxSteps, amount } from "./components";
+import { seedOpen, seedSettled, exampleUnfunded } from "./demo-trips";
+import { Icon } from "./icon";
+import { getTrip, ledgerNow, tokenId, writeTrip } from "./network";
+import { ErrorLine, PageHead, State, parseTripId, useAction, useTrip } from "./ui";
 import { useWallets, type DemoName } from "./wallets";
 
 const replayRiders = ["Rider 1", "Rider 2", "Rider 3", "Rider 4", "Rider 5"] satisfies DemoName[];
 const replayCaps = [200_000_000n, 200_000_000n, 200_000_000n, 120_000_000n];
+const createLabel = "Create trip, quote 60, 5 seats";
+const joinLabels = replayCaps.map((cap, index) => `Rider ${index + 1} locks ${amount(cap)}`);
+const seeded = [seedOpen, seedSettled, exampleUnfunded].filter((id) => id !== undefined);
+
+function SeededTrip({ id }: { id: string }) {
+  const { snapshot, error, refresh } = useTrip(parseTripId(id));
+  if (!snapshot) return <tr><td colSpan={4}>{error
+    ? <ErrorLine error={error} retry={() => void refresh()} />
+    : <span role="status">Reading trip #{id} from Testnet…</span>}</td></tr>;
+
+  const { trip, preview } = snapshot;
+  const closed = trip.status.tag === "Closed";
+  return <tr>
+    <td><Link className="trip-link" to={`/t/${id}`}><b>{trip.title || "Shared booking"}</b><small>Trip {id}, quote {amount(trip.quote)}</small></Link></td>
+    <td className="r num">{closed ? trip.seated : preview.seated_if_closed_now} / {trip.capacity}</td>
+    <td className="r num hide-s">{preview.seated_if_closed_now ? amount(preview.max_share_if_closed_now) : "–"}</td>
+    <td className="r"><State tone={closed ? trip.seated ? "done" : "no" : "open"}>{closed ? trip.seated ? "Settled" : "Not funded" : "Open"}</State></td>
+  </tr>;
+}
 
 export function Home() {
   const wallets = useWallets();
   const navigate = useNavigate();
+  const { search, key } = useLocation();
   const action = useAction();
   const progress = useRef<bigint>(undefined);
-  const id = parseTripId(deployment.seeded?.open);
-  const { snapshot, error, refresh, timestamp } = useTrip(id);
+  const started = useRef("");
+  const replayRef = useRef<() => void>(undefined);
 
   function replay() {
     void action.run(async (notice) => {
@@ -28,7 +50,7 @@ export function Home() {
         progress.current = BigInt(await writeTrip(organizer, "create_trip", {
           organizer: organizer.address, operator, token: tokenId, quote: 600_000_000n, capacity: 5,
           lock_time: BigInt(now + 180), deadline: BigInt(now + 240), title: "The fifth rider",
-        }, "Creating a fresh trip", notice));
+        }, createLabel, notice));
       }
       const trip_id = progress.current;
       const { trip, pledges } = await getTrip(trip_id);
@@ -39,60 +61,39 @@ export function Home() {
       for (const [index, cap] of replayCaps.entries()) {
         const rider = riders[index];
         if (pledges.some((pledge) => pledge.active && pledge.rider === rider.address)) continue;
-        await writeTrip(rider, "join", { trip_id, rider: rider.address, cap },
-          `Pledging as Rider ${index + 1} of 4`, notice);
+        await writeTrip(rider, "join", { trip_id, rider: rider.address, cap }, joinLabels[index], notice);
       }
       progress.current = undefined;
       wallets.select("Rider 5");
-      navigate(`/t/${trip_id}?cap=12`);
+      navigate(`/t/${trip_id}?cap=12`, { replace: true });
     });
   }
+  replayRef.current = replay;
 
-  return <>
-    <section className="hero">
-      <div className="hero-story">
-        <h1>Share the fare.</h1>
-        <p>Everyone sets a maximum. Jitney seats the biggest group that can split the quote. Riders claim the difference.</p>
-        <div className="actions">
-          <button className="button primary" type="button" onClick={replay} disabled={action.busy}>
-            {action.busy ? "Preparing replay…" : "Replay the fifth rider"}
-          </button>
-          <Link to="/new" className="button secondary">Start a trip</Link>
-        </div>
-        <ActionStatus action={action} />
+  useEffect(() => {
+    if (new URLSearchParams(search).get("replay") !== "1" || started.current === key) return;
+    started.current = key;
+    replayRef.current?.();
+  }, [search, key]);
+
+  const steps = [createLabel, ...joinLabels].map((label) => action.steps.find((step) => step.label === label) ?? { label, phase: "ready" as const });
+  const preparing = action.busy && action.steps.length === 1 && action.steps[0].label === "Preparing demo wallets";
+  return <section className="view on" aria-label="Trips">
+    <PageHead title="Trips" actions={<Button to="/new" small>Start a trip<Icon name="arrow" /></Button>}>
+      <span>{wallets.active === "Connected wallet" ? "Connected wallet on Stellar Testnet." : "Signed in with demo wallets made in this browser."}</span>
+    </PageHead>
+    <div className="replay">
+      <div>
+        <h2>Replay the fifth rider</h2>
+        <p>Makes a fresh trip with your demo wallets, locks 20, 20, 20 and 12 from Riders 1 to 4, then hands you Rider 5 with 12 ready to lock. Every step is a real Testnet transaction.</p>
+        <Button onClick={replay} disabled={action.busy}>{preparing ? "Preparing demo wallets…" : action.busy ? "Replaying the fifth rider…" : "Replay the fifth rider"}<Icon name="arrow" /></Button>
+        {action.error && <ErrorLine error={action.error} retry={action.retry} />}
       </div>
-      <div className="hero-trip">
-        <div className="trip-card-top"><span>Live demo trip</span>
-          {snapshot && <span className="mono">#{snapshot.trip.id.toString()}</span>}
-        </div>
-        {snapshot ? <>
-          <div className="card-title">
-            <h2>{snapshot.trip.title}</h2>
-            <Link className="text-link" to={`/t/${snapshot.trip.id}`}>Open trip →</Link>
-          </div>
-          <SeatPlan capacity={snapshot.trip.capacity} seated={snapshot.preview.seated_if_closed_now}
-            waiting={snapshot.preview.active_pledges - snapshot.preview.seated_if_closed_now} />
-          <Facts>
-            <Fact label="Seats filled">{snapshot.preview.seated_if_closed_now} / {snapshot.trip.capacity}</Fact>
-            <Fact label="Per seat right now">{snapshot.preview.seated_if_closed_now ? jny(snapshot.preview.max_share_if_closed_now) : "Pending"}</Fact>
-            <Fact label="Join closes in"><TimeRemaining deadline={snapshot.trip.lock_time} now={timestamp} /></Fact>
-          </Facts>
-          <UnlockHint snapshot={snapshot} />
-        </> : error ? <ErrorLine error={error} retry={() => void refresh()} /> :
-          <p className="quiet">{id ? "Reading the trip from Testnet…" : "Replay to open a fresh Testnet trip."}</p>}
-      </div>
-    </section>
-    <section className="how">
-      <div className="section-title">
-        <h2>How it works</h2>
-        {deployment.seeded?.settled && <Link className="text-link" to={`/t/${deployment.seeded.settled}`}>View a settled trip →</Link>}
-      </div>
-      <ol>
-        <li><span className="mono">01</span> An organizer posts the operator’s fixed quote.</li>
-        <li><span className="mono">02</span> Riders lock the most they’re willing to pay.</li>
-        <li><span className="mono">03</span> At the deadline, anyone can close the trip.</li>
-        <li><span className="mono">04</span> The operator gets paid if the trip funds. Riders claim the remainder.</li>
-      </ol>
-    </section>
-  </>;
+      <TxSteps steps={steps} busy={action.busy} />
+    </div>
+    <div className="sec-t"><h2>Live on Testnet</h2><span>Demo trips from the deployed contract.</span></div>
+    <table className="tbl trips"><thead><tr><th>Trip</th><th className="r">Seated</th><th className="r hide-s">Per seat</th><th className="r">State</th></tr></thead>
+      <tbody>{seeded.map((id) => <SeededTrip key={id} id={id} />)}</tbody>
+    </table>
+  </section>;
 }
