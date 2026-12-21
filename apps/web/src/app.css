@@ -310,3 +310,15 @@
   .app-layout .receipt-table .ext .ico { display: none; }
   .app-layout .receipt-table .m { font-size: 12px; }
 }
+.app-layout .crumbs a, .app-layout .quick button, .app-layout .kv button { min-width: 44px; }
+.app-layout .kv button { justify-content: flex-end; }
+.app-layout .btn-y:focus-visible { outline-color: var(--ink); outline-offset: 2px; }
+.app-layout .tcard.try .btn:focus-visible { outline-color: var(--yink); outline-offset: 3px; }
+.app-layout :is(.stat b, .tfoot span, .seats-k span, .kv b, .out, .quick button) { overflow-wrap: anywhere; }
+.app-layout .act .btn-w { height: auto; min-height: 50px; padding-block: 8px; white-space: normal; overflow-wrap: anywhere; }
+.app-layout .quick button { height: auto; max-width: 100%; }
+@media (max-width: 640px) {
+  .app-layout .net { flex: none; }
+  .app-layout .wal-btn { max-width: 100%; }
+  .app-layout .wal-btn b { overflow: hidden; text-overflow: ellipsis; }
+}
