@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, Outlet, useLocation, useParams } from "react-router-dom";
+import { Link, Outlet, useLocation, useMatch } from "react-router-dom";
 import { Button, Identicon, Toast } from "./components";
 import { jny, short } from "./format";
 import { Icon } from "./icon";
-import { checkNetwork, displayError, getTokenBalance, server } from "./network";
-import { seedOpen, seedSettled, exampleUnfunded } from "./demo-trips";
+import { checkNetwork, displayError, fundToken, getTokenBalance, server } from "./network";
+import { seedOpen, seedSettled } from "./demo-trips";
+import { AppDataProvider, useAppData } from "./app-data";
+import { ErrorLine, useAction } from "./ui";
+import type { IconName } from "./icon";
 import { demoNames, useWallets } from "./wallets";
 import "./app.css";
 
@@ -134,7 +137,7 @@ function WalletMenu() {
     <div className={`menu${open ? " open" : ""}`} id="wallet-switcher" aria-label="Wallets" inert={!open}>
       <div className="menu-h">Demo wallets made in this browser. Testnet only, funded by friendbot and the JNY faucet.</div>
       {demoNames.map((name) => <button type="button" className="mi" aria-pressed={wallets.active === name} key={name} onClick={() => choose(name)}>
-        <Identicon seed={wallets.demoAddress(name)} /><b>{name}</b>{open && <DemoBalance address={wallets.demoAddress(name)} />}
+        <Identicon seed={wallets.demoAddress(name)} /><b>{name}</b>{open && <DemoBalance address={wallets.demoAddress(name)} />}<Icon name="check" className={wallets.active === name ? "ck selected" : "ck"} />
       </button>)}
       {wallets.connected && <button type="button" className="mi" aria-pressed={wallets.active === "Connected wallet"} onClick={() => choose("Connected wallet")}>
         <Icon name="wallet" /><b>Connected wallet</b>
@@ -154,36 +157,90 @@ function WalletMenu() {
   </div>;
 }
 
-export function AppShell() {
+
+function LedgerBox() {
   const ledger = useLatestLedger();
+  return <div className="net"><i />Stellar Testnet<b>ledger <span aria-label="Latest ledger">{ledger?.toLocaleString("en-US") ?? "?"}</span></b></div>;
+}
+
+function WalletCard() {
+  const wallets = useWallets();
+  const data = useAppData();
+  const action = useAction();
+  const phase = action.steps.at(-1)?.phase;
+  const busyLabel = phase === "signing" ? "Confirm in your wallet..." : "Getting test JNY...";
+
+  return <>
+    <div className="side-lbl">Your wallet</div>
+    <section className="wcard" aria-label="Your wallet totals">
+      <div className="top">
+        <Identicon seed={wallets.address} /><div><b>{wallets.active}</b><small title={wallets.address}>{short(wallets.address)}</small></div>
+      </div>
+      <div className="wrow"><span>Balance</span><b>{data.balance === undefined ? "?" : jny(data.balance)}</b></div>
+      <div className="wrow"><span>Locked in trips</span><b>{data.totalsReady ? jny(data.locked) : "?"}</b></div>
+      <div className="wrow"><span>Ready to claim</span><b>{data.totalsReady ? jny(data.ready) : "?"}</b></div>
+      <Button tone="g" small wide disabled={action.busy} onClick={() => void action.run(async (notice) => {
+        const signer = await wallets.activeSigner(notice);
+        await fundToken(signer, notice);
+        data.refresh();
+      })}><Icon name="drop" />{action.busy ? busyLabel : "Get test JNY"}</Button>
+      {action.error && <ErrorLine error={action.error} />}
+    </section>
+  </>;
+}
+
+type NavItem = { name: string; mobile?: string; icon: IconName; to: string; active: boolean };
+
+function AppNavigation({ items, mobile = false, count }: { items: NavItem[]; mobile?: boolean; count: number }) {
+  return <nav className={mobile ? "tabbar" : "nav"} aria-label="App navigation">
+    {items.map((item) => <Link to={item.to} key={item.name} aria-current={item.active ? "page" : undefined}>
+      <Icon name={item.icon} />{mobile ? item.mobile || item.name : item.name}
+      {!mobile && item.name === "Trips" && <span className="cnt">{count}</span>}
+    </Link>)}
+  </nav>;
+}
+
+function Shell() {
   const { pathname } = useLocation();
-  const { id } = useParams();
-  const live = seedOpen ? `/t/${seedOpen}` : undefined;
-  const settled = seedSettled ? `/t/${seedSettled}` : undefined;
-  const receiptTrip = id ?? seedOpen ?? seedSettled;
-  const tabs = [
-    ["Trips", "/app"], ["Start a trip", "/new"], ["Live trip", live],
-    ["Settled", settled], ["Receipts", receiptTrip ? `/t/${receiptTrip}/receipts` : undefined], ["About", "/about"],
+  const id = useMatch("/t/:id/*")?.params.id;
+  const isReceipts = pathname.endsWith("/receipts");
+  const data = useAppData();
+  const lastTrip = data.trips.at(-1)?.trip.id.toString();
+  const receiptTrip = id ?? seedOpen ?? seedSettled ?? lastTrip;
+  const known = data.trips.find(({ trip }) => trip.id.toString() === id)?.trip.title;
+  const crumbs = pathname === "/new" ? "Start a trip" : pathname === "/about" ? "About" : isReceipts ? "Receipts" : "Trips";
+  const items: NavItem[] = [
+    { name: "Trips", to: "/app", icon: "grid", active: pathname === "/app" || (!!id && !isReceipts) },
+    { name: "Start a trip", mobile: "Start", to: "/new", icon: "newtrip", active: pathname === "/new" },
+    { name: "Receipts", to: receiptTrip ? "/t/" + receiptTrip + "/receipts" : "/app", icon: "receipt", active: isReceipts },
+    { name: "About", to: "/about", icon: "info", active: pathname === "/about" },
   ];
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
 
   return <div className="app-layout">
     <a className="skip-link" href="#app-content">Skip to content</a>
-    <header className="bar"><div className="bar-in">
+    <header className="bar">
       <Link className="logo" to="/" aria-label="Jitney home"><Icon name="logo" />Jitney</Link>
-      <nav className="tabs" aria-label="App">
-        {tabs.map(([name, to]) => to && <Link key={name} to={to} aria-current={pathname === to ? "page" : undefined}>{name}</Link>)}
+      <nav className="crumbs" aria-label="Breadcrumbs">
+        {id && <><Link to="/app">Trips</Link><Icon name="right" /></>}
+        {isReceipts && id && <><Link to={"/t/" + id}>{known || "Trip " + id}</Link><Icon name="right" /></>}
+        <b aria-current="page">{id && !isReceipts ? known || "Trip " + id : crumbs}</b>
       </nav>
-      <div className="bar-r">
-        <div className="net"><i />Testnet<b aria-label="Latest ledger">{ledger?.toLocaleString("en-US") ?? "–"}</b></div>
-        <WalletMenu />
-      </div>
-    </div></header>
-    <nav className="ref" aria-label="Demo links">
-      <Link to="/app">Trips</Link><Link to="/app?replay=1">Replay the fifth rider</Link>
-      {exampleUnfunded && <Link to={`/t/${exampleUnfunded}`}>Unfunded trip</Link>}
-      <Link to="/about">About and limits</Link>
-    </nav>
-    <main id="app-content"><Outlet /></main>
+      <div className="bar-r"><LedgerBox /><WalletMenu /></div>
+    </header>
+    <div className="shell">
+      <aside className="side">
+        <AppNavigation items={items} count={data.trips.length} />
+        <div className="side-sep" />
+        <WalletCard />
+        <p className="side-foot">Testnet only. No real money moves.</p>
+      </aside>
+      <main className="main" id="app-content"><Outlet /></main>
+    </div>
+    <AppNavigation items={items} count={data.trips.length} mobile />
   </div>;
+}
+
+export function AppShell() {
+  return <AppDataProvider><Shell /></AppDataProvider>;
 }
