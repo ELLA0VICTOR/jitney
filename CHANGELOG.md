@@ -39,6 +39,32 @@ The first Gate 2 run stopped when a claim needed more refundable storage rent at
 
 In the first production browser run, another creation advanced the Testnet trip counter between simulation and inclusion. The browser now prepares and signs again after this specific confirmed footprint failure. The complete signed-out production rerun passed.
 
-## 2026-12-21 ? App shell reference review
+## App shell reference review (2026-12-21)
 
 Reviewed the revised archive and compared all eight reference states with the existing routes in Chromium at 1440 px and 390 px. The full-width shell adds fixed navigation, wallet totals, trip cards and one action card per trip state. Seat boxes and button status replace the van, odometer, timers and transaction timeline in the app. The landing page remains at the UI redesign baseline.
+
+## Full-width app shell (2026-12-21)
+
+- **Layout passed.** Compared the supplied app states in Chromium and captured all ten screens at 1440 x 900, 1024 x 900 and 390 x 844. The app fills the space beside the 236 px sidebar at desktop widths. Phones use the fixed bottom navigation. Also checked 360 px and 1920 px with both motion preferences.
+- **Primary actions passed.** Every captured screen has one yellow button. Claim and settlement states without a pending wallet action use Receipts as the primary next step. About uses the requested three-step row and worked example.
+- **Motion and scope passed.** The app shows static seat boxes and button progress. The landing files match the approved `ui-redesign` baseline (`8a4570f`). Wallet code, existing scripts, contracts, bindings and core logic are unchanged in the app-shell update.
+- **Real data passed.** The outcome, fare ladder and hints use `packages/core`. Wallet totals, ledger, activity and transaction links come from Testnet. The six reference fixture strings had no matches in `apps/web/src`. The unfunded example in the trips hub comes from the committed Testnet evidence because the deployment lists two seeded trip IDs.
+- **Browser Testnet flow passed.** Trip 24 went from three seats to five when Rider 5 locked 12 JNY. The rider took it back and locked again. The trip settled and Rider 1 claimed 8 JNY. Contract error 15 rejected the second claim and the balance stayed at 88 JNY. The receipts view showed all ten RPC events. Trip 23 stayed unfunded and Rider 6 claimed the full 12 JNY. Checked sidebar totals after each wallet action. Trip 25 verified the create form's seven-decimal price, early lock and browser trip persistence. [Trip 24 settlement](https://stellar.expert/explorer/testnet/tx/d8b9105de5654aace815b5f834ddc2e5e4492d7ff27340ea301fff21545544c3) [Trip 24 claim](https://stellar.expert/explorer/testnet/tx/96f2f54c4f46ede2923e7531415684ac97838d48849cbe571419262565111786) [Trip 23 full refund](https://stellar.expert/explorer/testnet/tx/9eb9f78160a5e24c8148849f3ac8678759d7b8611dded4bbb715dca7b916d62a)
+- **Checks passed.** `npm.cmd test` passed 92 tests with one opt-in Testnet test skipped. `npm.cmd run typecheck`, `npm.cmd run build -w apps/web`, `cargo test` (16 passed), `node --check apps/web/scripts/screens.mjs` and `git diff --check` passed. The build emitted its existing Vite chunk-size and React Router directive warnings.
+
+The screenshots show live balances, trip IDs, timestamps and receipts. UI differences from the supplied reference include the requested expanded About page, the primary action where a reference state has only secondary actions, and 44 px interactive targets. Older transaction hashes depend on RPC retention. The screenshot runner is scoped to `apps/web/scripts/screens.mjs`. It captures tablet and phone pages full length at their specified viewports, as in the archive.
+
+| Screen | Desktop | Tablet | Phone |
+| --- | --- | --- | --- |
+| `/app` | `app-d-trips.png` | `app-t-trips.png` | `app-m-trips.png` |
+| `/new` | `app-d-new.png` | `app-t-new.png` | `app-m-new.png` |
+| `/t/24 before joining` | `app-d-trip.png` | `app-t-trip.png` | `app-m-trip.png` |
+| `/t/24 after joining` | `app-d-joined.png` | `app-t-joined.png` | `app-m-joined.png` |
+| `/t/24 after joining closed` | `app-d-closing.png` | `app-t-closing.png` | `app-m-closing.png` |
+| `/t/24 before claiming` | `app-d-settled.png` | `app-t-settled.png` | `app-m-settled.png` |
+| `/t/24 after claiming` | `app-d-claimed.png` | `app-t-claimed.png` | `app-m-claimed.png` |
+| `/t/23 unfunded` | `app-d-unfunded.png` | `app-t-unfunded.png` | `app-m-unfunded.png` |
+| `/t/24/receipts` | `app-d-receipts.png` | `app-t-receipts.png` | `app-m-receipts.png` |
+| `/about` | `app-d-about.png` | `app-t-about.png` | `app-m-about.png` |
+
+Implementation and screenshots verified at `d0bdf9e`. [Screenshots](docs/screens)

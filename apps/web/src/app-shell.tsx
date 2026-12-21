@@ -160,7 +160,7 @@ function WalletMenu() {
 
 function LedgerBox() {
   const ledger = useLatestLedger();
-  return <div className="net"><i />Stellar Testnet<b>ledger <span aria-label="Latest ledger">{ledger?.toLocaleString("en-US") ?? "?"}</span></b></div>;
+  return <div className="net"><i />Stellar Testnet<b>ledger <span aria-label="Latest ledger">{ledger?.toLocaleString("en-US") ?? "–"}</span></b></div>;
 }
 
 function WalletCard() {
@@ -176,9 +176,9 @@ function WalletCard() {
       <div className="top">
         <Identicon seed={wallets.address} /><div><b>{wallets.active}</b><small title={wallets.address}>{short(wallets.address)}</small></div>
       </div>
-      <div className="wrow"><span>Balance</span><b>{data.balance === undefined ? "?" : jny(data.balance)}</b></div>
-      <div className="wrow"><span>Locked in trips</span><b>{data.totalsReady ? jny(data.locked) : "?"}</b></div>
-      <div className="wrow"><span>Ready to claim</span><b>{data.totalsReady ? jny(data.ready) : "?"}</b></div>
+      <div className="wrow"><span>Balance</span><b>{data.balance === undefined ? "–" : jny(data.balance)}</b></div>
+      <div className="wrow"><span>Locked in trips</span><b>{data.totalsReady ? jny(data.locked) : "–"}</b></div>
+      <div className="wrow"><span>Ready to claim</span><b>{data.totalsReady ? jny(data.ready) : "–"}</b></div>
       <Button tone="g" small wide disabled={action.busy} onClick={() => void action.run(async (notice) => {
         const signer = await wallets.activeSigner(notice);
         await fundToken(signer, notice);
