@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ButtonHTMLAttributes, type ReactNode 
 import { Link, type LinkProps } from "react-router-dom";
 import { preview } from "@jitney/core";
 import { Icon } from "./icon";
-import { jny, short } from "./format";
+import { jny } from "./format";
 import { explorer } from "./network";
 import { useInView } from "./motion";
 
@@ -53,30 +53,6 @@ export function hintText(quote: bigint, caps: readonly bigint[], capacity: numbe
 
 export function Hint({ children, className = "hint" }: { children: ReactNode; className?: string }) {
   return <div className={className}><Icon name="spark" /><span>{children}</span></div>;
-}
-
-export type TxStep = {
-  label: string;
-  phase: "ready" | "signing" | "submitted" | "confirmed";
-  hash?: string;
-  ledger?: number;
-};
-
-export function TxSteps({ steps, busy = false, error }: { steps: readonly TxStep[]; busy?: boolean; error?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const visible = useInView(ref);
-  if (!steps.length && !error) return null;
-  return <div className={`tx on${visible ? "" : " still"}`} ref={ref} aria-live="polite">
-    {steps.map((step, index) => <div className={`tx-s ${step.phase === "confirmed" ? "ok" : busy && step.phase !== "ready" ? "run" : ""}`} key={index}>
-      <span className="dot"><Icon name="check" /></span>
-      <span>{step.label}{step.phase === "signing" && " · Signing"}{step.phase === "submitted" && " · Submitted"}{step.phase === "confirmed" && " · Confirmed"}</span>
-      {step.hash && <a href={`${explorer}/tx/${step.hash}`} target="_blank" rel="noreferrer" title={step.hash}>
-        <code>{short(step.hash, 6, 4)}</code>
-      </a>}
-      {step.ledger !== undefined && <code>#{step.ledger.toLocaleString("en-US")}</code>}
-    </div>)}
-    {error && <div className="err" role="alert"><Icon name="x" />{error}</div>}
-  </div>;
 }
 
 export function Toast({ children }: { children: ReactNode }) {

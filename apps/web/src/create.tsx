@@ -31,7 +31,7 @@ export function CreateTrip() {
   const validSeats = Number.isInteger(capacity) && capacity >= 2 && capacity <= 8;
   const quote = parseJny(fare);
   const titleBytes = new TextEncoder().encode(title).length;
-  const phase = action.steps.at(-1)?.phase;
+  const phase = action.phase;
   const submitLabel = !action.busy ? "Create trip" : phase === "signing" ? "Confirm in your wallet..." : "Creating trip...";
 
   return <section className="view on" aria-label="Start a trip">

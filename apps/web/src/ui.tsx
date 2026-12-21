@@ -1,26 +1,12 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Button, TxSteps, type TxStep } from "./components";
+import { Button } from "./components";
 import { Icon } from "./icon";
 import { countdown, contractErrorCode } from "./format";
-import { displayError, getTrip, TransactionError, type TransactionNotice, type TripSnapshot } from "./network";
+import { displayError, getTrip, TransactionError, type TransactionNotice, type TransactionProgress, type TripSnapshot } from "./network";
 
 export function ErrorLine({ error, retry }: { error: string; retry?: () => void }) {
   return <div className="err" role="alert"><Icon name="x" /><span>{error}</span>{retry && <Button small tone="g" onClick={retry}>Retry</Button>}</div>;
-}
-
-export function Crumb({ children }: { children: ReactNode }) {
-  return <div className="crumb"><Link to="/">Jitney</Link><span aria-hidden="true">/</span>{children}</div>;
-}
-
-export function PageHead({ title, children, actions }: { title: string; children?: ReactNode; actions?: ReactNode }) {
-  return <div className="head"><div><h1 className="h1">{title}</h1>{children && <div className="status">{children}</div>}</div>
-    {actions && <div className="head-a">{actions}</div>}
-  </div>;
-}
-
-export function State({ children, tone = "open" }: { children: ReactNode; tone?: "open" | "done" | "no" }) {
-  return <span className="trip-state"><i className={"sq " + tone} />{children}</span>;
 }
 
 export function AmountInput({ id, value, label, onChange, onStep, stepLabels, suffix, required }: {
@@ -88,7 +74,7 @@ export function useAction() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [errorCode, setErrorCode] = useState<number>();
-  const [steps, setSteps] = useState<TxStep[]>([]);
+  const [phase, setPhase] = useState<TransactionProgress["phase"]>();
   const previous = useRef<{ work: Action; lock?: number }>(undefined);
   const active = useRef(false);
 
@@ -99,15 +85,9 @@ export function useAction() {
     setBusy(true);
     setError("");
     setErrorCode(undefined);
-    setSteps([]);
+    setPhase(undefined);
     try {
-      await work((hash, label, progress) => {
-        setSteps((current) => {
-          const step: TxStep = { label, hash: hash ?? undefined, phase: progress?.phase ?? "ready", ledger: progress?.ledger };
-          const index = current.findIndex((entry) => entry.label === label);
-          return index < 0 ? [...current, step] : current.map((entry, i) => i === index ? step : entry);
-        });
-      });
+      await work((_hash, _label, progress) => setPhase(progress?.phase));
     } catch (cause) {
       setErrorCode(cause instanceof TransactionError ? cause.code : contractErrorCode(cause));
       setError(displayError(cause, lock));
@@ -121,14 +101,7 @@ export function useAction() {
     const last = previous.current;
     if (last) void run(last.work, last.lock);
   }
-  return { busy, error, errorCode, steps, run, retry };
-}
-
-export function ActionStatus({ action, showError = true }: { action: ReturnType<typeof useAction>; showError?: boolean }) {
-  return <>
-    <TxSteps steps={action.steps} busy={action.busy} />
-    {showError && action.error && <ErrorLine error={action.error} retry={action.errorCode ? undefined : action.retry} />}
-  </>;
+  return { busy, error, errorCode, phase, run, retry };
 }
 
 export function parseTripId(input: string | undefined): bigint | undefined {

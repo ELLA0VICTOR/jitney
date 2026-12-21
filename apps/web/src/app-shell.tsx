@@ -46,7 +46,7 @@ function useLatestLedger() {
   return ledger;
 }
 
-export function useBalance(address: string, revision?: unknown) {
+function useBalance(address: string) {
   const [balance, setBalance] = useState<{ address: string; amount: bigint }>();
   useEffect(() => {
     let current = true;
@@ -56,7 +56,7 @@ export function useBalance(address: string, revision?: unknown) {
       if (current) setBalance(undefined);
     });
     return () => { current = false; };
-  }, [address, revision]);
+  }, [address]);
   return balance?.address === address ? balance.amount : undefined;
 }
 
@@ -167,7 +167,7 @@ function WalletCard() {
   const wallets = useWallets();
   const data = useAppData();
   const action = useAction();
-  const phase = action.steps.at(-1)?.phase;
+  const phase = action.phase;
   const busyLabel = phase === "signing" ? "Confirm in your wallet..." : "Getting test JNY...";
 
   return <>
