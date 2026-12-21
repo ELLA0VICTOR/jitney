@@ -280,3 +280,15 @@
 @media (prefers-reduced-motion:reduce) {
   .app-layout *, .app-layout *::before, .app-layout *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; transition-delay: 0s !important; }
 }
+
+.app-layout .btn-sm, .app-layout .tabs a, .app-layout .wal-btn, .app-layout .mi { min-height: 44px; }
+.app-layout .wal .mi[aria-pressed=true] b::after { content: ' (active)'; font-weight: 400; color: var(--ink3); }
+.app-layout .menu { max-height: calc(100dvh - 72px); overflow: auto; }
+.app-layout .menu-reset { padding: 0 8px 8px; font-size: 14px; }
+.app-layout .menu-reset p { margin: 8px 0; }
+.app-layout .ref { gap: 0 18px; padding-block: 0; }
+.app-layout .ref a { display: inline-flex; align-items: center; min-height: 44px; border-bottom: 0; }
+.app-layout .logo { min-height: 44px; }
+.app-layout .tx.still .dot { animation-play-state: paused; }
+.app-layout .tx-s a { display: inline-flex; align-items: center; min-height: 44px; margin-left: auto; }
+.app-layout .tx-s code { white-space: nowrap; }
