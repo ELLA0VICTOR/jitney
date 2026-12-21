@@ -38,3 +38,7 @@ The first Gate 2 run stopped when a claim needed more refundable storage rent at
 - Pass. Checked the UI copy and layout, README mock and limit disclosures, and the repository, its history and the web build for the Stellar secret-key pattern. The tracked environment example contains only variable names. The Vercel link command created an ignored local environment file, which was removed before deployment and commit. The web build includes the bundled dependency licences.
 
 In the first production browser run, another creation advanced the Testnet trip counter between simulation and inclusion. The browser now prepares and signs again after this specific confirmed footprint failure. The complete signed-out production rerun passed.
+
+## 2026-12-21 ? App shell reference review
+
+Reviewed the revised archive and compared all eight reference states with the existing routes in Chromium at 1440 px and 390 px. The full-width shell adds fixed navigation, wallet totals, trip cards and one action card per trip state. Seat boxes and button status replace the van, odometer, timers and transaction timeline in the app. The landing page remains at the UI redesign baseline.
