@@ -1,0 +1,16 @@
+{
+  "name": "jitney",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "deploy": "node scripts/deploy.mjs",
+    "demo": "node scripts/demo.mjs"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.4.0"
+  }
+}

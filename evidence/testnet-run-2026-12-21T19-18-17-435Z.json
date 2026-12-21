@@ -1,0 +1,428 @@
+{
+  "timestamp": "2026-12-21T19:18:17.435Z",
+  "network": "testnet",
+  "contracts": {
+    "jitney": {
+      "id": "CAANNEBW777PZSWZ7HYNMYRXVZDHCE5HS6CSUHA2OW6MWWUWR76ISOZ2",
+      "wasmHash": "ec84d53b59ede0d41452c251161cd69cc55403732dfae0286358c40666eba35b",
+      "ledger": 6371400,
+      "transaction": "a640157b9c55eac9590b71b8812dd56e383d175c09660541f7612bda25470477"
+    },
+    "token": {
+      "id": "CCTHC2CC5FPLEXD7I5OHZAKGI3OQG23XD3NF73FTDTBBJHJ7YENMJBP3",
+      "wasmHash": "92934736329561ab843ea1987c352a1d3470d4d42d90ed55c3b66232dded14de",
+      "ledger": 6371398,
+      "transaction": "2ab461d8b3d23b572095c5fc50f066cfede19f55c39daa556a5dc72de2553e28"
+    }
+  },
+  "deploymentTransactions": [
+    {
+      "label": "Deployer: friendbot",
+      "hash": "db968dd936a82f65f1c0661c41da3a6a0c1a3e316a5ba045b2b5c57e1076424d",
+      "ledger": 6371396,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/db968dd936a82f65f1c0661c41da3a6a0c1a3e316a5ba045b2b5c57e1076424d",
+      "status": "SUCCESS"
+    },
+    {
+      "label": "demo_token: upload wasm",
+      "hash": "ce75d10de98a0541141093e15577c192f0ad7e6a500f9a4a3b9b71f347cae8dc",
+      "ledger": 6371397,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/ce75d10de98a0541141093e15577c192f0ad7e6a500f9a4a3b9b71f347cae8dc",
+      "status": "SUCCESS"
+    },
+    {
+      "label": "demo_token: deploy",
+      "hash": "2ab461d8b3d23b572095c5fc50f066cfede19f55c39daa556a5dc72de2553e28",
+      "ledger": 6371398,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/2ab461d8b3d23b572095c5fc50f066cfede19f55c39daa556a5dc72de2553e28",
+      "status": "SUCCESS"
+    },
+    {
+      "label": "jitney: upload wasm",
+      "hash": "a15a0e9d606b12219613851e904c83ca2c09eec324de6b9f0541aedf448fb18a",
+      "ledger": 6371399,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/a15a0e9d606b12219613851e904c83ca2c09eec324de6b9f0541aedf448fb18a",
+      "status": "SUCCESS"
+    },
+    {
+      "label": "jitney: deploy",
+      "hash": "a640157b9c55eac9590b71b8812dd56e383d175c09660541f7612bda25470477",
+      "ledger": 6371400,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/a640157b9c55eac9590b71b8812dd56e383d175c09660541f7612bda25470477",
+      "status": "SUCCESS"
+    }
+  ],
+  "transactions": [
+    {
+      "label": "Organizer: friendbot",
+      "hash": "eeaa8be82e576273ad1871b7308ccd82d887f022294ca6ec73c0ceb0a098880c",
+      "ledger": 6371402,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/eeaa8be82e576273ad1871b7308ccd82d887f022294ca6ec73c0ceb0a098880c",
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Operator: friendbot",
+      "hash": "5a24d5d94782e2ac7d3b162ae2e73bc48eb5958adca104223a439d214f09fe8f",
+      "ledger": 6371403,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/5a24d5d94782e2ac7d3b162ae2e73bc48eb5958adca104223a439d214f09fe8f",
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Rider 1: friendbot",
+      "hash": "c6c5beaf34fc2f575825c09939ad9094b2c3e9dc3461a0b97f7153ff8833409b",
+      "ledger": 6371404,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/c6c5beaf34fc2f575825c09939ad9094b2c3e9dc3461a0b97f7153ff8833409b",
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Rider 2: friendbot",
+      "hash": "179086b8c6b1043fcf072cbe0795e6509fc911263199085a140cb6aa69019e2e",
+      "ledger": 6371405,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/179086b8c6b1043fcf072cbe0795e6509fc911263199085a140cb6aa69019e2e",
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Rider 3: friendbot",
+      "hash": "5f2501b9d6ffd2aedd895c139df9c0383d1ad9c0c014a8a70141b04b4cfafa9a",
+      "ledger": 6371406,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/5f2501b9d6ffd2aedd895c139df9c0383d1ad9c0c014a8a70141b04b4cfafa9a",
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Rider 4: friendbot",
+      "hash": "ac064d6bc2c5d650aa4691f35d3618e6033d0a7456d131964ea064a694d8ebaa",
+      "ledger": 6371407,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/ac064d6bc2c5d650aa4691f35d3618e6033d0a7456d131964ea064a694d8ebaa",
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Rider 5: friendbot",
+      "hash": "1be314396a2e5f7257c03b5553f8560862fbb6e858b2ca704035f6d34a253016",
+      "ledger": 6371408,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/1be314396a2e5f7257c03b5553f8560862fbb6e858b2ca704035f6d34a253016",
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Rider 1: JNY faucet",
+      "hash": "4dc2a5350112ee2e6c4c6c46dea6bf80ba7c9d543357983a7c46eff2954278d8",
+      "ledger": 6371409,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/4dc2a5350112ee2e6c4c6c46dea6bf80ba7c9d543357983a7c46eff2954278d8",
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Rider 4: JNY faucet",
+      "hash": "a54460bff4348892cb498c5f9b701373c5a0e777649568d329ed4718c8d6f51b",
+      "ledger": 6371409,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/a54460bff4348892cb498c5f9b701373c5a0e777649568d329ed4718c8d6f51b",
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Rider 3: JNY faucet",
+      "hash": "7087d48223033a05ebb52dd73173aef99c6670d43b6202f8ef33f65d2275387b",
+      "ledger": 6371409,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/7087d48223033a05ebb52dd73173aef99c6670d43b6202f8ef33f65d2275387b",
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Rider 2: JNY faucet",
+      "hash": "dcf2d991d0067b5663c9ac07dea2e58ee181dbbb8b72d11fc78892bd9d96026e",
+      "ledger": 6371409,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/dcf2d991d0067b5663c9ac07dea2e58ee181dbbb8b72d11fc78892bd9d96026e",
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Rider 5: JNY faucet",
+      "hash": "878343187b8450c4620a94a47c9cd8e48b622cd78d0dbd1b8d4d4fbb72c26eb1",
+      "ledger": 6371409,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/878343187b8450c4620a94a47c9cd8e48b622cd78d0dbd1b8d4d4fbb72c26eb1",
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Trip A: create_trip",
+      "hash": "4d68c03208c2f9fce92f1a162efd0b3f14df3d491136621122d453ab2153819b",
+      "ledger": 6371411,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/4d68c03208c2f9fce92f1a162efd0b3f14df3d491136621122d453ab2153819b",
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Trip A: Rider 1 join",
+      "hash": "2baf414fe2d499ebc7f3f447f2f543c5fcbdf40eb7fb92751dea2ff015d95033",
+      "ledger": 6371412,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/2baf414fe2d499ebc7f3f447f2f543c5fcbdf40eb7fb92751dea2ff015d95033",
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Trip A: Rider 2 join",
+      "hash": "48212c429ba520ff2ec0dac0e209a43acf06ba036ad1f97660ec5a7edb8caa3e",
+      "ledger": 6371413,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/48212c429ba520ff2ec0dac0e209a43acf06ba036ad1f97660ec5a7edb8caa3e",
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Trip A: Rider 3 join",
+      "hash": "194f42110d8ae0545c592d460cd28702bcb52353b43fc5125b3aed1e08ceab2d",
+      "ledger": 6371414,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/194f42110d8ae0545c592d460cd28702bcb52353b43fc5125b3aed1e08ceab2d",
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Trip A: Rider 4 join",
+      "hash": "30918825d9f5f3f50953dbf394e183fb0c789e05c0d5852210e6a947c35cf13b",
+      "ledger": 6371415,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/30918825d9f5f3f50953dbf394e183fb0c789e05c0d5852210e6a947c35cf13b",
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Trip A: Rider 5 join",
+      "hash": "bf60011c27a4256e1ca6025c203d456309a552e40527732fc76ac4b784e8bdc2",
+      "ledger": 6371416,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/bf60011c27a4256e1ca6025c203d456309a552e40527732fc76ac4b784e8bdc2",
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Trip A: close",
+      "hash": "bc0e990b9f44f77e20a5012ab6536b4102382bffb2323edf6581716331a996a1",
+      "ledger": 6371424,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/bc0e990b9f44f77e20a5012ab6536b4102382bffb2323edf6581716331a996a1",
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Trip A: Rider 1 claim",
+      "hash": "f09c6b753bfb80f5a7becb09dac80887506e6cdc89016e4a4d3316f15e793f0e",
+      "ledger": 6371426,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/f09c6b753bfb80f5a7becb09dac80887506e6cdc89016e4a4d3316f15e793f0e",
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Trip A: Rider 2 claim",
+      "hash": "aee0c4e3fda2572a60466915b2be3ae421a1ba4a9099a34ee10b7ea8fb626873",
+      "ledger": 6371428,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/aee0c4e3fda2572a60466915b2be3ae421a1ba4a9099a34ee10b7ea8fb626873",
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Trip A: Rider 3 claim",
+      "hash": "cb9466bd84429ca883c681be4afa7aef262e2c920e623e2e600cd54f12c47da0",
+      "ledger": 6371429,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/cb9466bd84429ca883c681be4afa7aef262e2c920e623e2e600cd54f12c47da0",
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Trip B: create_trip",
+      "hash": "b8e5ebcb4dd2495eac300f5cd1d32849b00077cb920c370f9a66ee83d225013b",
+      "ledger": 6371431,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/b8e5ebcb4dd2495eac300f5cd1d32849b00077cb920c370f9a66ee83d225013b",
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Trip B: Rider 1 join",
+      "hash": "c3d89e0dee775b4b16e9abf331d415eedc3d70ef62f925ffc25804e326ad63da",
+      "ledger": 6371432,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/c3d89e0dee775b4b16e9abf331d415eedc3d70ef62f925ffc25804e326ad63da",
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Trip B: Rider 2 join",
+      "hash": "6313186fd84084d693d39433573521eba0536cb211504a5dc096f5d71c26e973",
+      "ledger": 6371433,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/6313186fd84084d693d39433573521eba0536cb211504a5dc096f5d71c26e973",
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Trip B: Rider 3 join",
+      "hash": "44c5b0b46592dcd07a8790a3bc231d937fa53a9b613e89a3aa36751d22d5e93b",
+      "ledger": 6371434,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/44c5b0b46592dcd07a8790a3bc231d937fa53a9b613e89a3aa36751d22d5e93b",
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Trip B: close",
+      "hash": "bc99d0eb5f238c6877337ecee685f539455819dacc5fed10bad59005a9ef91f2",
+      "ledger": 6371444,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/bc99d0eb5f238c6877337ecee685f539455819dacc5fed10bad59005a9ef91f2",
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Trip B: Rider 1 claim",
+      "hash": "18a6950e3c287511af9f5ae7fea1a4bbe0e9dcdfc726e189774ab7c47e80177d",
+      "ledger": 6371445,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/18a6950e3c287511af9f5ae7fea1a4bbe0e9dcdfc726e189774ab7c47e80177d",
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Trip B: Rider 2 claim",
+      "hash": "aea558a1125f9d667058130aa138e6e31bdace30e31958acf9ca0fa742e11d3a",
+      "ledger": 6371446,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/aea558a1125f9d667058130aa138e6e31bdace30e31958acf9ca0fa742e11d3a",
+      "status": "SUCCESS"
+    },
+    {
+      "label": "Trip B: Rider 3 claim",
+      "hash": "9cbc25cd2ec2e2262296f0dfe70c82c6ca52148448ac49536fa44e309db3a559",
+      "ledger": 6371447,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/9cbc25cd2ec2e2262296f0dfe70c82c6ca52148448ac49536fa44e309db3a559",
+      "status": "SUCCESS"
+    }
+  ],
+  "rejections": [
+    {
+      "label": "Trip A: Rider 1 AlreadyClaimed",
+      "stage": "Testnet simulation",
+      "contractError": 15,
+      "ledger": 6371426
+    },
+    {
+      "label": "Trip A: Rider 4 NothingToClaim",
+      "stage": "Testnet simulation",
+      "contractError": 14,
+      "ledger": 6371429
+    },
+    {
+      "label": "Trip A: Rider 5 NothingToClaim",
+      "stage": "Testnet simulation",
+      "contractError": 14,
+      "ledger": 6371429
+    }
+  ],
+  "trips": [
+    {
+      "title": "Trip A",
+      "id": "1",
+      "quote": "600000000",
+      "lockTime": 1797880762,
+      "deadline": 1797880767,
+      "before": [
+        "0",
+        "0",
+        "1000000000",
+        "1000000000",
+        "1000000000",
+        "1000000000",
+        "1000000000"
+      ],
+      "seated": 5,
+      "locked": "840000000",
+      "operatorPaid": "600000000",
+      "refunded": "240000000",
+      "pledges": [
+        {
+          "active": true,
+          "cap": "200000000",
+          "charge": "120000000",
+          "claimed": false,
+          "order": 0,
+          "refund": "80000000",
+          "rider": "GDFYVXETVTYXRHGSOBCYGMBNMTTXBOJ53YVZVHHMBZTBGOYTH2LONOJA",
+          "seated": true
+        },
+        {
+          "active": true,
+          "cap": "200000000",
+          "charge": "120000000",
+          "claimed": false,
+          "order": 1,
+          "refund": "80000000",
+          "rider": "GDJYIIJ3A3X33ZIJBH7B3NVFBHF3JL7QIZSBASCDNDONP5QXL3KTJUV5",
+          "seated": true
+        },
+        {
+          "active": true,
+          "cap": "200000000",
+          "charge": "120000000",
+          "claimed": false,
+          "order": 2,
+          "refund": "80000000",
+          "rider": "GC23FQMZN7QMCM7AUPAKXBPLLIDYPQBA3K2AWZUKXRW65FDII4FUVHWZ",
+          "seated": true
+        },
+        {
+          "active": true,
+          "cap": "120000000",
+          "charge": "120000000",
+          "claimed": false,
+          "order": 3,
+          "refund": "0",
+          "rider": "GDRFXSZ2RTXVHMPLLUR3F6LFLKDGZJJX7P3SXKNAATEQ7OVTRBV5KQMP",
+          "seated": true
+        },
+        {
+          "active": true,
+          "cap": "120000000",
+          "charge": "120000000",
+          "claimed": false,
+          "order": 4,
+          "refund": "0",
+          "rider": "GD6ZXKOAZ6Q3AMMVY6BMWN6WDVDB7UO325GEE6U2SOHCWUX7Z3OCEKVQ",
+          "seated": true
+        }
+      ],
+      "after": [
+        "600000000",
+        "0",
+        "880000000",
+        "880000000",
+        "880000000",
+        "880000000",
+        "880000000"
+      ]
+    },
+    {
+      "title": "Trip B",
+      "id": "2",
+      "quote": "600000000",
+      "lockTime": 1797880867,
+      "deadline": 1797880872,
+      "before": [
+        "600000000",
+        "0",
+        "880000000",
+        "880000000",
+        "880000000"
+      ],
+      "seated": 0,
+      "locked": "520000000",
+      "operatorPaid": "0",
+      "refunded": "520000000",
+      "pledges": [
+        {
+          "active": true,
+          "cap": "200000000",
+          "charge": "0",
+          "claimed": false,
+          "order": 0,
+          "refund": "200000000",
+          "rider": "GDFYVXETVTYXRHGSOBCYGMBNMTTXBOJ53YVZVHHMBZTBGOYTH2LONOJA",
+          "seated": false
+        },
+        {
+          "active": true,
+          "cap": "200000000",
+          "charge": "0",
+          "claimed": false,
+          "order": 1,
+          "refund": "200000000",
+          "rider": "GDJYIIJ3A3X33ZIJBH7B3NVFBHF3JL7QIZSBASCDNDONP5QXL3KTJUV5",
+          "seated": false
+        },
+        {
+          "active": true,
+          "cap": "120000000",
+          "charge": "0",
+          "claimed": false,
+          "order": 2,
+          "refund": "120000000",
+          "rider": "GC23FQMZN7QMCM7AUPAKXBPLLIDYPQBA3K2AWZUKXRW65FDII4FUVHWZ",
+          "seated": false
+        }
+      ],
+      "after": [
+        "600000000",
+        "0",
+        "880000000",
+        "880000000",
+        "880000000"
+      ]
+    }
+  ],
+  "status": "passed"
+}

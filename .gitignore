@@ -1,0 +1,10 @@
+/target/
+node_modules/
+/apps/web/dist/
+.vercel/
+.stellar/
+.soroban/
+.env
+.env.*
+!.env.example
+*.log
