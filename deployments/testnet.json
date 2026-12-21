@@ -2,53 +2,53 @@
   "network": "testnet",
   "rpcUrl": "https://soroban-testnet.stellar.org",
   "networkPassphrase": "Test SDF Network ; September 2015",
-  "timestamp": "2026-12-21T19:18:13.712Z",
+  "timestamp": "2026-12-21T19:31:40.431Z",
   "token": {
-    "id": "CCTHC2CC5FPLEXD7I5OHZAKGI3OQG23XD3NF73FTDTBBJHJ7YENMJBP3",
+    "id": "CDUHP7UTOIXXZQNKPH4YVAMTQ5RO56WUB5KUSZCS7MC6T3B3IU33TIDS",
     "wasmHash": "92934736329561ab843ea1987c352a1d3470d4d42d90ed55c3b66232dded14de",
-    "ledger": 6371398,
-    "transaction": "2ab461d8b3d23b572095c5fc50f066cfede19f55c39daa556a5dc72de2553e28"
+    "ledger": 6371559,
+    "transaction": "127271d5e859cdefc95e788358dbfa26c842e41c7b99bc0bb28c923f5800baf3"
   },
   "jitney": {
-    "id": "CAANNEBW777PZSWZ7HYNMYRXVZDHCE5HS6CSUHA2OW6MWWUWR76ISOZ2",
-    "wasmHash": "ec84d53b59ede0d41452c251161cd69cc55403732dfae0286358c40666eba35b",
-    "ledger": 6371400,
-    "transaction": "a640157b9c55eac9590b71b8812dd56e383d175c09660541f7612bda25470477"
+    "id": "CAFZSYFIU4YAUDPVOEEUC7X72JRXNJTCKGQLEWJTI2GDCIZAWEUOD5H4",
+    "wasmHash": "ce9d05d0bf22acf00b47fa1b7f6914b58f775f15d4bfe1144442a3753aaabecf",
+    "ledger": 6371561,
+    "transaction": "0fd8db18579e2a9c8aae26f8efca219c7ce3f9953e5a53542d7ebe3e49df4681"
   },
   "transactions": [
     {
       "label": "Deployer: friendbot",
-      "hash": "db968dd936a82f65f1c0661c41da3a6a0c1a3e316a5ba045b2b5c57e1076424d",
-      "ledger": 6371396,
-      "explorer": "https://stellar.expert/explorer/testnet/tx/db968dd936a82f65f1c0661c41da3a6a0c1a3e316a5ba045b2b5c57e1076424d",
+      "hash": "c7354786aad0352eee31d97ae533e97c610fe526d6fc6698244d6981b536e69c",
+      "ledger": 6371557,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/c7354786aad0352eee31d97ae533e97c610fe526d6fc6698244d6981b536e69c",
       "status": "SUCCESS"
     },
     {
       "label": "demo_token: upload wasm",
-      "hash": "ce75d10de98a0541141093e15577c192f0ad7e6a500f9a4a3b9b71f347cae8dc",
-      "ledger": 6371397,
-      "explorer": "https://stellar.expert/explorer/testnet/tx/ce75d10de98a0541141093e15577c192f0ad7e6a500f9a4a3b9b71f347cae8dc",
+      "hash": "97265cb94c1371ec3514c03fb35061dcc4ce3a63f64adffc76fca5e029516259",
+      "ledger": 6371558,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/97265cb94c1371ec3514c03fb35061dcc4ce3a63f64adffc76fca5e029516259",
       "status": "SUCCESS"
     },
     {
       "label": "demo_token: deploy",
-      "hash": "2ab461d8b3d23b572095c5fc50f066cfede19f55c39daa556a5dc72de2553e28",
-      "ledger": 6371398,
-      "explorer": "https://stellar.expert/explorer/testnet/tx/2ab461d8b3d23b572095c5fc50f066cfede19f55c39daa556a5dc72de2553e28",
+      "hash": "127271d5e859cdefc95e788358dbfa26c842e41c7b99bc0bb28c923f5800baf3",
+      "ledger": 6371559,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/127271d5e859cdefc95e788358dbfa26c842e41c7b99bc0bb28c923f5800baf3",
       "status": "SUCCESS"
     },
     {
       "label": "jitney: upload wasm",
-      "hash": "a15a0e9d606b12219613851e904c83ca2c09eec324de6b9f0541aedf448fb18a",
-      "ledger": 6371399,
-      "explorer": "https://stellar.expert/explorer/testnet/tx/a15a0e9d606b12219613851e904c83ca2c09eec324de6b9f0541aedf448fb18a",
+      "hash": "3941c238e8d0954c92cbcb4aeef51f0eb7394361b83c53712122973bf0614e12",
+      "ledger": 6371560,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/3941c238e8d0954c92cbcb4aeef51f0eb7394361b83c53712122973bf0614e12",
       "status": "SUCCESS"
     },
     {
       "label": "jitney: deploy",
-      "hash": "a640157b9c55eac9590b71b8812dd56e383d175c09660541f7612bda25470477",
-      "ledger": 6371400,
-      "explorer": "https://stellar.expert/explorer/testnet/tx/a640157b9c55eac9590b71b8812dd56e383d175c09660541f7612bda25470477",
+      "hash": "0fd8db18579e2a9c8aae26f8efca219c7ce3f9953e5a53542d7ebe3e49df4681",
+      "ledger": 6371561,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/0fd8db18579e2a9c8aae26f8efca219c7ce3f9953e5a53542d7ebe3e49df4681",
       "status": "SUCCESS"
     }
   ]

@@ -11,3 +11,13 @@
 Commands included `npm.cmd install`, `cargo generate-lockfile`, `cargo fmt --check`, `npm.cmd run deploy`, and `npm.cmd run demo`. PowerShell’s script execution policy blocks `npm.ps1`, so the commands used the Windows `npm.cmd` launcher. The build used native Windows Rust 1.100.1 with its GNU host toolchain, the `wasm32v1-none` target, and the official Windows Stellar CLI archive. Cargo download timeouts were resolved by fetching the remaining crates from the official registry and verifying their checksums against `Cargo.lock`.
 
 The deploy script uses `Keypair.random()` and friendbot to keep the deployer key in memory. Stellar CLI builds the Wasm and SDK 17.4.0 submits the Testnet deployments. The Soroban token client accepts ordinary address references for the recipient. The JS SDK exposes transaction hashes as byte arrays, which the script encodes as hex for RPC polling.
+
+## 2026-12-21 · Gate 2 · Pass
+
+- Pass. Added withdrawals, previews, stable errors, settlement events and TTL extensions. The working pledge vector stays bounded at 16 rows. Older withdrawn pledges move into paged persistent history. The rider lookup stores the stable join order so removing an old row leaves every rider’s record addressable.
+- Pass. `cargo test --locked` passed all 16 tests, including checks over 10,980,560 ordered inputs against a brute-force subset search. `cargo fmt --check` and `cargo clippy --workspace --all-targets --locked -- -D warnings` passed. Empty doctest builds are disabled to avoid a Windows GNU DLL export limit.
+- Pass. Exported 89 Rust vectors with `JITNEY_EXPORT_VECTORS=1 cargo test --locked`. `npm.cmd run typecheck` and `npm.cmd test` passed the TypeScript mirror. The opt-in Testnet Vitest case was skipped in the offline suite. The demo ran the same integration directly.
+- Pass. `npm.cmd run deploy` deployed JNY `CDUHP7UTOIXXZQNKPH4YVAMTQ5RO56WUB5KUSZCS7MC6T3B3IU33TIDS` and Jitney `CAFZSYFIU4YAUDPVOEEUC7X72JRXNJTCKGQLEWJTI2GDCIZAWEUOD5H4` on Testnet.
+- Pass. `npm.cmd run demo` settled Trips 2, 3 and 4. Trip A seated five at 12 JNY, paid 60 and refunded 24. Trip B seated zero and refunded 52. Trip C seated three at 10, paid 30 and refunded 12. All three reconciled to the base unit. `npm.cmd run verify` authenticated no wallet and decoded the contract’s Testnet event receipts. [Gate 2 evidence](evidence/testnet-run-2026-12-21T19-36-23-309Z.json)
+
+The first Gate 2 run stopped when a claim needed more refundable storage rent at inclusion than simulation predicted. The transaction builder adds a 0.005 test XLM resource-fee reserve. The rerun passed all assertions and left the prior trip’s escrow balance unchanged. [First attempt](evidence/testnet-run-2026-12-21T19-31-44-493Z.json)

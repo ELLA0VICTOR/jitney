@@ -1,7 +1,7 @@
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import {
-  Address, BASE_FEE, Contract, Keypair, Networks, TransactionBuilder, nativeToScVal,
+  Account, Address, BASE_FEE, Contract, Keypair, Networks, TransactionBuilder, contract, nativeToScVal,
   rpc, scValToNative,
 } from "@stellar/stellar-sdk";
 
@@ -96,7 +96,9 @@ export async function fundedAccount(label, evidence) {
 }
 
 async function build(key, operation) {
-  const account = await server.getAccount(key.publicKey());
+  const account = key
+    ? await server.getAccount(key.publicKey())
+    : new Account(contract.NULL_ACCOUNT, "0");
   return new TransactionBuilder(account, { fee: BASE_FEE, networkPassphrase: Networks.TESTNET })
     .addOperation(operation)
     .setTimeout(90)
@@ -113,6 +115,9 @@ export async function submit(key, operation, label, evidence) {
   if (!rpc.Api.isSimulationSuccess(simulation)) {
     throw new Error(`${label}: ${simulation.error ?? "simulation did not succeed"}`);
   }
+  // TTL can drop across the threshold between simulation and inclusion.
+  const resourceFee = simulation.transactionData.build().resourceFee;
+  simulation.transactionData.setResourceFee(resourceFee + 50_000n);
   const tx = rpc.assembleTransaction(unsigned, simulation).build();
   tx.sign(key);
   const hash = Buffer.from(tx.hash()).toString("hex");
@@ -152,4 +157,28 @@ export async function makeTrip(organizer, operator, config, options, evidence) {
     tripId(deadline), nativeToScVal(title),
   ), `${title}: create_trip`, evidence);
   return scValToNative(id);
+}
+
+export async function tripEvents({ id, ledger }, number) {
+  const health = await server.getHealth();
+  const filters = [{
+    type: "contract", contractIds: [id],
+    topics: [[nativeToScVal("jitney", { type: "symbol" }).toXdr("base64"), "*", tripId(number).toXdr("base64")]],
+  }];
+  const limit = 100;
+  const events = [];
+  let page = await server.getEvents({ filters, startLedger: Math.max(ledger, health.oldestLedger), limit });
+  while (true) {
+    for (const event of page.events) {
+      events.push({
+        name: scValToNative(event.topic[1]),
+        data: scValToNative(event.value),
+        hash: event.txHash,
+        ledger: event.ledger,
+        explorer: `${EXPLORER}${event.txHash}`,
+      });
+    }
+    if (page.events.length < limit) return events;
+    page = await server.getEvents({ filters, cursor: page.cursor, limit });
+  }
 }

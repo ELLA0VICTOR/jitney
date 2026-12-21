@@ -8,8 +8,18 @@ import {
 } from "./testnet.mjs";
 
 const cases = [
-  { title: "Trip A", caps: [20, 20, 20, 12, 12], charges: [12, 12, 12, 12, 12] },
-  { title: "Trip B", caps: [20, 20, 12], charges: [0, 0, 0] },
+  {
+    title: "Trip A", fare: 60, capacity: 5, caps: [20, 20, 20, 12, 12],
+    charges: [12, 12, 12, 12, 12], previews: { 3: [3, 20], 4: [3, 20, 12, 5], 5: [5, 12] },
+  },
+  {
+    title: "Trip B", fare: 60, capacity: 5, caps: [20, 20, 12],
+    charges: [0, 0, 0], previews: { 3: [0, 0] },
+  },
+  {
+    title: "Trip C", fare: 30, capacity: 3, caps: [4, 4, 4, 10, 10, 10],
+    charges: [0, 0, 0, 10, 10, 10], previews: { 6: [3, 10] },
+  },
 ];
 
 async function assertRejected(key, operation, code, label, evidence) {
@@ -22,26 +32,39 @@ async function assertRejected(key, operation, code, label, evidence) {
 async function runTrip(config, actors, scenario, evidence) {
   const { organizer, operator } = actors;
   const riders = actors.riders.slice(0, scenario.caps.length);
-  const { title, caps, charges } = scenario;
+  const { title, fare, capacity, caps, charges, previews } = scenario;
   const transactions = evidence.transactions;
   const call = (method, ...args) => invoke(config.jitney.id, method, ...args);
   const readJitney = (method, ...args) => read(organizer, config.jitney.id, method, ...args);
   const balance = (who) => read(organizer, config.token.id, "balance", address(who));
   const balances = () => Promise.all([operator, config.jitney.id, ...riders].map(balance));
   const before = await balances();
-  const lockTime = await chainTime() + Math.max(60, 12 * riders.length);
+  const lockTime = await chainTime() + Math.max(60, 13 * riders.length);
   const deadline = lockTime + 5;
-  const quote = jny(60);
+  const quote = jny(fare);
   const id = await makeTrip(organizer, operator, config, {
-    title, lockTime, deadline, quote, capacity: 5,
+    title, lockTime, deadline, quote, capacity,
   }, transactions);
   const arg = tripId(id);
-  const trip = { title, id, quote, lockTime, deadline, before };
+  const trip = { title, id, quote, capacity, lockTime, deadline, before, previews: [] };
   evidence.trips.push(trip);
 
   for (const [index, rider] of riders.entries()) {
     await submit(rider, call("join", arg, address(rider), amount(jny(caps[index]))),
       `${title}: Rider ${index + 1} join`, transactions);
+    const expected = previews[index + 1];
+    if (expected) {
+      const preview = await readJitney("preview", arg);
+      const [count, share, nextCap, unlocked] = expected;
+      assert.equal(preview.seated_if_closed_now, count);
+      assert.equal(preview.max_share_if_closed_now, jny(share));
+      if (nextCap !== undefined) {
+        assert.equal(preview.unlock_cap, jny(nextCap));
+        assert.equal(preview.unlock_seated, unlocked);
+      }
+      trip.previews.push(preview);
+      console.log(`${title} · ${index + 1} pledges · ${count} would seat at ${share} JNY`);
+    }
   }
   const locked = caps.reduce((sum, cap) => sum + jny(cap), 0n);
   assert.equal(await balance(config.jitney.id) - before[1], locked, `${title}: locked caps`);
@@ -54,6 +77,7 @@ async function runTrip(config, actors, scenario, evidence) {
   const seated = charges.filter((charge) => charge > 0).length;
   const operatorPaid = seated ? quote : 0n;
   assert.equal(state.seated, seated, `${title}: seated count`);
+  assert.deepEqual(state.status, ["Closed"], `${title}: closed status`);
   assert.equal(await balance(operator) - before[0], operatorPaid, `${title}: operator balance`);
 
   const refunds = caps.map((cap, index) => jny(cap - charges[index]));
@@ -107,7 +131,7 @@ export async function demo() {
     `../evidence/testnet-run-${timestamp.replace(/[:.]/g, "-")}.json`, import.meta.url,
   ));
   try {
-    const labels = ["Organizer", "Operator", ...Array.from({ length: 5 }, (_, index) => `Rider ${index + 1}`)];
+    const labels = ["Organizer", "Operator", ...Array.from({ length: 6 }, (_, index) => `Rider ${index + 1}`)];
     const wallets = [];
     for (const label of labels) wallets.push(await fundedAccount(label, evidence.transactions));
     const [organizer, operator, ...riders] = wallets;

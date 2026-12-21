@@ -37,3 +37,14 @@ pub struct Pledge {
     pub refund: i128,
     pub claimed: bool,
 }
+
+#[contracttype]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct Preview {
+    pub active_pledges: u32,
+    pub seated_if_closed_now: u32,
+    pub max_share_if_closed_now: i128,
+    pub unlock_cap: Option<i128>,
+    pub unlock_seated: u32,
+    pub full: bool,
+}
