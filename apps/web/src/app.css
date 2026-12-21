@@ -282,3 +282,31 @@
 @media (max-width: 640px) {
   .app-layout .seats { grid-template-columns: repeat(min(var(--n), 5), minmax(0, 1fr)); }
 }
+.app-layout .head h1, .app-layout .tcard .tt b { overflow-wrap: anywhere; }
+.app-layout .tabs button, .app-layout .quick button, .app-layout .link, .app-layout .ext, .app-layout .kv button { min-height: 44px; }
+.app-layout .link { display: inline-flex; align-items: center; }
+.app-layout .quick { flex-wrap: wrap; }
+.app-layout .tcard.try { cursor: default; }
+.app-layout .action-main { margin-top: 18px; }
+.app-layout .act .lead.compact { margin: 0; }
+.app-layout .act .tx { margin-bottom: 0; }
+.app-layout .kv { align-items: center; }
+.app-layout .kv button { margin-block: -9px; }
+.app-layout .price .big { overflow-wrap: anywhere; }
+.app-layout .seat { overflow-wrap: anywhere; text-align: center; }
+.app-layout .receipt-table details summary { min-height: 44px; align-content: center; cursor: pointer; }
+.app-layout .receipt-table dd { margin: 0 0 6px; overflow-wrap: anywhere; }
+.app-layout .receipt-table dl { margin: 0; font-size: 13px; }
+.app-layout .receipt-table .m { overflow-wrap: anywhere; }
+.app-layout .about-steps, .app-layout .about-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.app-layout .about-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.app-layout .about-example { margin: 16px 0; }
+.app-layout :is(.about-steps, .about-example, .about-notes) p, .app-layout .about-notes ul { margin: 0; color: var(--ink2); }
+.app-layout .about-notes ul { padding-left: 20px; }
+.app-layout .about-notes li + li { margin-top: 6px; }
+@media (max-width: 640px) {
+  .app-layout .about-steps, .app-layout .about-notes { grid-template-columns: minmax(0, 1fr); }
+  .app-layout .receipt-table :is(td, th) { padding-inline-end: 6px; }
+  .app-layout .receipt-table .ext .ico { display: none; }
+  .app-layout .receipt-table .m { font-size: 12px; }
+}

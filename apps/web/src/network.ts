@@ -170,6 +170,7 @@ export type TripEvent = {
   data: Record<string, unknown>;
   hash: string;
   ledger: number;
+  closedAt: string;
 };
 
 export async function tripEvents(id: bigint): Promise<TripEvent[]> {
@@ -195,6 +196,7 @@ export async function tripEvents(id: bigint): Promise<TripEvent[]> {
       data: scValToNative(event.value) as Record<string, unknown>,
       hash: event.txHash,
       ledger: event.ledger,
+      closedAt: event.ledgerClosedAt,
     })));
     if (page.events.length < limit) return events;
     page = await server.getEvents({ filters, cursor: page.cursor, limit });
