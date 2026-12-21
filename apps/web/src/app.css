@@ -271,3 +271,14 @@
   .app-layout .wal-btn .idn { display: grid; }
   .app-layout .menu { width: min(300px, calc(100vw - 24px)); }
 }
+.app-layout .seg.early { grid-template-columns: repeat(3, 1fr); }
+.app-layout .seg.early button:nth-child(n) { border-top: 0; }
+.app-layout .seg.early button + button { border-left: 1px solid var(--line2); }
+.app-layout .seg button:disabled { color: var(--ink3); cursor: not-allowed; }
+.app-layout .preview-title { font: 500 20px/1.25 var(--disp); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.app-layout .lad b { white-space: normal; overflow-wrap: anywhere; }
+.app-layout .amt button { flex: 0 0 44px; }
+.app-layout .amt input { min-height: 44px; }
+@media (max-width: 640px) {
+  .app-layout .seats { grid-template-columns: repeat(min(var(--n), 5), minmax(0, 1fr)); }
+}
