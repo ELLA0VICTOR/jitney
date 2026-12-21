@@ -139,4 +139,4 @@ The Rust suite includes 10,980,560 ordered selection inputs checked against a br
 
 ## Licence
 
-Jitney is MIT licensed. The app uses the Stellar SDKs, Stellar Wallets Kit, React, React Router, Vite, and IBM Plex through Fontsource under their respective upstream licences. [Jitney MIT licence](LICENSE)
+Jitney is MIT licensed. The app uses the Stellar SDKs, Stellar Wallets Kit, React, React Router, Vite, and IBM Plex through Fontsource under their respective upstream licences. [Jitney MIT licence](LICENSE) · [Bundled dependency licences](https://jitney-opal.vercel.app/third-party-licenses.txt)

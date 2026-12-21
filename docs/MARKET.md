@@ -5,6 +5,8 @@
 3. Would locking a maximum contribution with a refund of the difference have helped?
 4. What would stop you from using this for your next booking?
 
+No interview responses have been collected.
+
 ## Answers
 
 Victor fills this in; never invent quotes
