@@ -1,19 +1,12 @@
-import { spawnSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { Address, Networks, Operation, scValToNative } from "@stellar/stellar-sdk";
+import { generateBindings, stellar } from "./bindings.mjs";
 import {
   checkTestnet, deploymentFile, fundedAccount, RPC_URL, submit, writeJson,
 } from "./testnet.mjs";
 
-const root = fileURLToPath(new URL("..", import.meta.url));
 const output = new URL("../target/wasm32v1-none/release/", import.meta.url);
-
-export function stellar(...args) {
-  const processResult = spawnSync("stellar", args, { cwd: root, stdio: "inherit" });
-  if (processResult.error) throw processResult.error;
-  if (processResult.status !== 0) throw new Error(`stellar ${args.join(" ")} exited ${processResult.status}`);
-}
 
 async function deployContract(key, name, evidence) {
   const wasm = await readFile(new URL(`${name}.wasm`, output));
@@ -32,6 +25,7 @@ async function deployContract(key, name, evidence) {
 export async function deploy() {
   await checkTestnet();
   stellar("contract", "build", "--locked");
+  await generateBindings();
   const transactions = [];
   const deployer = await fundedAccount("Deployer", transactions);
   const token = await deployContract(deployer, "demo_token", transactions);

@@ -35,8 +35,8 @@ async function runTrip(config, actors, scenario, evidence) {
   const { title, fare, capacity, caps, charges, previews } = scenario;
   const transactions = evidence.transactions;
   const call = (method, ...args) => invoke(config.jitney.id, method, ...args);
-  const readJitney = (method, ...args) => read(organizer, config.jitney.id, method, ...args);
-  const balance = (who) => read(organizer, config.token.id, "balance", address(who));
+  const readJitney = (method, ...args) => read(null, config.jitney.id, method, ...args);
+  const balance = (who) => read(null, config.token.id, "balance", address(who));
   const balances = () => Promise.all([operator, config.jitney.id, ...riders].map(balance));
   const before = await balances();
   const lockTime = await chainTime() + Math.max(60, 13 * riders.length);
@@ -66,8 +66,12 @@ async function runTrip(config, actors, scenario, evidence) {
       console.log(`${title} · ${index + 1} pledges · ${count} would seat at ${share} JNY`);
     }
   }
-  const locked = caps.reduce((sum, cap) => sum + jny(cap), 0n);
-  assert.equal(await balance(config.jitney.id) - before[1], locked, `${title}: locked caps`);
+  const [sharedEscrowAfterJoin, ...lockedBalances] = await Promise.all(
+    [config.jitney.id, ...riders].map(balance),
+  );
+  const debits = before.slice(2).map((initial, index) => initial - lockedBalances[index]);
+  assert.deepEqual(debits, caps.map(jny), `${title}: actual amounts locked`);
+  const locked = debits.reduce((sum, debit) => sum + debit, 0n);
 
   console.log(`${title} · #${id} · waiting for the deadline`);
   await waitUntil(deadline);
@@ -96,19 +100,27 @@ async function runTrip(config, actors, scenario, evidence) {
     if (title === "Trip A" && index === 0) {
       const afterFirstClaim = await balances();
       await assertRejected(organizer, operation, 15, "Trip A: Rider 1 AlreadyClaimed", evidence.rejections);
-      assert.deepEqual(await balances(), afterFirstClaim, "a duplicate claim must leave balances unchanged");
+      const [operatorBalance, , ...riderBalances] = await balances();
+      assert.deepEqual([operatorBalance, ...riderBalances],
+        [afterFirstClaim[0], ...afterFirstClaim.slice(2)], "a duplicate claim must leave balances unchanged");
     }
   }
 
   const after = await balances();
-  assert.deepEqual(after, [
-    before[0] + operatorPaid, before[1],
+  // The contract's token balance is shared by all trips. Reconcile this trip
+  // from its fresh wallets so other Testnet activity can run concurrently.
+  assert.deepEqual([after[0], ...after.slice(2)], [
+    before[0] + operatorPaid,
     ...charges.map((charge, index) => before[index + 2] - jny(charge)),
   ]);
-  const refunded = refunds.reduce((sum, refund) => sum + refund, 0n);
+  const refunded = after.slice(2).reduce((sum, final, index) => sum + final - lockedBalances[index], 0n);
+  const finalPledges = await readJitney("get_pledges", arg);
+  for (const [index, pledge] of finalPledges.entries()) {
+    assert.equal(pledge.claimed, refunds[index] > 0n);
+  }
   assert.equal(locked, operatorPaid + refunded, `${title}: escrow reconciliation`);
-  Object.assign(trip, { seated, locked, operatorPaid, refunded, pledges, after });
-  const labels = ["Operator", "Escrow", ...riders.map((_, index) => `Rider ${index + 1}`)];
+  Object.assign(trip, { seated, locked, operatorPaid, refunded, pledges: finalPledges, sharedEscrowAfterJoin, after });
+  const labels = ["Operator", "Shared escrow", ...riders.map((_, index) => `Rider ${index + 1}`)];
   console.table(labels.map((account, index) => ({
     account, before: before[index].toString(), after: after[index].toString(),
   })));
