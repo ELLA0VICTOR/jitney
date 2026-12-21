@@ -68,3 +68,5 @@ The screenshots show live balances, trip IDs, timestamps and receipts. UI differ
 | `/about` | `app-d-about.png` | `app-t-about.png` | `app-m-about.png` |
 
 Implementation and screenshots verified at `d0bdf9e`. [Screenshots](docs/screens)
+
+Fast-forwarded `app-shell` into `main` at `ae0fb1b` after the pass checks.
