@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jitney landing page</title>
+<meta name="claude:search" content="Reference landing page for Jitney, a shared fare on Stellar where every rider locks the most they will pay and a Soroban contract seats the biggest group that can split the quote. Dark asphalt page with bus-yellow bands, a top-down van whose seats fill as riders join, a fare meter that rolls down, a scroll-driven how-it-works route and a fare-split playground.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:ital,wght@0,300..800;1,300..800&family=Geist+Mono:wght@300..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0C0C0B;--bg2:#121210;--bg3:#1A1915;--line:#25231E;--line2:#383530;
+  --ink:#F3EFE4;--ink2:#B7B2A4;--ink3:#827C70;--dim:#34312B;
+  --y:#F5C400;--y2:#FFD31F;--yink:#15130A;--yl:rgba(21,19,10,.16);--yl2:rgba(21,19,10,.34);
+  --paper:#F1ECDF;--pink:#17160F;--pline:#D4CDBA;--pmute:#6F695B;
+  --back:#86D9A0;--stop:#FF6B52;
+  --sans:"Funnel Sans",system-ui,sans-serif;--disp:"Funnel Display","Funnel Sans",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace;
+  --out:cubic-bezier(.16,1,.3,1);--io:cubic-bezier(.65,0,.35,1);--spring:cubic-bezier(.3,1.45,.45,1);
+  --wrap:1240px;--pad:clamp(18px,4vw,48px)
+}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+svg{display:block}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--mono);}
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--y);outline-offset:3px;border-radius:6px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 22px;border-radius:10px;font-weight:600;font-size:16px;letter-spacing:-.005em;transition:background .2s,border-color .2s,color .2s,transform .15s}
+.btn .ico{transition:transform .25s var(--out)}
+.btn:hover .ico{transform:translateX(3px)}
+.btn:active{transform:scale(.97)}
+.btn-y{background:var(--y);color:var(--yink)}
+.btn-y:hover{background:var(--y2)}
+.btn-g{border:1px solid var(--line2);color:var(--ink)}
+.btn-g:hover{border-color:var(--ink3)}
+.btn-k{background:var(--yink);color:var(--y)}
+.btn-k:hover{background:#000}
+.btn-kg{border:1px solid var(--yl2);color:var(--yink)}
+.btn-kg:hover{border-color:var(--yink)}
+.btn-sm{height:40px;padding:0 16px;font-size:15px;border-radius:9px}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(12,12,11,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:600;font-size:21px;letter-spacing:-.03em}
+.logo svg{width:30px;height:30px}
+.nav-links{display:flex;gap:26px;margin-left:12px;font-size:15px;color:var(--ink2)}
+.nav-links a{transition:color .2s}.nav-links a:hover{color:var(--ink)}
+.nav-r{margin-left:auto;display:flex;align-items:center;gap:14px}
+.gh{color:var(--ink2);display:grid;place-items:center;width:40px;height:40px;border-radius:9px}
+.gh:hover{color:var(--ink)}
+.gh .ico{width:20px;height:20px}
+
+/* hero */
+.hero{position:relative;min-height:min(100svh,940px);display:grid;place-items:center;padding:128px 0 96px;overflow:hidden;text-align:center;isolation:isolate}
+.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2}
+.lines path{fill:none;stroke:var(--line2);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.lines .rt{stroke:var(--y);opacity:.55;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 3.4s var(--io) .3s forwards}
+.lines .rt2{stroke:var(--y);opacity:.28}
+.lines circle{fill:var(--bg);stroke:var(--line2);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.lines .rider{fill:var(--y);stroke:none}
+@keyframes draw{to{stroke-dashoffset:0}}
+.seatband{position:absolute;left:0;right:0;top:var(--bt,42%);height:clamp(170px,26vw,300px);transform:translateY(-50%);z-index:-1;pointer-events:none;width:100%}
+.hero-in{position:relative;max-width:980px;padding:0 var(--pad)}
+.h1{font-family:var(--disp);font-weight:500;font-size:clamp(40px,6.2vw,86px);line-height:1.04;letter-spacing:-.045em;margin:0 0 30px}
+.ln{display:block;overflow:hidden;padding:.06em .2em .12em;margin:-.06em -.2em -.12em}
+.ln>span{display:inline-block;transform:translateY(112%);transition:transform 1.1s var(--out);transition-delay:calc(var(--i,0)*110ms + 150ms)}
+.ready .ln>span{transform:none}
+.blk{position:relative;display:inline-block;color:var(--yink);font-weight:600;padding:.02em .3em .1em;margin-top:.1em}
+.blk::before{content:"";position:absolute;inset:0;background:var(--y);border-radius:6px;transform:rotate(-2.4deg) scaleX(0);transform-origin:left center;transition:transform .9s var(--out) .55s;z-index:-1}
+.ready .blk::before{transform:rotate(-2.4deg) scaleX(1)}
+.lede{font-size:clamp(17px,1.4vw,20px);line-height:1.6;color:var(--ink2);max-width:33em;margin:0 auto 14px}
+.facts-line{font-family:var(--mono);font-size:13px;color:var(--ink3);margin:0 0 34px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px}
+.facts-line span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:1.5px;background:var(--y);margin-right:8px;vertical-align:2px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.hero .cta-row{justify-content:center}
+.fine{margin-top:22px;font-size:14px;color:var(--ink3);display:flex;align-items:center;gap:8px}
+.fine .ico{width:16px;height:16px}
+.scroll-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:22px;height:34px;border:1.5px solid var(--line2);border-radius:12px}
+.scroll-cue::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--ink3);animation:cue 1.8s var(--io) infinite}
+@keyframes cue{0%{transform:translateY(0);opacity:1}70%{transform:translateY(10px);opacity:0}100%{opacity:0}}
+
+/* watch section */
+.watch{border-top:1px solid var(--line)}
+.watch-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+.legend{margin:28px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.legend li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink2)}
+.legend i{width:22px;height:22px;border-radius:50%;flex:none;display:block}
+.legend .a{background:var(--bg3);border:1.5px dashed var(--ink3)}
+.legend .b{background:var(--yink);border:5px solid var(--y)}
+.legend .c{width:auto;height:auto;border-radius:0;font:600 13px/1 var(--mono);font-style:normal;color:var(--back)}
+
+/* stage (van) */
+.rig{position:relative}
+.meter{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 28px;align-items:end;padding:20px 22px;border:1px solid var(--line);border-radius:14px;background:var(--bg2)}
+.meter-l small,.fact small{display:block;font-size:13px;color:var(--ink3);margin-bottom:4px}
+.big{display:flex;align-items:baseline;gap:10px;font-family:var(--mono);font-weight:500;font-size:clamp(40px,4.4vw,58px);line-height:1;letter-spacing:-.05em}
+.big .unit{font-size:.3em;font-weight:500;letter-spacing:0;color:var(--ink3)}
+.odo{display:inline-flex;height:1em;overflow:hidden}
+.odo .dg{display:inline-block;height:1em;overflow:hidden}
+.odo .col{display:flex;flex-direction:column;transition:transform .9s var(--spring)}
+.odo .col span,.odo .ch{height:1em;line-height:1;display:block}
+.facts{display:flex;gap:26px}
+.fact b{font-family:var(--mono);font-weight:500;font-size:17px}
+.log{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log b{color:var(--ink2);font-weight:500}
+.stage-box{position:relative;margin-top:14px}
+.sbox{overflow:hidden}
+.stage{position:relative;width:100%;aspect-ratio:1000/500;container-type:inline-size;overflow:hidden}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.veh{transition:transform 1.5s var(--io)}
+.veh.fast{transition:none}
+.seat{position:absolute;left:0;top:0;border-radius:1.2cqw;border:max(1px,.15cqw) solid var(--line2);background:var(--bg);transition:background .45s var(--out),border-color .45s,transform 1.5s var(--io)}
+.seat::after{content:"";position:absolute;left:12%;top:10%;bottom:10%;width:12%;border-radius:.6cqw;border:max(1px,.12cqw) solid var(--line2);transition:border-color .45s}
+.seat.on{background:var(--y);border-color:var(--y)}
+.seat.on::after{border-color:var(--yl2)}
+.seat i{position:absolute;right:8%;bottom:6%;font:500 1.2cqw/1 var(--mono);font-style:normal;color:var(--ink3)}
+.seat.on i{color:var(--yl2)}
+.tok{position:absolute;left:0;top:0;width:5.8cqw;height:5.8cqw;margin:-2.9cqw 0 0 -2.9cqw;border-radius:50%;display:grid;place-items:center;font:500 1.9cqw/1 var(--mono);background:var(--bg3);color:var(--ink);border:max(1px,.16cqw) solid var(--line2);transform:translate(calc((var(--x) + var(--dx,0))*.1cqw),calc(var(--y)*.1cqw));transition:transform 1s var(--out),background .45s,color .45s,border-color .45s,opacity .5s;will-change:transform}
+.tok.wait{border-style:dashed;border-color:var(--ink3)}
+.tok.in{background:var(--yink);color:var(--y);border-color:var(--yink)}
+.tok.off{opacity:0}
+.tok.wait{--dx:0}
+.tok.now{transition:none}
+.moving .tok.in,.moving .gain{transition:transform 1.5s var(--io),opacity .5s}
+.gain{position:absolute;left:0;top:0;font:600 1.6cqw/1 var(--mono);color:var(--back);white-space:nowrap;transform:translate(calc((var(--x) + var(--dx,0))*.1cqw - 50%),calc(var(--y)*.1cqw + 1.2cqw));opacity:0;transition:transform .8s var(--out),opacity .5s}
+.gain.on{opacity:1;transform:translate(calc((var(--x) + var(--dx,0))*.1cqw - 50%),calc(var(--y)*.1cqw - .6cqw))}
+.stg-lbl{position:absolute;font:500 1.35cqw/1.2 var(--sans);color:var(--ink3);white-space:nowrap}
+.van-body{fill:var(--bg2);stroke:var(--line2);stroke-width:1.6}
+.van-glass{fill:none;stroke:var(--line2);stroke-width:1.4}
+.road{stroke:var(--line2);stroke-width:1.5}
+.lane{stroke:var(--line2);stroke-width:3;stroke-dasharray:26 22}
+.curb{stroke:var(--line2);stroke-width:1.5}
+.hint{display:flex;gap:12px;align-items:flex-start;margin-top:10px;min-height:52px;padding:14px 16px;border-top:1px solid var(--line);font-size:15px;color:var(--ink2);transition:opacity .4s}
+.hint .ico{margin-top:3px;color:var(--y)}
+.hint b{color:var(--ink);font-weight:600}
+.hint.hide{opacity:0}
+
+/* sections */
+section{position:relative}
+.sec{padding:clamp(88px,11vw,150px) 0}
+.h2{font-family:var(--disp);font-weight:500;font-size:clamp(30px,3.5vw,50px);line-height:1.06;letter-spacing:-.035em;margin:0 0 18px;text-wrap:balance}
+.sub{font-size:clamp(17px,1.3vw,19px);color:var(--ink2);max-width:36em;margin:0}
+[data-r]{opacity:0;transform:translateY(26px);transition:opacity .9s var(--out),transform .9s var(--out);transition-delay:calc(var(--i,0)*80ms)}
+[data-r].in{opacity:1;transform:none}
+
+/* lit text */
+.lit{padding:clamp(80px,10vw,140px) 0;border-top:1px solid var(--line)}
+.lit p{margin:0;font-family:var(--disp);font-weight:400;font-size:clamp(24px,3vw,42px);line-height:1.22;letter-spacing:-.03em;max-width:24em;text-wrap:pretty}
+.lit p span{color:var(--dim);transition:color .35s}
+.lit p span.on{color:var(--ink)}
+
+/* how it works */
+.how{border-top:1px solid var(--line)}
+.how-head{padding-top:clamp(88px,11vw,140px)}
+.how-track{position:relative;height:420vh}
+.how-pin{position:sticky;top:0;height:100svh;display:flex;align-items:center}
+.how-grid{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);height:min(640px,76svh)}
+.route{position:static;display:flex;flex-direction:column;justify-content:space-between;padding:6px 0 6px 44px}
+.route::before,.route-fill{content:"";position:absolute;left:11px;top:16px;bottom:16px;width:2px;background:var(--line2)}
+.route-fill{background:var(--y);bottom:auto;height:0;transition:height .2s linear}
+.step{position:static}
+.step h3{position:relative;margin:0 0 6px;font-family:var(--disp);font-weight:500;font-size:clamp(19px,1.6vw,23px);letter-spacing:-.02em;color:var(--ink3);transition:color .4s}
+.step h3::before{content:"";position:absolute;left:-41px;top:.32em;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--line2);transition:border-color .4s,background .4s}
+.step p{margin:0;font-size:16px;color:var(--ink3);max-width:26em;transition:color .4s}
+.step.on h3{color:var(--ink)}
+.step.on h3::before,.step.past h3::before{border-color:var(--y);background:var(--y)}
+.step.on p{color:var(--ink2)}
+.panel{position:absolute;top:0;bottom:0;left:calc((100% - clamp(28px,5vw,72px)) * 5 / 12 + clamp(28px,5vw,72px));right:0;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:translateY(18px) scale(.985);transition:opacity .55s var(--out),transform .7s var(--out),visibility 0s .6s}
+.step.on .panel{opacity:1;visibility:visible;transform:none;transition:opacity .55s var(--out),transform .7s var(--out),visibility 0s}
+.pbox{width:100%;max-width:560px}
+
+/* ticket */
+.ticket{position:relative;background:var(--paper);color:var(--pink);border-radius:14px;padding:26px 26px 22px}
+.ticket::before,.ticket::after{content:"";position:absolute;top:118px;width:24px;height:24px;border-radius:50%;background:var(--bg)}
+.ticket::before{left:-12px}.ticket::after{right:-12px}
+.tk-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:22px;margin-bottom:18px;border-bottom:1.5px dashed var(--pline)}
+.tk-top small,.tk-row small{display:block;font-size:12.5px;color:var(--pmute)}
+.tk-top b{font-family:var(--disp);font-weight:600;font-size:23px;letter-spacing:-.03em}
+.tk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.tk-row b{font-family:var(--mono);font-weight:500;font-size:15px}
+.ladder-t{font-size:12.5px;color:var(--pmute);margin-bottom:10px}
+.lad{display:grid;grid-template-columns:76px minmax(0,1fr) 54px;align-items:center;gap:12px;font-size:14px;margin-bottom:7px}
+.lad .bar{height:10px;border-radius:3px;background:var(--pline);overflow:hidden}
+.lad .bar i{display:block;height:100%;width:0;background:var(--pink);transition:width .9s var(--out);transition-delay:calc(var(--i)*90ms + 200ms)}
+.lad.best .bar i{background:#C99F00}
+.lad b{font-family:var(--mono);font-weight:500;text-align:right}
+.step.on .lad .bar i{width:var(--w)}
+
+/* vault */
+.vault{border:1px solid var(--line2);border-radius:14px;background:var(--bg2);overflow:hidden}
+.v-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink2)}
+.v-head .mono{color:var(--ink3);font-size:12px}
+.v-row{display:grid;grid-template-columns:22px 80px minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 20px;border-bottom:1px solid var(--line);font-size:15px;opacity:0;transform:translateY(-10px);transition:opacity .45s var(--out),transform .6s var(--spring);transition-delay:calc(var(--i)*260ms + 250ms)}
+.v-row .ico{color:var(--y);width:16px;height:16px}
+.v-row .mono{color:var(--ink3);font-size:12.5px;overflow:hidden;text-overflow:ellipsis}
+.v-row b{font-family:var(--mono);font-weight:500}
+.step.on .v-row{opacity:1;transform:none}
+.v-foot{display:flex;justify-content:space-between;align-items:baseline;padding:16px 20px;font-size:14px;color:var(--ink3)}
+.v-foot b{font-family:var(--mono);font-weight:600;font-size:26px;color:var(--ink);letter-spacing:-.03em}
+
+/* scan */
+.scan{border:1px solid var(--line2);border-radius:14px;background:var(--bg2);padding:20px}
+.sc-caps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--ink3);margin-bottom:16px}
+.sc-caps .cap{font-family:var(--mono);font-size:14px;color:var(--ink);width:44px;height:34px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:8px;transition:border-color .4s,color .4s,background .4s}
+.sc-caps .cap.new{border-color:var(--y);color:var(--y)}
+.sc-t{width:100%;border-collapse:collapse;font-size:14px}
+.sc-t th{text-align:left;font-weight:500;color:var(--ink3);font-size:12.5px;padding:0 0 8px;border-bottom:1px solid var(--line)}
+.sc-t td{padding:11px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:14px}
+.sc-t tr.row{opacity:0;transition:opacity .35s}
+.sc-t tr.row.on{opacity:1}
+.sc-t tr.no td{color:var(--ink3)}
+.sc-t tr.yes td{color:var(--ink)}
+.sc-t td:last-child{text-align:right;font-family:var(--sans);font-size:14px}
+.sc-t .ok{color:var(--y)}.sc-t .bad{color:var(--ink3)}
+.sc-res{margin-top:16px;font-family:var(--disp);font-weight:500;font-size:20px;letter-spacing:-.02em;min-height:30px}
+.sc-res span{color:var(--y)}
+.sc-code{margin-top:6px;font-size:12px;color:var(--ink3)}
+
+/* payout */
+.pay{border:1px solid var(--line2);border-radius:14px;background:var(--bg2);overflow:hidden}
+.p-row{display:grid;grid-template-columns:96px minmax(0,1fr) 64px 70px;gap:14px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line);font-size:15px;opacity:0;transform:translateX(-8px);transition:opacity .5s var(--out),transform .6s var(--out);transition-delay:calc(var(--i)*120ms + 200ms)}
+.step.on .p-row{opacity:1;transform:none}
+.p-row .bar{height:8px;border-radius:3px;background:var(--line);display:flex;overflow:hidden}
+.p-row .bar i{display:block;height:100%;background:var(--y)}
+.p-row .bar u{display:block;height:100%;background:var(--back)}
+.p-row b{font-family:var(--mono);font-weight:500;text-align:right}
+.p-row .g{color:var(--back)}
+.p-row.op{background:var(--bg3)}
+.p-sum{padding:16px 20px;font-size:15px;color:var(--ink2)}
+.p-sum b{color:var(--ink)}
+
+/* playground (yellow band) */
+.band{background:var(--y);color:var(--yink)}
+.band .sub{color:rgba(21,19,10,.72)}
+.play{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);margin-top:48px;align-items:start}
+.presets{display:flex;flex-wrap:wrap;gap:22px;margin-bottom:24px;font-weight:600;font-size:15px}
+.presets button{padding:6px 0;border-bottom:2px solid transparent;color:rgba(21,19,10,.62);transition:color .2s,border-color .2s}
+.presets button:hover{color:var(--yink)}
+.presets button[aria-pressed=true]{color:var(--yink);border-color:var(--yink)}
+.knobs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.knob{border:1px solid var(--yl2);border-radius:12px;padding:12px 14px}
+.knob label{display:block;font-size:13px;margin-bottom:6px;color:rgba(21,19,10,.7)}
+.step-ctl{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.step-ctl output{font:600 24px/1 var(--mono);letter-spacing:-.02em}
+.step-ctl button{width:44px;height:44px;border-radius:10px;border:1px solid var(--yl2);display:grid;place-items:center;transition:background .2s,border-color .2s}
+.step-ctl button:hover{border-color:var(--yink);background:rgba(21,19,10,.06)}
+.riders{border-top:1px solid var(--yl2)}
+.rider{display:grid;grid-template-columns:72px minmax(0,1fr) 44px 40px;gap:14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--yl)}
+.rider span{font-size:14px;font-weight:600}
+.rider output{font:600 16px/1 var(--mono);text-align:right}
+.rider .rm{width:40px;height:40px;display:grid;place-items:center;border-radius:9px;color:rgba(21,19,10,.55)}
+.rider .rm:hover{color:var(--yink);background:rgba(21,19,10,.07)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--yl2)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--yl2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--yink);margin-top:-9px;border:3px solid var(--y);box-shadow:0 0 0 1px var(--yink)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--yink);border:3px solid var(--y);box-shadow:0 0 0 1px var(--yink)}
+.add{margin-top:14px;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;height:44px}
+.add[disabled]{opacity:.4;cursor:default}
+.band .stage .seat{background:var(--y);border-color:var(--yl2)}
+.band .stage .seat::after{border-color:var(--yl2)}
+.band .stage .seat.on{background:var(--yink);border-color:var(--yink)}
+.band .stage .seat.on::after{border-color:rgba(245,196,0,.35)}
+.band .stage .seat i{color:var(--yl2)}
+.band .stage .seat.on i{color:rgba(245,196,0,.55)}
+.band .tok{background:transparent;color:var(--yink);border-color:var(--yink)}
+.band .tok.wait{border-color:var(--yink)}
+.band .tok.in{background:var(--y);color:var(--yink);border-color:var(--y)}
+.band .gain{color:var(--yink)}
+.band .van-body{fill:rgba(21,19,10,.04);stroke:var(--yink)}
+.band .van-glass,.band .road,.band .curb{stroke:var(--yl2)}
+.band .lane{stroke:var(--yl2)}
+.band .stg-lbl{color:rgba(21,19,10,.6)}
+.out-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px;padding-bottom:18px;border-bottom:1px solid var(--yl2)}
+.out-top .big{font-size:clamp(40px,4.6vw,64px)}
+.out-top .big .unit{color:rgba(21,19,10,.6)}
+.out-top p{margin:0;font-size:15px;max-width:22em}
+.out-hint{display:flex;gap:10px;padding:14px 0;border-bottom:1px solid var(--yl2);font-size:15px;min-height:52px}
+.out-hint .ico{margin-top:3px}
+.ot{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:4px}
+.ot th{text-align:left;font-weight:500;font-size:12.5px;color:rgba(21,19,10,.62);padding:12px 0 8px}
+.ot td{padding:9px 0;border-top:1px solid var(--yl);font-family:var(--mono);}
+.ot td:first-child{font-family:var(--sans);font-weight:600}
+.ot th:not(:first-child),.ot td:not(:first-child){text-align:right}
+
+/* receipt */
+.rc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center}
+.points{margin:32px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.points li{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--ink2)}
+.points .ico{margin-top:4px;color:var(--y)}
+.points b{color:var(--ink);font-weight:600}
+.receipt{position:relative;background:var(--paper);color:var(--pink);padding:30px 28px 34px;max-width:440px;margin-left:auto;font-size:14.5px}
+.receipt svg.edge{position:absolute;left:0;width:100%;height:10px}
+.receipt svg.edge.t{top:-9px}.receipt svg.edge.b{bottom:-9px;transform:scaleY(-1)}
+.receipt svg.edge path{fill:var(--paper)}
+.rc-h{text-align:center;padding-bottom:16px;margin-bottom:12px;border-bottom:1.5px dashed var(--pline)}
+.rc-h b{display:block;font-family:var(--disp);font-weight:600;font-size:21px;letter-spacing:-.03em}
+.rc-h small{color:var(--pmute);font-size:12.5px}
+.rl{display:flex;justify-content:space-between;gap:16px;padding:5px 0;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .5s var(--out);transition-delay:calc(var(--i)*110ms)}
+.receipt.in .rl{opacity:1;transform:none}
+.rl b{font-family:var(--mono);font-weight:500}
+.rl.sep{border-top:1.5px dashed var(--pline);margin-top:8px;padding-top:12px}
+.rl.tot{font-weight:600}
+.rl.tot b{font-weight:600}
+.rl .g{color:#2F7D4A}
+.stamp{position:absolute;right:-18px;bottom:-26px;border:2.5px solid var(--stop);color:var(--stop);border-radius:8px;padding:8px 12px;font-family:var(--disp);font-weight:700;font-size:14px;line-height:1.2;text-align:center;transform:rotate(-7deg) scale(1.5);opacity:0;transition:transform .45s var(--spring),opacity .2s;transition-delay:1.9s;background:rgba(241,236,223,.85)}
+.stamp small{display:block;font-weight:600;font-size:11px;}
+.receipt.in .stamp{transform:rotate(-7deg) scale(1);opacity:1}
+
+/* for whom */
+.who{border-top:1px solid var(--line)}
+.who-list{margin-top:48px;border-top:1px solid var(--line)}
+.who-row{display:grid;grid-template-columns:160px minmax(0,1fr) minmax(0,1.3fr);gap:clamp(18px,4vw,56px);align-items:center;padding:28px 0;border-bottom:1px solid var(--line)}
+.who-row svg{width:150px;height:84px;fill:none;stroke:var(--ink2);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.who-row svg .y{stroke:var(--y)}
+.who-row svg .d{stroke-dasharray:3 360;transition:stroke-dasharray 1.6s var(--io)}
+.who-row.in svg .d{stroke-dasharray:360 360}
+.who-row h3{margin:0;font-family:var(--disp);font-weight:500;font-size:clamp(20px,1.8vw,25px);letter-spacing:-.025em}
+.who-row p{margin:0;color:var(--ink2);font-size:16px}
+
+/* guarantees */
+.gt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);margin-top:48px}
+.gt h3{margin:0 0 6px;font-size:15px;font-weight:600;color:var(--ink3)}
+.gt ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.gt li{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);font-size:16px}
+.gt li .ico{margin-top:4px}
+.gt .yes .ico{color:var(--y)}
+.gt .no li{color:var(--ink2)}
+.gt .no .ico{color:var(--ink3)}
+
+/* proof */
+.proof{border-top:1px solid var(--line)}
+.term{margin-top:40px;border:1px solid var(--line2);border-radius:14px;background:var(--bg2);overflow:hidden}
+.term-h{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink3)}
+.copy{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line2);font-size:13px;color:var(--ink2);transition:border-color .2s,color .2s}
+.copy:hover{border-color:var(--ink3);color:var(--ink)}
+.copy .ico{width:15px;height:15px}
+.term pre{margin:0;padding:20px 18px;overflow-x:auto;font-size:13.5px;line-height:1.8;color:var(--ink2)}
+.term pre .p{color:var(--y)}
+.ids{margin-top:18px;border-top:1px solid var(--line)}
+.id-row{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink3)}
+.id-row code{font-family:var(--mono);font-size:13px;color:var(--ink);overflow-wrap:anywhere}
+
+/* cta */
+.cta{background:var(--y);color:var(--yink);padding:clamp(88px,11vw,150px) 0 0;overflow:hidden}
+.cta .h2{font-size:clamp(34px,4.6vw,64px);max-width:14em}
+.cta .sub{color:rgba(21,19,10,.72);margin-bottom:34px}
+.lanes{margin-top:clamp(64px,8vw,110px);height:84px;border-top:2px solid var(--yink);position:relative;overflow:hidden}
+.lanes .dash{position:absolute;top:38px;left:0;height:8px;width:3200px;animation:lane 1.4s linear infinite}
+@keyframes lane{to{transform:translateX(-96px)}}
+.lanes .bus{position:absolute;top:10px;left:-120px;width:110px;height:60px;animation:busgo 9s var(--io) infinite}
+@keyframes busgo{0%{transform:translateX(0)}60%,100%{transform:translateX(calc(100vw + 260px))}}
+
+/* footer */
+footer{padding:44px 0 56px;border-top:1px solid var(--line);font-size:14px;color:var(--ink3)}
+.f-grid{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.f-links{display:flex;flex-wrap:wrap;gap:22px}
+.f-links a:hover{color:var(--ink)}
+.f-note{margin-top:22px;font-size:13px;max-width:60em}
+
+@media (max-width:1000px){
+  .hero{min-height:auto;padding:118px 0 110px}
+  .watch-grid,.play,.rc-grid{grid-template-columns:minmax(0,1fr)}
+  .nav-links{display:none}
+  .how-track{height:auto}
+  .how-pin{position:static;height:auto;display:block;padding:40px 0 90px}
+  .how-grid{display:block;height:auto}
+  .route{padding-left:40px;gap:56px}
+  .route-fill{display:none}
+  .route::before{background:var(--line2)}
+  .step h3{color:var(--ink)}.step p{color:var(--ink2)}
+  .step h3::before{border-color:var(--y);background:var(--y)}
+  .panel{position:relative;left:auto;right:auto;margin-top:22px;opacity:1;visibility:visible;transform:none;display:block}
+  .receipt{margin:0 auto}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .nav .wrap{height:62px;gap:12px}
+  .nav-r .btn{height:40px;padding:0 14px;font-size:14.5px}
+  .gh{display:none}
+  .meter{grid-template-columns:minmax(0,1fr);padding:16px}
+  .sbox .stage{width:150%;margin-left:-25%}
+  .facts{gap:18px}
+  .tk-grid{grid-template-columns:1fr 1fr}
+  .v-row{grid-template-columns:18px 64px minmax(0,1fr) auto;padding:12px 14px;gap:10px}
+  .p-row{grid-template-columns:70px minmax(0,1fr) 48px 50px;padding:11px 14px;gap:10px;font-size:14px}
+  .knobs{grid-template-columns:1fr 1fr}
+  .who-row{grid-template-columns:minmax(0,1fr);gap:12px}
+  .gt{grid-template-columns:minmax(0,1fr)}
+  .id-row{grid-template-columns:minmax(0,1fr) auto}
+  .id-row span{grid-column:1/-1}
+  .stamp{right:-4px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  .ln>span{transform:none}
+  [data-r]{opacity:1;transform:none}
+  .lanes .bus{display:none}
+  .lines .riders{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+    <symbol id="i-seat" viewBox="0 0 24 24"><path d="M7 4.5h5a2 2 0 0 1 2 2V13H7z"/><path d="M5 13h12.5a1.5 1.5 0 0 1 1.5 1.5V17H5zM7 17v3M17 17v3"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-gh" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.3 3 7.7 7 9.5 4-1.8 7-5.2 7-9.5V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="logo" viewBox="0 0 32 32"><rect x="2.5" y="6.5" width="27" height="19" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M23.5 7v18" stroke="currentColor" stroke-width="2"/><rect x="6.5" y="10" width="5" height="4.6" rx="1.3" fill="currentColor"/><rect x="14" y="10" width="5" height="4.6" rx="1.3" fill="currentColor"/><rect x="6.5" y="17.4" width="5" height="4.6" rx="1.3" fill="currentColor"/><rect x="14" y="17.4" width="5" height="4.6" rx="1.3" fill="#F5C400"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Jitney home"><svg><use href="#logo"/></svg>Jitney</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#try">Try the math</a>
+      <a href="#receipt">Receipts</a>
+      <a href="#who">Who it's for</a>
+    </nav>
+    <div class="nav-r">
+      <a class="gh" href="https://github.com/ELLA0VICTOR/jitney" aria-label="Source on GitHub"><svg class="ico"><use href="#i-gh"/></svg></a>
+      <a class="btn btn-y btn-sm" href="app.html#trips">Open the app<svg class="ico"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" id="hero">
+  <svg class="lines" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path id="r1" d="M-60 700C160 690 300 560 470 540S760 610 940 560 1160 360 1320 330 1460 350 1520 340"/>
+    <path id="r2" d="M-60 230C200 250 360 170 600 190S980 300 1180 250 1400 140 1520 150"/>
+    <path d="M140 -30C170 150 320 240 340 390S250 720 330 940"/>
+    <path d="M1090 -30C1060 150 1150 270 1120 430S980 720 1040 940"/>
+    <path d="M-60 470C220 470 330 400 520 410S900 470 1100 450 1380 380 1520 400"/>
+    <path d="M560 940C610 790 740 740 920 730S1260 790 1520 760"/>
+    <path class="rt" style="--len:1900" d="M-60 700C160 690 300 560 470 540S760 610 940 560 1160 360 1320 330 1460 350 1520 340"/>
+    <path class="rt2" d="M-60 230C200 250 360 170 600 190S980 300 1180 250 1400 140 1520 150"/>
+    <circle cx="470" cy="540" r="5"/><circle cx="940" cy="560" r="5"/><circle cx="1320" cy="330" r="5"/><circle cx="340" cy="390" r="4"/><circle cx="600" cy="190" r="4"/><circle cx="1120" cy="430" r="4"/><circle cx="920" cy="730" r="4"/><circle cx="1180" cy="250" r="4"/>
+    <g class="riders">
+      <circle class="rider" r="4"><animateMotion dur="14s" repeatCount="indefinite" begin="1s"><mpath href="#r1"/></animateMotion></circle>
+      <circle class="rider" r="4"><animateMotion dur="14s" repeatCount="indefinite" begin="5.5s"><mpath href="#r1"/></animateMotion></circle>
+      <circle class="rider" r="3.5"><animateMotion dur="18s" repeatCount="indefinite" begin="2.5s"><mpath href="#r2"/></animateMotion></circle>
+      <circle class="rider" r="3.5"><animateMotion dur="18s" repeatCount="indefinite" begin="10s"><mpath href="#r2"/></animateMotion></circle>
+    </g>
+  </svg>
+  <canvas class="seatband" id="band" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <h1 class="h1"><span class="ln"><span style="--i:0">Name your max.</span></span><span class="ln"><span style="--i:1"><span class="blk">Ride for less.</span></span></span></h1>
+    <p class="lede" data-r style="--i:3">Every rider locks the most they'll pay. A Soroban contract seats the biggest group that can split the fare, pays the driver, and sends everyone the difference.</p>
+    <p class="facts-line" data-r style="--i:4"><span>Stellar Testnet</span><span>Open source</span><span>No wallet needed to try</span></p>
+    <div class="cta-row" data-r style="--i:5">
+      <a class="btn btn-y" href="app.html#trips">Replay the fifth rider<svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-g" href="app.html#new">Start a trip</a>
+    </div>
+  </div>
+  <span class="scroll-cue" aria-hidden="true"></span>
+</section>
+
+<section class="watch sec" id="watch">
+  <div class="wrap watch-grid">
+    <div>
+      <h2 class="h2" data-r>Watch the fifth rider.</h2>
+      <p class="sub" data-r style="--i:1">A 60 JNY trip with five seats. Three riders can pay 20, so three sit. A fourth says 12 and waits. The fifth says 12 too, and now all five ride for 12 each.</p>
+      <ul class="legend" data-r style="--i:2">
+        <li><i class="a"></i>Waiting: their max is locked, no seat yet</li>
+        <li><i class="b"></i>Seated: the number is what they pay</li>
+        <li><i class="c">+8</i>What comes back to them at close</li>
+      </ul>
+    </div>
+    <div class="rig" data-r style="--i:2" aria-label="Animated example: five riders join a trip quoted at 60 JNY">
+      <div class="meter">
+        <div class="meter-l"><small>Per seat if it closed now</small><div class="big"><span class="odo" id="h-odo"></span><span class="unit">JNY</span></div></div>
+        <div class="facts">
+          <div class="fact"><small>Seated</small><b id="h-seated">0 / 5</b></div>
+          <div class="fact"><small>Locked</small><b id="h-locked">0</b></div>
+          <div class="fact"><small>Quote</small><b>60</b></div>
+        </div>
+        <div class="log mono" id="h-log">&rsaquo; create_trip(quote 60, seats 5)</div>
+      </div>
+      <div class="stage-box sbox"><div class="stage" id="h-stage"></div></div>
+      <div class="hint hide" id="h-hint"><svg class="ico"><use href="#i-spark"/></svg><span></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="lit" id="lit">
+  <div class="wrap"><p id="lit-p">Someone always fronts the fare. They pay the driver, chase transfers for days, and quietly cover every rider who drops out. Jitney lets the price find the group instead, and nobody holds the money but the contract.</p></div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap how-head">
+    <h2 class="h2" data-r>Four stops. One contract decides.</h2>
+    <p class="sub" data-r style="--i:1">The rules are fixed when the trip is created. After the first pledge, no one, including the organizer, can change the quote, the seats or the deadline.</p>
+  </div>
+  <div class="how-track" id="how-track">
+    <div class="how-pin">
+      <div class="wrap" style="width:100%">
+        <div class="how-grid">
+          <div class="route" id="route">
+            <span class="route-fill" id="route-fill"></span>
+
+            <article class="step" data-step="0">
+              <h3>Post the quote</h3>
+              <p>The organizer enters the operator's fixed price, the number of seats and when joining closes. Everyone can see what a seat costs at every group size.</p>
+              <div class="panel"><div class="pbox">
+                <div class="ticket">
+                  <div class="tk-top"><div><small>Trip</small><b>Meetup shuttle</b></div><svg class="ico" style="width:28px;height:28px"><use href="#logo"/></svg></div>
+                  <div class="tk-grid">
+                    <div class="tk-row"><small>Quote</small><b>60 JNY</b></div>
+                    <div class="tk-row"><small>Seats</small><b>5</b></div>
+                    <div class="tk-row"><small>Joining closes</small><b>18:00</b></div>
+                    <div class="tk-row"><small>Trip closes</small><b>19:00</b></div>
+                  </div>
+                  <div class="ladder-t">Price per seat by group size</div>
+                  <div class="lad best" style="--i:0;--w:20%"><span>5 riders</span><span class="bar"><i></i></span><b>12</b></div>
+                  <div class="lad" style="--i:1;--w:25%"><span>4 riders</span><span class="bar"><i></i></span><b>15</b></div>
+                  <div class="lad" style="--i:2;--w:33.3%"><span>3 riders</span><span class="bar"><i></i></span><b>20</b></div>
+                  <div class="lad" style="--i:3;--w:50%"><span>2 riders</span><span class="bar"><i></i></span><b>30</b></div>
+                  <div class="lad" style="--i:4;--w:100%"><span>1 rider</span><span class="bar"><i></i></span><b>60</b></div>
+                </div>
+              </div></div>
+            </article>
+
+            <article class="step" data-step="1">
+              <h3>Lock your max</h3>
+              <p>Each rider locks the most they'll pay. It sits in the contract, not with a person, and can be withdrawn freely until joining closes.</p>
+              <div class="panel"><div class="pbox">
+                <div class="vault">
+                  <div class="v-head"><span>Soroban contract</span><span class="mono">trip 12, open</span></div>
+                  <div class="v-row" style="--i:0"><svg class="ico"><use href="#i-lock"/></svg><span>Rider 1</span><span class="mono">GBQK...7QXA</span><b>20</b></div>
+                  <div class="v-row" style="--i:1"><svg class="ico"><use href="#i-lock"/></svg><span>Rider 2</span><span class="mono">GD2M...LW4E</span><b>20</b></div>
+                  <div class="v-row" style="--i:2"><svg class="ico"><use href="#i-lock"/></svg><span>Rider 3</span><span class="mono">GA7T...C3NR</span><b>20</b></div>
+                  <div class="v-row" style="--i:3"><svg class="ico"><use href="#i-lock"/></svg><span>Rider 4</span><span class="mono">GCX5...92HJ</span><b>12</b></div>
+                  <div class="v-row" style="--i:4"><svg class="ico"><use href="#i-lock"/></svg><span>Rider 5</span><span class="mono">GBNE...Q2LM</span><b>12</b></div>
+                  <div class="v-foot"><span>Locked in the contract</span><b><span class="odo" id="v-odo"></span> <span style="font-size:14px;color:var(--ink3);font-weight:500">JNY</span></b></div>
+                </div>
+              </div></div>
+            </article>
+
+            <article class="step" data-step="2">
+              <h3>Anyone closes it</h3>
+              <p>At the deadline, anyone can call close. The contract tries the biggest group first and seats the first one where enough riders can pay an equal share.</p>
+              <div class="panel"><div class="pbox">
+                <div class="scan">
+                  <div class="sc-caps" id="sc-caps"></div>
+                  <table class="sc-t"><thead><tr><th>Group</th><th>Each pays</th><th>Riders who can</th><th>Result</th></tr></thead><tbody id="sc-body"></tbody></table>
+                  <div class="sc-res" id="sc-res"></div>
+                  <div class="sc-code mono" id="sc-code"></div>
+                </div>
+              </div></div>
+            </article>
+
+            <article class="step" data-step="3">
+              <h3>Claim the difference</h3>
+              <p>The operator receives exactly the quote. Every rider claims what they didn't spend, and if no group could afford it, everyone claims everything.</p>
+              <div class="panel"><div class="pbox">
+                <div class="pay">
+                  <div class="p-row op" style="--i:0"><span>Operator</span><span class="bar"><i style="width:100%"></i></span><b>60</b><b>paid</b></div>
+                  <div class="p-row" style="--i:1"><span>Rider 1</span><span class="bar"><i style="width:60%"></i><u style="width:40%"></u></span><b>12</b><b class="g">+8</b></div>
+                  <div class="p-row" style="--i:2"><span>Rider 2</span><span class="bar"><i style="width:60%"></i><u style="width:40%"></u></span><b>12</b><b class="g">+8</b></div>
+                  <div class="p-row" style="--i:3"><span>Rider 3</span><span class="bar"><i style="width:60%"></i><u style="width:40%"></u></span><b>12</b><b class="g">+8</b></div>
+                  <div class="p-row" style="--i:4"><span>Rider 4</span><span class="bar"><i style="width:100%"></i></span><b>12</b><b>0</b></div>
+                  <div class="p-row" style="--i:5"><span>Rider 5</span><span class="bar"><i style="width:100%"></i></span><b>12</b><b>0</b></div>
+                  <div class="p-sum"><b>84 locked = 60 paid + 24 back.</b> The contract ends holding nothing.</div>
+                </div>
+              </div></div>
+            </article>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="try">
+  <div class="wrap">
+    <h2 class="h2" data-r>Try the fifth rider.</h2>
+    <p class="sub" data-r style="--i:1">Move anyone's max and watch who gets a seat. This runs the same seat rule the contract runs at close, right here in your browser.</p>
+    <div class="play">
+      <div data-r style="--i:2">
+        <div class="presets" role="group" aria-label="Example trips">
+          <button data-p="fifth" aria-pressed="true">Fifth rider</button>
+          <button data-p="short" aria-pressed="false">Not enough</button>
+          <button data-p="wait" aria-pressed="false">Waitlist</button>
+        </div>
+        <div class="knobs">
+          <div class="knob"><label for="q-out">Operator quote</label><div class="step-ctl"><button data-k="q" data-d="-1" aria-label="Lower the quote"><svg class="ico"><use href="#i-minus"/></svg></button><output id="q-out">60</output><button data-k="q" data-d="1" aria-label="Raise the quote"><svg class="ico"><use href="#i-plus"/></svg></button></div></div>
+          <div class="knob"><label for="s-out">Seats</label><div class="step-ctl"><button data-k="s" data-d="-1" aria-label="Fewer seats"><svg class="ico"><use href="#i-minus"/></svg></button><output id="s-out">5</output><button data-k="s" data-d="1" aria-label="More seats"><svg class="ico"><use href="#i-plus"/></svg></button></div></div>
+        </div>
+        <div class="riders" id="riders"></div>
+        <button class="add" id="add"><svg class="ico"><use href="#i-plus"/></svg>Add a rider</button>
+      </div>
+      <div data-r style="--i:3">
+        <div class="out-top">
+          <div><div class="big"><span class="odo" id="p-odo"></span><span class="unit">JNY each</span></div></div>
+          <p id="p-line"></p>
+        </div>
+        <div class="sbox"><div class="stage" id="p-stage"></div></div>
+        <div class="out-hint"><svg class="ico"><use href="#i-spark"/></svg><span id="p-hint"></span></div>
+        <table class="ot"><thead><tr><th>Rider</th><th>Max</th><th>Pays</th><th>Gets back</th></tr></thead><tbody id="p-rows"></tbody></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="receipt">
+  <div class="wrap rc-grid">
+    <div>
+      <h2 class="h2" data-r>Every unit accounted for.</h2>
+      <p class="sub" data-r style="--i:1">Shares are split to the smallest unit of the token. What riders locked always equals what the operator received plus what came back.</p>
+      <ul class="points">
+        <li data-r style="--i:2"><svg class="ico"><use href="#i-check"/></svg><span><b>Nobody pays above their max.</b> A seat costs the quote divided by the group, rounded up by at most one unit.</span></li>
+        <li data-r style="--i:3"><svg class="ico"><use href="#i-check"/></svg><span><b>Refunds go to the rider only.</b> Anyone can trigger a claim, but the money only moves to the address that pledged it.</span></li>
+        <li data-r style="--i:4"><svg class="ico"><use href="#i-check"/></svg><span><b>One claim per pledge.</b> A second claim is rejected by the contract and moves nothing.</span></li>
+      </ul>
+    </div>
+    <div class="receipt" id="rcpt">
+      <svg class="edge t" viewBox="0 0 440 10" preserveAspectRatio="none"><path d="M0 10V5l10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5V10z"/></svg>
+      <div class="rc-h"><b>Meetup shuttle</b><small>Trip 12, settled on close</small></div>
+      <div class="rl" style="--i:0"><span>Operator quote</span><b>60.0000000</b></div>
+      <div class="rl" style="--i:1"><span>Seated</span><b>5 of 5</b></div>
+      <div class="rl" style="--i:2"><span>Each seat</span><b>12.0000000</b></div>
+      <div class="rl sep" style="--i:3"><span>Rider 1, max 20</span><b class="g">+8.0000000</b></div>
+      <div class="rl" style="--i:4"><span>Rider 2, max 20</span><b class="g">+8.0000000</b></div>
+      <div class="rl" style="--i:5"><span>Rider 3, max 20</span><b class="g">+8.0000000</b></div>
+      <div class="rl" style="--i:6"><span>Rider 4, max 12</span><b>0</b></div>
+      <div class="rl" style="--i:7"><span>Rider 5, max 12</span><b>0</b></div>
+      <div class="rl sep tot" style="--i:8"><span>Locked</span><b>84.0000000</b></div>
+      <div class="rl" style="--i:9"><span>Paid to operator</span><b>60.0000000</b></div>
+      <div class="rl" style="--i:10"><span>Returned</span><b>24.0000000</b></div>
+      <div class="rl tot" style="--i:11"><span>Left in contract</span><b>0</b></div>
+      <div class="stamp">Second claim rejected<small>Nothing moved</small></div>
+      <svg class="edge b" viewBox="0 0 440 10" preserveAspectRatio="none"><path d="M0 10V5l10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5 10-5 10 5V10z"/></svg>
+    </div>
+  </div>
+</section>
+
+<section class="who sec" id="who">
+  <div class="wrap">
+    <h2 class="h2" data-r>Built for groups that already hold dollars on chain.</h2>
+    <p class="sub" data-r style="--i:1">The first riders are people who meet around crypto anyway and keep sharing the same rides and rooms.</p>
+    <div class="who-list">
+      <div class="who-row" data-r>
+        <svg viewBox="0 0 150 84" aria-hidden="true"><rect x="10" y="22" width="110" height="40" rx="9"/><path d="M100 22v40M10 44h90"/><circle cx="36" cy="66" r="7"/><circle cx="96" cy="66" r="7"/><path class="y d" d="M4 78h142"/></svg>
+        <h3>Meetup shuttles</h3>
+        <p>A ride home after the evening session, booked once the group is real instead of on one person's card.</p>
+      </div>
+      <div class="who-row" data-r>
+        <svg viewBox="0 0 150 84" aria-hidden="true"><path d="M20 56l10-22h70l14 22"/><rect x="12" y="56" width="116" height="14" rx="5"/><circle cx="38" cy="72" r="6"/><circle cx="104" cy="72" r="6"/><path class="y d" d="M12 20c30-14 80-14 120 0"/><circle class="y" cx="132" cy="20" r="3"/></svg>
+        <h3>Conference cars</h3>
+        <p>Airport to venue with people you met in the group chat, and a price that drops each time someone joins.</p>
+      </div>
+      <div class="who-row" data-r>
+        <svg viewBox="0 0 150 84" aria-hidden="true"><path d="M20 74V36l55-24 55 24v38z"/><path d="M60 74V52h30v22"/><rect x="34" y="42" width="14" height="12" rx="2"/><rect x="102" y="42" width="14" height="12" rx="2"/><path class="y d" d="M8 78h134"/></svg>
+        <h3>Team apartments</h3>
+        <p>A hackathon team splitting a fixed-price place, where the room only gets booked if enough people commit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <h2 class="h2" data-r>What Jitney promises, and what it doesn't.</h2>
+    <div class="gt">
+      <div class="yes" data-r style="--i:1">
+        <h3>The contract guarantees</h3>
+        <ul>
+          <li><svg class="ico"><use href="#i-check"/></svg>The largest group that can split the quote within everyone's max gets seated.</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>The operator gets exactly the quote, or nothing if no group can fund it.</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Closing is open to anyone after the deadline, so no organizer can stall it.</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>No admin key. Nothing about a trip can change after the first pledge.</li>
+        </ul>
+      </div>
+      <div class="no" data-r style="--i:2">
+        <h3>It does not promise</h3>
+        <ul>
+          <li><svg class="ico"><use href="#i-x"/></svg>That the ride shows up. The operator is paid at close, so trust in the operator stays.</li>
+          <li><svg class="ico"><use href="#i-x"/></svg>Privacy. Pledges are public on chain, like any Stellar transfer.</li>
+          <li><svg class="ico"><use href="#i-x"/></svg>Real money in this build. JNY is a Testnet demo token with a public faucet.</li>
+          <li><svg class="ico"><use href="#i-x"/></svg>That an address is a person. One person can pledge from two wallets.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="proof sec" id="proof">
+  <div class="wrap">
+    <h2 class="h2" data-r>Run it yourself.</h2>
+    <p class="sub" data-r style="--i:1">One command makes fresh Testnet accounts, plays the fifth rider, an unfunded trip and a waitlist, then checks every balance.</p>
+    <div class="term" data-r style="--i:2">
+      <div class="term-h"><span>Terminal</span><button class="copy" data-copy="git clone https://github.com/ELLA0VICTOR/jitney &amp;&amp; cd jitney &amp;&amp; npm install &amp;&amp; npm run demo"><svg class="ico"><use href="#i-copy"/></svg><span>Copy</span></button></div>
+<pre class="mono"><span class="p">$</span> git clone https://github.com/ELLA0VICTOR/jitney &amp;&amp; cd jitney
+<span class="p">$</span> npm install
+<span class="p">$</span> npm run demo</pre>
+    </div>
+    <div class="ids" data-r style="--i:3">
+      <div class="id-row"><span>Jitney contract</span><code id="cid">CAFZSYFIU4YAUDPVOEEUC7X72JRXNJTCKGQLEWJTI2GDCIZAWEUOD5H4</code><button class="copy" data-copy-el="cid"><svg class="ico"><use href="#i-copy"/></svg><span>Copy</span></button></div>
+      <div class="id-row"><span>JNY token</span><code id="tid">CDUHP7UTOIXXZQNKPH4YVAMTQ5RO56WUB5KUSZCS7MC6TSBSIUS3TIDS</code><button class="copy" data-copy-el="tid"><svg class="ico"><use href="#i-copy"/></svg><span>Copy</span></button></div>
+      <div class="id-row"><span>Network</span><code>Stellar Testnet, Protocol 30</code><span></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="go">
+  <div class="wrap">
+    <h2 class="h2" data-r>Get the group in. Let the price fall.</h2>
+    <p class="sub" data-r style="--i:1">Set the quote, the seats and the deadline, then share the link. The contract handles who's in and what everyone pays.</p>
+    <div class="cta-row" data-r style="--i:2">
+      <a class="btn btn-k" href="app.html#new">Start a trip<svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-kg" href="app.html#trips">Replay the fifth rider</a>
+    </div>
+  </div>
+  <div class="lanes" aria-hidden="true">
+    <svg class="dash" width="3200" height="8"><defs><pattern id="dash" width="96" height="8" patternUnits="userSpaceOnUse"><rect width="52" height="8" rx="2" fill="#15130A"/></pattern></defs><rect width="3200" height="8" fill="url(#dash)"/></svg>
+    <svg class="bus" viewBox="0 0 110 60"><rect x="2" y="6" width="104" height="44" rx="10" fill="#15130A"/><rect x="80" y="12" width="20" height="18" rx="3" fill="#F5C400"/><rect x="12" y="12" width="14" height="12" rx="2" fill="#F5C400"/><rect x="32" y="12" width="14" height="12" rx="2" fill="#F5C400"/><rect x="52" y="12" width="14" height="12" rx="2" fill="#F5C400"/><circle cx="26" cy="50" r="8" fill="#15130A" stroke="#F5C400" stroke-width="3"/><circle cx="84" cy="50" r="8" fill="#15130A" stroke="#F5C400" stroke-width="3"/></svg>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <a class="logo" href="#top"><svg><use href="#logo"/></svg>Jitney</a>
+      <div class="f-links"><a href="app.html#new">Start a trip</a><a href="app.html#trip">Live trip</a><a href="app.html#receipts">Receipts</a><a href="app.html#about">About and limits</a><a href="https://github.com/ELLA0VICTOR/jitney">GitHub</a></div>
+    </div>
+    <p class="f-note">Jitney is a hackathon build for Stellar Hacks: Full Orbit. It runs on Stellar Testnet with a demo token; no real money moves. Reference design: contract and token IDs here are placeholders that the app reads from its deployment file.</p>
+  </div>
+</footer>
+
+<script>
+{
+/* ---------- seat rule (mirror of SPEC 6.4 and 6.5) ---------- */
+const select = (quote, caps, capacity) => {
+  const n = caps.length;
+  for (let k = Math.min(n, capacity); k >= 1; k--) {
+    const limit = Math.ceil(quote / k);
+    const q = [];
+    caps.forEach((c, i) => { if (c >= limit) q.push(i); });
+    if (q.length >= k) {
+      const seated = q.slice(0, k), base = Math.floor(quote / k), rem = quote % k;
+      const charge = caps.map(() => 0);
+      seated.forEach((idx, j) => { charge[idx] = base + (j < rem ? 1 : 0); });
+      return { k, limit, seated, charge, refund: caps.map((c, i) => c - charge[i]) };
+    }
+  }
+  return { k: 0, limit: 0, seated: [], charge: caps.map(() => 0), refund: caps.slice() };
+};
+const preview = (quote, caps, capacity) => {
+  const cur = select(quote, caps, capacity).k;
+  if (caps.length >= capacity * 2) return null;
+  for (let k2 = capacity; k2 > cur; k2--) {
+    const need = Math.ceil(quote / k2);
+    if (caps.filter(c => c >= need).length + 1 >= k2) return { cap: need, seated: k2 };
+  }
+  return null;
+};
+const hintText = (quote, caps, capacity) => {
+  const p = preview(quote, caps, capacity);
+  if (caps.length >= capacity * 2) return 'The waitlist is full. Pledges reopen if someone withdraws.';
+  if (select(quote, caps, capacity).k === capacity) return `All ${capacity} seats are filled. Anyone else who joins waits, and gets their full pledge back if no seat opens.`;
+  if (!p) return 'No single pledge can add a seat right now.';
+  return `One more rider who can pay up to <b>${p.cap} JNY</b> seats ${p.seated} and drops everyone's price to ${p.cap}.`;
+};
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- rolling meter ---------- */
+const Odo = (el) => {
+  let last = '';
+  return (v) => {
+    const s = v == null ? '-' : String(v);
+    if (s === last) return;
+    if (s.length !== last.length || /\D/.test(s + last)) {
+      el.innerHTML = [...s].map(ch => /\d/.test(ch)
+        ? `<span class="dg"><span class="col">${[0,1,2,3,4,5,6,7,8,9].map(d => `<span>${d}</span>`).join('')}</span></span>`
+        : `<span class="ch">${ch === '-' ? '&ndash;' : ch}</span>`).join('');
+      el.offsetHeight;
+    }
+    [...s].forEach((ch, i) => {
+      const col = el.children[i] && el.children[i].querySelector('.col');
+      if (col) col.style.transform = `translateY(${-Number(ch) * 10}%)`;
+    });
+    last = s;
+  };
+};
+
+/* ---------- van stage ---------- */
+const Van = (host) => {
+  const H = 500, curbY = 418;
+  let cap = 0, geo = null, toks = [], gains = [];
+  const build = (capacity) => {
+    cap = capacity;
+    const cols = Math.ceil(cap / 2), sw = 104, sh = 82, gx = 16;
+    const bodyW = 46 + cols * sw + (cols - 1) * gx + 34 + 150, bodyH = 262;
+    const x0 = Math.round((1000 - bodyW) / 2), y0 = 66;
+    const seats = [];
+    for (let i = 0; i < cap; i++) {
+      const col = Math.floor(i / 2), row = i % 2;
+      const x = x0 + bodyW - 150 - 34 - (col + 1) * sw - col * gx;
+      const y = row ? y0 + bodyH - 26 - sh : y0 + 26;
+      seats.push({ x, y, w: sw, h: sh, cx: x + sw / 2, cy: y + sh / 2 });
+    }
+    geo = { x0, y0, bodyW, bodyH, seats };
+    const fx = x0 + bodyW;
+    host.innerHTML = `
+      <svg viewBox="0 0 1000 ${H}" aria-hidden="true">
+        <line class="lane" x1="-200" y1="30" x2="1200" y2="30"/>
+        <line class="curb" x1="-200" y1="362" x2="1200" y2="362"/>
+        <g class="veh">
+          <rect class="van-body" x="${x0}" y="${y0}" width="${bodyW}" height="${bodyH}" rx="30"/>
+          <path class="van-glass" d="M${fx - 70} ${y0 + 22}q46 8 50 ${bodyH / 2 - 22}q-4 ${bodyH / 2 - 22} -50 ${bodyH / 2 - 22}"/>
+          <line class="van-glass" x1="${fx - 140}" y1="${y0 + 14}" x2="${fx - 140}" y2="${y0 + bodyH - 14}"/>
+          <circle class="van-glass" cx="${fx - 104}" cy="${y0 + 64}" r="20"/>
+          <line class="van-glass" x1="${fx - 124}" y1="${y0 + 64}" x2="${fx - 84}" y2="${y0 + 64}"/>
+        </g>
+      </svg>
+      <span class="stg-lbl veh" style="left:${(fx - 128) / 10}%;top:${(y0 + 98) / H * 100}%">Driver</span>
+      <span class="stg-lbl" style="left:${x0 / 10}%;top:${370 / H * 100}%">Waiting</span>
+      ${seats.map((s, i) => `<div class="seat veh" style="width:${s.w / 10}%;height:${s.h / H * 100}%;left:${s.x / 10}%;top:${s.y / H * 100}%"><i>${i + 1}</i></div>`).join('')}`;
+    toks = []; gains = [];
+  };
+  const setDx = (dx, instant) => {
+    host.style.setProperty('--dx', dx);
+    host.querySelectorAll('.veh').forEach(el => {
+      el.classList.toggle('fast', !!instant);
+      el.style.transform = el instanceof SVGElement ? `translateX(${dx}px)` : `translateX(${dx * 0.1}cqw)`;
+    });
+    host.classList.toggle('moving', !instant);
+    clearTimeout(host._mv); if (!instant) host._mv = setTimeout(() => host.classList.remove('moving'), 1600);
+    toks.forEach(t => t.classList.toggle('now', !!instant && t.classList.contains('in')));
+    gains.forEach(g => g.classList.toggle('now', !!instant));
+  };
+  const ensure = (n) => {
+    while (toks.length < n) {
+      const t = document.createElement('div');
+      t.className = 'tok off now';
+      t.style.setProperty('--x', -80); t.style.setProperty('--y', curbY);
+      host.appendChild(t); toks.push(t);
+      const g = document.createElement('div');
+      g.className = 'gain'; host.appendChild(g); gains.push(g);
+      t.offsetHeight; t.classList.remove('now');
+    }
+    while (toks.length > n) { toks.pop().remove(); gains.pop().remove(); }
+  };
+  /* riders: [{cap, here}] ; opts.settled shows charges and refunds */
+  const render = (quote, riders, opts = {}) => {
+    ensure(riders.length);
+    const idx = [], caps = [];
+    riders.forEach((r, i) => { if (r.here) { idx.push(i); caps.push(r.cap); } });
+    const sel = select(quote, caps, cap);
+    const seatOf = new Map(sel.seated.map((ci, j) => [idx[ci], j]));
+    const waiting = idx.filter(i => !seatOf.has(i));
+    const wx0 = geo.x0 + 30, spacing = Math.min(70, (geo.bodyW - 60) / Math.max(1, waiting.length - 1 || 1));
+    host.querySelectorAll('.seat').forEach((s, j) => s.classList.toggle('on', j < sel.k));
+    riders.forEach((r, i) => {
+      const t = toks[i], g = gains[i];
+      let x = -80, y = curbY, cls = 'tok off';
+      if (r.here && seatOf.has(i)) { const s = geo.seats[seatOf.get(i)]; x = s.cx + 8; y = s.cy; cls = 'tok in'; }
+      else if (r.here) { x = wx0 + waiting.indexOf(i) * spacing; y = curbY; cls = 'tok wait'; }
+      t.className = cls + (t.classList.contains('now') ? ' now' : '');
+      t.style.setProperty('--x', x); t.style.setProperty('--y', y);
+      const ci = idx.indexOf(i);
+      const charge = ci >= 0 ? sel.charge[ci] : 0, back = ci >= 0 ? sel.refund[ci] : 0;
+      t.textContent = opts.settled && seatOf.has(i) ? charge : r.cap;
+      g.style.setProperty('--x', x); g.style.setProperty('--y', y - 52);
+      g.textContent = `+${back} back`;
+      g.classList.toggle('on', !!opts.settled && r.here && back > 0 && seatOf.has(i));
+      g.classList.toggle('now', t.classList.contains('now'));
+    });
+    return { sel, caps };
+  };
+  return { build, render, setDx, get cap() { return cap; } };
+};
+
+/* ---------- nav + intro ---------- */
+const nav = document.getElementById('nav');
+const onScrollNav = () => nav.classList.toggle('solid', scrollY > 8);
+addEventListener('scroll', onScrollNav, { passive: true }); onScrollNav();
+requestAnimationFrame(() => document.body.classList.add('ready'));
+
+/* ---------- reveals ---------- */
+const revealIO = new IntersectionObserver((es) => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); } });
+}, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+document.querySelectorAll('[data-r], .receipt, .who-row').forEach(el => revealIO.observe(el));
+
+
+/* ---------- hero band: seat columns riding a fare curve ---------- */
+const band = document.getElementById('band');
+const bctx = band.getContext('2d');
+let bw = 0, bh = 0, dpr = 1, bandOn = false, bandRaf = 0, bt0 = performance.now();
+const h1El = document.querySelector('.hero .h1');
+const sizeBand = () => {
+  const hr = band.parentElement.getBoundingClientRect(), r1 = h1El.getBoundingClientRect();
+  band.parentElement.style.setProperty('--bt', `${r1.top - hr.top + r1.height * 0.6}px`);
+  dpr = Math.min(2, devicePixelRatio || 1);
+  bw = band.clientWidth; bh = band.clientHeight;
+  band.width = Math.round(bw * dpr); band.height = Math.round(bh * dpr);
+  bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+};
+const drawBand = (t) => {
+  bctx.clearRect(0, 0, bw, bh);
+  const step = bw < 640 ? 10 : 13, sq = step - 4, cols = Math.ceil(bw / step) + 1, mid = bh / 2;
+  for (let i = 0; i < cols; i++) {
+    const x = i * step, u = x / bw;
+    const cy = mid + Math.sin(u * 5.2 + t * 0.00035) * bh * 0.12 + Math.sin(u * 13 - t * 0.0006) * bh * 0.04 + (u - 0.5) * bh * 0.14;
+    const span = Math.round(bh * (0.16 + 0.07 * (1 + Math.sin(u * 9 + t * 0.0009))) / step);
+    const d = Math.abs(u - 0.5);
+    const clear = bw < 640 ? 0.5 : 0.19;
+    const fade = d < clear ? 0.12 : d < clear + 0.07 ? 0.32 : d < clear + 0.15 ? 0.62 : 1;
+    for (let j = -span; j <= span; j++) {
+      const y = cy + j * step;
+      const core = Math.abs(j) <= Math.max(1, Math.round(span * 0.45));
+      bctx.globalAlpha = (core ? 0.92 : 0.7) * fade;
+      bctx.fillStyle = core ? '#F5C400' : '#383530';
+      bctx.beginPath(); bctx.roundRect(x, y - sq / 2, sq, sq, 2); bctx.fill();
+    }
+    bctx.globalAlpha = 0.45 * fade; bctx.fillStyle = '#827C70';
+    const wick = (span + 1.6 + Math.sin(i * 1.7) * 1.1) * step;
+    bctx.fillRect(x + sq / 2 - 0.5, cy - wick, 1, step * 0.9);
+    bctx.fillRect(x + sq / 2 - 0.5, cy + wick - step * 0.9, 1, step * 0.9);
+  }
+  bctx.globalAlpha = 1;
+};
+const loopBand = (now) => { drawBand(now - bt0); if (bandOn) bandRaf = requestAnimationFrame(loopBand); };
+sizeBand(); drawBand(0);
+document.fonts && document.fonts.ready.then(() => { sizeBand(); drawBand(performance.now() - bt0); });
+addEventListener('resize', () => { sizeBand(); drawBand(performance.now() - bt0); });
+if (reduce) {
+  document.querySelectorAll('.lines .riders').forEach(g => g.remove());
+} else {
+  new IntersectionObserver(([e]) => {
+    bandOn = e.isIntersecting; cancelAnimationFrame(bandRaf);
+    if (bandOn) bandRaf = requestAnimationFrame(loopBand);
+  }).observe(band);
+}
+
+/* ---------- hero loop ---------- */
+const hOdo = Odo(document.getElementById('h-odo'));
+const hStage = Van(document.getElementById('h-stage'));
+hStage.build(5);
+const hSeated = document.getElementById('h-seated'), hLocked = document.getElementById('h-locked');
+const hLog = document.getElementById('h-log'), hHint = document.getElementById('h-hint');
+const HCAPS = [20, 20, 20, 12, 12], HQ = 60;
+let hRiders = HCAPS.map(c => ({ cap: c, here: false }));
+const hDraw = (settled) => {
+  const { sel, caps } = hStage.render(HQ, hRiders, { settled });
+  hOdo(sel.k ? Math.max(...sel.charge) : null);
+  hSeated.textContent = `${sel.k} / 5`;
+  hLocked.textContent = caps.reduce((a, b) => a + b, 0);
+  return { sel, caps };
+};
+const say = (html) => { hLog.innerHTML = '&rsaquo; ' + html; };
+const hint = (html) => { hHint.querySelector('span').innerHTML = html || ''; hHint.classList.toggle('hide', !html); };
+const wait = (ms) => new Promise(r => setTimeout(r, ms));
+hDraw(false);
+let heroOn = false, heroRunning = false;
+const heroLoop = async () => {
+  if (heroRunning) return; heroRunning = true;
+  while (heroOn) {
+    hRiders = HCAPS.map(c => ({ cap: c, here: false }));
+    hStage.setDx(-1150, true); hDraw(false); hint(''); say('create_trip(quote 60, seats 5)');
+    await wait(60); hStage.setDx(0, false); await wait(1500);
+    for (let i = 0; i < 5 && heroOn; i++) {
+      hRiders[i].here = true;
+      const { sel, caps } = hDraw(false);
+      say(`join(rider ${i + 1}, max ${HCAPS[i]}) <b>&rarr; ${sel.k ? `${sel.k} seated at ${Math.max(...sel.charge)}` : 'no group yet'}</b>`);
+      hint(i >= 2 ? hintText(HQ, caps, 5).replace('The waitlist is full. Pledges reopen if someone withdraws.', '') : '');
+      await wait(i === 2 || i === 4 ? 2300 : 1500);
+    }
+    if (!heroOn) break;
+    hDraw(true); hint(''); say('close() <b>&rarr; operator +60, riders 1 to 3 get 8 back</b>');
+    await wait(3600);
+    if (!heroOn) break;
+    hStage.setDx(1250, false); await wait(1700);
+  }
+  heroRunning = false;
+};
+if (reduce) {
+  hRiders = HCAPS.map(c => ({ cap: c, here: true })); hDraw(true);
+  say('close() <b>&rarr; operator +60, riders 1 to 3 get 8 back</b>');
+} else {
+  const heroIO = new IntersectionObserver(([e]) => { heroOn = e.isIntersecting; if (heroOn) heroLoop(); }, { threshold: 0.2 });
+  heroIO.observe(document.getElementById('h-stage'));
+}
+
+/* ---------- lit text ---------- */
+const litP = document.getElementById('lit-p');
+litP.innerHTML = litP.textContent.split(' ').map(w => `<span>${w}</span>`).join(' ');
+const litWords = [...litP.children];
+const litSec = document.getElementById('lit');
+const onLit = () => {
+  const r = litSec.getBoundingClientRect(), vh = innerHeight;
+  const p = reduce ? 1 : Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.2)));
+  const n = Math.round(p * litWords.length * 1.15);
+  litWords.forEach((w, i) => w.classList.toggle('on', i < n));
+};
+
+/* ---------- how it works ---------- */
+const track = document.getElementById('how-track');
+const steps = [...document.querySelectorAll('.step')];
+const fill = document.getElementById('route-fill');
+const vOdo = Odo(document.getElementById('v-odo'));
+let curStep = -1, scanTimer = null;
+const desktopHow = () => innerWidth > 1000;
+const setStep = (i) => {
+  if (i === curStep) return; curStep = i;
+  steps.forEach((s, j) => { s.classList.toggle('on', j === i); s.classList.toggle('past', j < i); });
+  if (i === 1) { vOdo(0); setTimeout(() => vOdo(84), 1500); }
+  if (i === 2) runScan(); else stopScan();
+};
+const onHow = () => {
+  if (!desktopHow()) return;
+  const r = track.getBoundingClientRect();
+  const total = track.offsetHeight - innerHeight;
+  const p = Math.min(1, Math.max(0, -r.top / total));
+  fill.style.height = `calc(${p} * (100% - 32px))`;
+  setStep(Math.min(3, Math.floor(p * 4)));
+};
+/* mobile: activate each step when it scrolls in */
+const stepIO = new IntersectionObserver((es) => {
+  if (desktopHow()) return;
+  es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const i = Number(e.target.dataset.step);
+    e.target.classList.add('on');
+    if (i === 1) { vOdo(0); setTimeout(() => vOdo(84), 1500); }
+    if (i === 2) runScan();
+  });
+}, { threshold: 0.35 });
+steps.forEach(s => stepIO.observe(s));
+
+const scCaps = document.getElementById('sc-caps'), scBody = document.getElementById('sc-body');
+const scRes = document.getElementById('sc-res'), scCode = document.getElementById('sc-code');
+const scanPhase = async (caps, newIdx, token) => {
+  scCaps.innerHTML = 'Locked maxes' + caps.map((c, i) => `<span class="cap${i === newIdx ? ' new' : ''}">${c}</span>`).join('');
+  scBody.innerHTML = ''; scRes.innerHTML = ''; scCode.textContent = '';
+  const k0 = Math.min(caps.length, 5);
+  for (let k = k0; k >= 1; k--) {
+    if (token !== scanTok) return false;
+    const each = Math.ceil(60 / k), can = caps.filter(c => c >= each).length, ok = can >= k;
+    const tr = document.createElement('tr');
+    tr.className = 'row ' + (ok ? 'yes' : 'no');
+    tr.innerHTML = `<td>${k} riders</td><td>${each}</td><td>${can} of ${caps.length}</td><td>${ok ? '<span class="ok">Seat ' + k + '</span>' : '<span class="bad">Too few</span>'}</td>`;
+    scBody.appendChild(tr); tr.offsetHeight; tr.classList.add('on');
+    await wait(reduce ? 0 : 750);
+    if (ok) {
+      scRes.innerHTML = `${k} seated at <span>${Math.max(...select(60, caps, 5).charge)} JNY</span> each`;
+      scCode.textContent = `select(60, [${caps.join(', ')}], 5) = ${k} seats`;
+      return true;
+    }
+  }
+  return true;
+};
+let scanTok = 0;
+const runScan = async () => {
+  const my = ++scanTok;
+  do {
+    if (!(await scanPhase([20, 20, 20, 12], -1, my))) return;
+    await wait(reduce ? 0 : 2200); if (my !== scanTok) return;
+    if (!(await scanPhase([20, 20, 20, 12, 12], 4, my))) return;
+    await wait(reduce ? 0 : 3200);
+  } while (my === scanTok && !reduce);
+};
+const stopScan = () => { scanTok++; };
+
+/* ---------- playground ---------- */
+const PRE = {
+  fifth: { q: 60, s: 5, caps: [20, 20, 20, 12, 12] },
+  short: { q: 60, s: 5, caps: [20, 20, 12] },
+  wait: { q: 30, s: 3, caps: [4, 4, 4, 10, 10, 10] }
+};
+const pOdo = Odo(document.getElementById('p-odo'));
+const pVan = Van(document.getElementById('p-stage'));
+let P = JSON.parse(JSON.stringify(PRE.fifth));
+const ridersEl = document.getElementById('riders'), addBtn = document.getElementById('add');
+const drawRiders = () => {
+  ridersEl.innerHTML = P.caps.map((c, i) => `
+    <div class="rider"><span>Rider ${i + 1}</span>
+      <input type="range" id="cap-${i}" min="1" max="${P.q}" value="${Math.min(c, P.q)}" data-i="${i}" aria-label="Rider ${i + 1} max">
+      <output>${Math.min(c, P.q)}</output>
+      <button class="rm" data-rm="${i}" aria-label="Remove rider ${i + 1}"><svg class="ico"><use href="#i-x"/></svg></button></div>`).join('');
+  addBtn.disabled = P.caps.length >= P.s * 2;
+};
+const drawPlay = () => {
+  P.caps = P.caps.map(c => Math.min(c, P.q));
+  document.getElementById('q-out').textContent = P.q;
+  document.getElementById('s-out').textContent = P.s;
+  if (pVan.cap !== P.s) pVan.build(P.s);
+  const riders = P.caps.map(c => ({ cap: c, here: true }));
+  const { sel } = pVan.render(P.q, riders, { settled: true });
+  pOdo(sel.k ? Math.max(...sel.charge) : null);
+  const back = sel.refund.reduce((a, b) => a + b, 0);
+  document.getElementById('p-line').textContent = sel.k
+    ? `${sel.k} of ${P.s} seats filled. The operator gets ${P.q}, and ${back} JNY goes back to riders.`
+    : `No group can pay ${P.q} within everyone's max, so the operator gets nothing and everyone takes their pledge back.`;
+  document.getElementById('p-hint').innerHTML = hintText(P.q, P.caps, P.s);
+  document.getElementById('p-rows').innerHTML = P.caps.map((c, i) => `<tr><td>Rider ${i + 1}</td><td>${c}</td><td>${sel.charge[i] || '0'}</td><td>${sel.refund[i]}</td></tr>`).join('');
+  addBtn.disabled = P.caps.length >= P.s * 2;
+};
+ridersEl.addEventListener('input', (e) => {
+  const i = e.target.dataset.i; if (i == null) return;
+  P.caps[i] = Number(e.target.value); e.target.nextElementSibling.textContent = e.target.value; drawPlay();
+});
+ridersEl.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-rm]'); if (!b) return;
+  P.caps.splice(Number(b.dataset.rm), 1); drawRiders(); drawPlay(); clearPreset();
+});
+addBtn.addEventListener('click', () => {
+  if (P.caps.length >= P.s * 2) return;
+  P.caps.push(Math.ceil(P.q / P.s)); drawRiders(); drawPlay(); clearPreset();
+});
+document.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => {
+  const d = Number(b.dataset.d);
+  if (b.dataset.k === 'q') P.q = Math.min(240, Math.max(P.s, P.q + d * (P.q >= 100 ? 5 : 1)));
+  else { P.s = Math.min(8, Math.max(2, P.s + d)); P.caps = P.caps.slice(0, P.s * 2); P.q = Math.max(P.q, P.s); }
+  drawRiders(); drawPlay(); clearPreset();
+}));
+const presetBtns = [...document.querySelectorAll('[data-p]')];
+const clearPreset = () => presetBtns.forEach(b => b.setAttribute('aria-pressed', 'false'));
+presetBtns.forEach(b => b.addEventListener('click', () => {
+  P = JSON.parse(JSON.stringify(PRE[b.dataset.p]));
+  presetBtns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  drawRiders(); drawPlay();
+}));
+drawRiders(); drawPlay();
+
+/* ---------- copy ---------- */
+document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+  const txt = b.dataset.copy || document.getElementById(b.dataset.copyEl).textContent;
+  const lbl = b.querySelector('span');
+  try { await navigator.clipboard.writeText(txt); lbl.textContent = 'Copied'; }
+  catch (err) { lbl.textContent = 'Select and copy'; }
+  setTimeout(() => { lbl.textContent = 'Copy'; }, 1600);
+}));
+
+/* ---------- scroll loop ---------- */
+let ticking = false;
+const onScroll = () => {
+  if (ticking) return; ticking = true;
+  requestAnimationFrame(() => { onLit(); onHow(); ticking = false; });
+};
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', onScroll);
+onScroll();
+}
+</script>
+</body>
+</html>

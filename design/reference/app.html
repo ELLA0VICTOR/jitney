@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jitney app screens</title>
+<meta name="claude:search" content="Reference app screens for Jitney, a shared fare on Stellar Testnet: start a trip with a live fare ladder, a live trip page where a top-down van fills its seats as riders lock their max, a join panel that previews the effect of a pledge, a settled trip with claims and a rejected second claim, and a receipts list of contract events.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:ital,wght@0,300..800;1,300..800&family=Geist+Mono:wght@300..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0C0C0B;--bg2:#121210;--bg3:#1A1915;--line:#25231E;--line2:#383530;
+  --ink:#F3EFE4;--ink2:#B7B2A4;--ink3:#827C70;--dim:#34312B;
+  --y:#F5C400;--y2:#FFD31F;--yink:#15130A;--yl:rgba(21,19,10,.16);--yl2:rgba(21,19,10,.34);
+  --paper:#F1ECDF;--pink:#17160F;--pline:#D4CDBA;--pmute:#6F695B;
+  --back:#86D9A0;--stop:#FF6B52;
+  --sans:"Funnel Sans",system-ui,sans-serif;--disp:"Funnel Display","Funnel Sans",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace;
+  --out:cubic-bezier(.16,1,.3,1);--io:cubic-bezier(.65,0,.35,1);--spring:cubic-bezier(.3,1.45,.45,1);
+  --pad:clamp(16px,3vw,36px)
+}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;padding:0}
+svg{display:block}
+.mono{font-family:var(--mono);}
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--y);outline-offset:2px;border-radius:6px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:48px;padding:0 20px;border-radius:10px;font-weight:600;font-size:15.5px;transition:background .2s,border-color .2s,color .2s,transform .15s,opacity .2s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-y{background:var(--y);color:var(--yink)}.btn-y:hover{background:var(--y2)}
+.btn-g{border:1px solid var(--line2)}.btn-g:hover{border-color:var(--ink3)}
+.btn[disabled]{opacity:.42;cursor:not-allowed;transform:none}
+.btn-sm{height:38px;padding:0 14px;font-size:14px;border-radius:9px}
+.btn-w{width:100%}
+
+/* app bar */
+.bar{position:sticky;top:0;z-index:40;background:rgba(12,12,11,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;gap:22px;height:64px;padding:0 var(--pad)}
+.logo{display:flex;align-items:center;gap:9px;font-family:var(--disp);font-weight:600;font-size:19px;letter-spacing:-.03em}
+.logo svg{width:28px;height:28px}
+.tabs{display:flex;gap:4px;margin-left:8px}
+.tabs a{height:38px;display:flex;align-items:center;padding:0 12px;border-radius:8px;font-size:14.5px;color:var(--ink2);transition:color .2s,background .2s}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current=page]{color:var(--ink);background:var(--bg3)}
+.bar-r{margin-left:auto;display:flex;align-items:center;gap:16px}
+.net{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink3)}
+.net i{width:7px;height:7px;background:var(--y);border-radius:2px}
+.net b{font-family:var(--mono);font-weight:400;color:var(--ink2)}
+.wal{position:relative}
+.wal-btn{display:flex;align-items:center;gap:10px;height:42px;padding:0 10px 0 6px;border:1px solid var(--line2);border-radius:10px;transition:border-color .2s}
+.wal-btn:hover{border-color:var(--ink3)}
+.wal-btn b{font-weight:600;font-size:14.5px}
+.wal-btn span{font-size:12.5px;color:var(--ink3)}
+.idn{width:28px;height:28px;border-radius:7px;background:var(--bg3);display:grid;grid-template-columns:repeat(5,1fr);padding:4px;gap:1px;flex:none}
+.idn i{border-radius:1px}
+.idn i.f{background:var(--y)}
+.menu{position:absolute;right:0;top:50px;width:320px;background:var(--bg2);border:1px solid var(--line2);border-radius:14px;padding:8px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s var(--out),transform .3s var(--out),visibility 0s .3s;z-index:60}
+.menu.open{opacity:1;visibility:visible;transform:none;transition:opacity .2s var(--out),transform .3s var(--out),visibility 0s}
+.menu-h{padding:8px 10px 10px;font-size:12.5px;color:var(--ink3);border-bottom:1px solid var(--line);margin-bottom:6px}
+.mi{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:9px;text-align:left;transition:background .15s}
+.mi:hover{background:var(--bg3)}
+.mi b{font-weight:600;font-size:14.5px}
+.mi span{margin-left:auto;font-family:var(--mono);font-size:12.5px;color:var(--ink3)}
+.mi[aria-checked=true] b::after{content:" (active)";font-weight:400;color:var(--ink3)}
+.menu-f{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}
+.menu-f .mi{color:var(--ink2);font-size:14px}
+
+.ref{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:9px var(--pad);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink3);background:var(--bg2)}
+.ref a{color:var(--ink2);border-bottom:1px solid var(--line2)}
+.ref a:hover{color:var(--ink)}
+
+/* layout */
+.view{display:none;padding:34px var(--pad) 120px;max-width:1360px;margin:0 auto}
+.view.on{display:block;animation:vin .6s var(--out)}
+@keyframes vin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.crumb{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink3);margin-bottom:10px}
+.crumb a:hover{color:var(--ink)}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.h1{font-family:var(--disp);font-weight:500;font-size:clamp(26px,2.6vw,38px);line-height:1.08;letter-spacing:-.035em;margin:0}
+.status{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14.5px;color:var(--ink2)}
+.status b{font-family:var(--mono);font-weight:500;color:var(--ink)}
+.status .sq{display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--y);margin-right:8px;vertical-align:1px}
+.status .sq.done{background:var(--back)}
+.status .sq.no{background:var(--ink3)}
+.head-a{display:flex;gap:10px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,40px);align-items:start}
+
+/* meter strip */
+.strip{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;border:1px solid var(--line);border-radius:14px;background:var(--bg2)}
+.cell{padding:16px 18px;border-left:1px solid var(--line)}
+.cell:first-child{border-left:0}
+.cell small{display:block;font-size:12.5px;color:var(--ink3);margin-bottom:6px}
+.cell b{font-family:var(--mono);font-weight:500;font-size:20px;letter-spacing:-.02em}
+.big{display:flex;align-items:baseline;gap:8px;font-family:var(--mono);font-weight:500;font-size:38px;line-height:1;letter-spacing:-.05em}
+.big .unit{font-size:13px;font-weight:500;letter-spacing:0;color:var(--ink3)}
+.odo{display:inline-flex;height:1em;overflow:hidden}
+.odo .dg{display:inline-block;height:1em;overflow:hidden}
+.odo .col{display:flex;flex-direction:column;transition:transform .9s var(--spring)}
+.odo .col span,.odo .ch{height:1em;line-height:1;display:block}
+
+/* stage */
+.stage{position:relative;width:100%;aspect-ratio:1000/500;container-type:inline-size;overflow:hidden;margin-top:10px}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.veh{transition:transform 1.5s var(--io)}
+.seat{position:absolute;border-radius:1.2cqw;border:max(1px,.15cqw) solid var(--line2);background:var(--bg);transition:background .45s var(--out),border-color .45s}
+.seat::after{content:"";position:absolute;left:12%;top:10%;bottom:10%;width:12%;border-radius:.6cqw;border:max(1px,.12cqw) solid var(--line2);transition:border-color .45s}
+.seat.on{background:var(--y);border-color:var(--y)}
+.seat.on::after{border-color:var(--yl2)}
+.seat i{position:absolute;right:8%;bottom:6%;font:500 1.2cqw/1 var(--mono);font-style:normal;color:var(--ink3)}
+.seat.on i{color:var(--yl2)}
+.tok{position:absolute;left:0;top:0;width:5.8cqw;height:5.8cqw;margin:-2.9cqw 0 0 -2.9cqw;border-radius:50%;display:grid;place-items:center;font:500 1.9cqw/1 var(--mono);background:var(--bg3);color:var(--ink);border:max(1px,.16cqw) solid var(--line2);transform:translate(calc(var(--x)*.1cqw),calc(var(--y)*.1cqw));transition:transform 1s var(--out),background .45s,color .45s,border-color .45s,opacity .5s}
+.tok.wait{border-style:dashed;border-color:var(--ink3)}
+.tok.in{background:var(--yink);color:var(--y);border-color:var(--yink)}
+.tok.me{box-shadow:0 0 0 .5cqw var(--bg),0 0 0 .75cqw var(--ink)}
+.tok.off{opacity:0}
+.tok.now{transition:none}
+.gain{position:absolute;left:0;top:0;font:600 1.6cqw/1 var(--mono);color:var(--back);white-space:nowrap;transform:translate(calc(var(--x)*.1cqw - 50%),calc(var(--y)*.1cqw + 1.2cqw));opacity:0;transition:transform .8s var(--out),opacity .5s}
+.gain.on{opacity:1;transform:translate(calc(var(--x)*.1cqw - 50%),calc(var(--y)*.1cqw - .6cqw))}
+.stg-lbl{position:absolute;font:500 1.35cqw/1.2 var(--sans);color:var(--ink3);white-space:nowrap}
+.van-body{fill:var(--bg2);stroke:var(--line2);stroke-width:1.6}
+.van-glass{fill:none;stroke:var(--line2);stroke-width:1.4}
+.lane{stroke:var(--line2);stroke-width:3;stroke-dasharray:26 22}
+.curb{stroke:var(--line2);stroke-width:1.5}
+.hint{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15px;color:var(--ink2);margin-top:6px}
+.hint .ico{margin-top:3px;color:var(--y)}
+.hint b{color:var(--ink);font-weight:600}
+
+.sbox{overflow:hidden}
+/* tables */
+.sec-t{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;align-items:baseline;margin:34px 0 10px}
+.sec-t h2{margin:0;font-family:var(--disp);font-weight:500;font-size:19px;letter-spacing:-.02em}
+.sec-t span{font-size:13px;color:var(--ink3)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;font-weight:500;font-size:12.5px;color:var(--ink3);padding:0 12px 10px 0;border-bottom:1px solid var(--line)}
+.tbl td{padding:13px 12px 13px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl .num{font-family:var(--mono);font-size:14.5px}
+.tbl .r{text-align:right;padding-right:0}
+.who{display:flex;align-items:center;gap:10px}
+.who .idn{width:24px;height:24px;padding:3px;border-radius:6px}
+.who small{display:block;font-family:var(--mono);font-size:12px;color:var(--ink3)}
+.you{font-size:12px;color:var(--y);margin-left:6px}
+.st-seat{color:var(--ink)}
+.st-seat::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--y);margin-right:8px;vertical-align:1px}
+.st-wait{color:var(--ink3)}
+.st-wait::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;border:1px dashed var(--ink3);margin-right:8px;vertical-align:0}
+tr.fresh td{animation:fresh 2.2s var(--out)}
+@keyframes fresh{from{background:rgba(245,196,0,.12)}to{background:transparent}}
+.g{color:var(--back)}
+
+/* side panel */
+.side{position:sticky;top:88px;display:flex;flex-direction:column;gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;background:var(--bg2);padding:20px}
+.card h3{margin:0 0 4px;font-family:var(--disp);font-weight:500;font-size:18px;letter-spacing:-.02em}
+.card .lead{margin:0 0 16px;font-size:14px;color:var(--ink3)}
+.amt{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:12px;padding:6px;transition:border-color .2s}
+.amt:focus-within{border-color:var(--y)}
+.amt button{width:44px;height:44px;border-radius:9px;display:grid;place-items:center;color:var(--ink2);transition:background .15s,color .15s}
+.amt button:hover{background:var(--bg3);color:var(--ink)}
+.amt input{flex:1;width:100%;background:none;border:0;outline:0;text-align:center;font:600 30px/1 var(--mono);letter-spacing:-.03em;padding:6px 0}
+.amt .u{font-size:13px;color:var(--ink3);padding-right:8px}
+.bal{display:flex;justify-content:space-between;font-size:13px;color:var(--ink3);margin:8px 2px 16px}
+.bal b{font-family:var(--mono);font-weight:400;color:var(--ink2)}
+.eff{border-top:1px solid var(--line);padding:14px 0 4px}
+.eff small{display:block;font-size:12.5px;color:var(--ink3);margin-bottom:8px}
+.eff ul{margin:0;padding:0;list-style:none}
+.eff li{display:flex;gap:10px;align-items:flex-start;padding:4px 0;font-size:14.5px}
+.eff li .ico{width:16px;height:16px;margin-top:3px;color:var(--y)}
+.eff li.w .ico{color:var(--ink3)}
+.disc{font-size:13px;color:var(--ink3);margin:12px 0 16px;line-height:1.5}
+.disc b{color:var(--ink2);font-weight:600}
+.tx{margin-top:14px;display:none}
+.tx.on{display:block}
+.tx-s{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:14px;color:var(--ink3);transition:color .3s}
+.tx-s .dot{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;flex:none;transition:border-color .3s,background .3s}
+.tx-s .dot .ico{width:12px;height:12px;stroke-width:2.4;color:var(--yink);opacity:0}
+.tx-s.run{color:var(--ink)}
+.tx-s.run .dot{border-color:var(--y);border-top-color:transparent;animation:spin .8s linear infinite}
+.tx-s.ok{color:var(--ink2)}
+.tx-s.ok .dot{background:var(--y);border-color:var(--y)}
+.tx-s.ok .dot .ico{opacity:1}
+.tx-s code{font-family:var(--mono);font-size:12px;color:var(--ink2);margin-left:auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+.timers{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.timers div{padding:2px 0}
+.timers div+div{border-left:1px solid var(--line);padding-left:16px}
+.timers small{display:block;font-size:12.5px;color:var(--ink3)}
+.timers b{font-family:var(--mono);font-weight:500;font-size:22px;letter-spacing:-.02em}
+.timers span{display:block;font-size:12.5px;color:var(--ink3)}
+.close-note{font-size:13px;color:var(--ink3);margin:12px 0 0}
+.joined{display:none}
+.joined.on{display:block}
+.joined p{margin:0 0 14px;font-size:15px;color:var(--ink2)}
+.joined p b{color:var(--ink)}
+.mbar{display:none}
+
+/* settled */
+.result{font-family:var(--disp);font-weight:500;font-size:clamp(26px,2.6vw,38px);letter-spacing:-.035em;line-height:1.08;margin:0}
+.result-sub{margin:10px 0 0;color:var(--ink2);font-size:16px}
+.recon{margin-top:26px}
+.recon-bar{display:flex;height:14px;border-radius:4px;overflow:hidden;background:var(--line)}
+.recon-bar i{display:block;height:100%;background:var(--y);width:0;transition:width 1.1s var(--out)}
+.recon-bar u{display:block;height:100%;background:var(--back);width:0;transition:width 1.1s var(--out) .15s}
+.recon-k{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:12px;font-size:14px;color:var(--ink2)}
+.recon-k span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px;vertical-align:-1px;background:var(--line2)}
+.recon-k .a::before{background:var(--y)}.recon-k .b::before{background:var(--back)}
+.recon-k b{font-family:var(--mono);font-weight:500;color:var(--ink)}
+.err{display:flex;gap:10px;align-items:flex-start;color:var(--stop);font-size:14px;padding:10px 0 2px}
+.err .ico{width:16px;height:16px;margin-top:3px}
+.claimed{color:var(--ink3);font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.claimed .ico{width:15px;height:15px;color:var(--back)}
+.linkish{font-size:13px;color:var(--ink3);border-bottom:1px solid var(--line2);margin-left:12px}
+.linkish:hover{color:var(--ink)}
+
+/* new trip */
+.form-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(24px,4vw,64px);align-items:start}
+.field{padding:18px 0;border-bottom:1px solid var(--line)}
+.field:first-child{padding-top:0}
+.field label,.field .lb{display:flex;justify-content:space-between;font-weight:600;font-size:15px;margin-bottom:10px}
+.field label small,.field .lb small{font-weight:400;font-size:13px;color:var(--ink3)}
+.inp{width:100%;height:52px;background:var(--bg2);border:1px solid var(--line2);border-radius:11px;padding:0 14px;font-size:16px;outline:0;transition:border-color .2s}
+.inp:focus{border-color:var(--y)}
+.inp.m{font-family:var(--mono);}
+.inp.addr{font-family:var(--mono);font-size:13.5px}
+.help{font-size:13px;color:var(--ink3);margin-top:8px}
+.help a{color:var(--ink2);border-bottom:1px solid var(--line2)}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line2);border-radius:11px;overflow:hidden}
+.seg button{height:48px;font-size:14.5px;color:var(--ink2);border-left:1px solid var(--line2);transition:background .2s,color .2s}
+.seg button:first-child{border-left:0}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.seg.three{grid-template-columns:repeat(3,1fr)}
+.seats-row{display:flex;align-items:center;gap:16px}
+.seats-row .amt{width:190px}
+.seats-row .amt input{font-size:24px}
+.mini{display:flex;flex-wrap:wrap;gap:6px}
+.mini i{width:22px;height:20px;border-radius:5px;border:1.5px solid var(--line2);transition:background .3s,border-color .3s,transform .4s var(--spring)}
+.mini i.on{background:var(--y);border-color:var(--y)}
+.ticket{position:sticky;top:88px;background:var(--paper);color:var(--pink);border-radius:14px;padding:24px}
+.ticket::before,.ticket::after{content:"";position:absolute;top:108px;width:22px;height:22px;border-radius:50%;background:var(--bg)}
+.ticket::before{left:-11px}.ticket::after{right:-11px}
+.tk-top{padding-bottom:22px;margin-bottom:16px;border-bottom:1.5px dashed var(--pline);min-height:94px}
+.tk-top small,.tk-c small{display:block;font-size:12.5px;color:var(--pmute)}
+.tk-top b{display:block;font-family:var(--disp);font-weight:600;font-size:23px;letter-spacing:-.03em;line-height:1.12;overflow-wrap:anywhere}
+.tk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.tk-c b{font-family:var(--mono);font-weight:500;font-size:14.5px}
+.lad-t{font-size:12.5px;color:var(--pmute);margin-bottom:10px}
+.lad{display:grid;grid-template-columns:70px minmax(0,1fr) 64px;align-items:center;gap:12px;font-size:14px;margin-bottom:6px}
+.lad .bar{height:10px;border-radius:3px;background:var(--pline);overflow:hidden}
+.lad .bar i{display:block;height:100%;background:var(--pink);transition:width .6s var(--out)}
+.lad:first-of-type .bar i{background:#C99F00}
+.lad b{font-family:var(--mono);font-weight:500;text-align:right}
+.tk-note{margin:14px 0 0;padding-top:14px;border-top:1.5px dashed var(--pline);font-size:13px;color:var(--pmute)}
+
+/* trips hub */
+.replay{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;border:1px solid var(--line);border-radius:16px;background:var(--bg2);padding:clamp(20px,3vw,36px)}
+.replay h2{margin:0 0 8px;font-family:var(--disp);font-weight:500;font-size:clamp(22px,2.1vw,30px);letter-spacing:-.03em}
+.replay p{margin:0 0 22px;color:var(--ink2);max-width:34em}
+.replay .tx{margin:0}
+.trips tr{cursor:pointer;transition:background .15s}
+.trips tbody tr:hover{background:var(--bg2)}
+.trips td b{font-weight:600}
+.trips td small{display:block;font-size:12.5px;color:var(--ink3)}
+@media (max-width:760px){.replay{grid-template-columns:minmax(0,1fr)}}
+/* receipts + about */
+.ev{font-family:var(--mono);font-size:14px}
+.ext{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12.5px;color:var(--ink2)}
+.ext:hover{color:var(--ink)}
+.ext .ico{width:14px;height:14px}
+.note{font-size:14px;color:var(--ink3);max-width:60em;margin:0 0 20px}
+.about{max-width:760px}
+.about h2{font-family:var(--disp);font-weight:500;font-size:21px;letter-spacing:-.02em;margin:32px 0 10px}
+.about p,.about li{color:var(--ink2)}
+.about ul{padding-left:20px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-size:14.5px;font-weight:600;opacity:0;transition:opacity .25s,transform .4s var(--out);z-index:80;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1080px){
+  .grid,.form-grid{grid-template-columns:minmax(0,1fr)}
+  .side,.ticket{position:static}
+  .tabs{display:none}
+  .net{display:none}
+}
+@media (max-width:640px){
+  .bar-in{gap:10px;height:58px}
+  .wal-btn span{display:none}
+  .strip{grid-template-columns:1fr 1fr}
+  .sbox .stage{width:150%;margin-left:-25%}
+  .cell:nth-child(3){border-left:0}
+  .cell:nth-child(n+3){border-top:1px solid var(--line)}
+  .big{font-size:34px}
+  .tbl{font-size:14px}
+  .tbl .hide-s{display:none}
+  .head-a{width:100%}
+  .head-a .btn{flex:1}
+  .seg{grid-template-columns:1fr 1fr}
+  .seg button:nth-child(3){border-left:0}
+  .seg button:nth-child(n+3){border-top:1px solid var(--line2)}
+  .seg.three{grid-template-columns:1fr 1fr 1fr}
+  .seg.three button{border-top:0!important;border-left:1px solid var(--line2)!important}
+  .seg.three button:first-child{border-left:0!important}
+  .tk-grid{grid-template-columns:1fr 1fr}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;gap:12px;align-items:center;padding:12px var(--pad) calc(12px + env(safe-area-inset-bottom));background:rgba(12,12,11,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+  .mbar div{font-size:13px;color:var(--ink3);line-height:1.3}
+  .mbar div b{display:block;color:var(--ink);font-family:var(--mono);font-weight:500;font-size:15px}
+  .mbar .btn{margin-left:auto}
+  .menu{width:min(320px,calc(100vw - 24px))}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-seat" viewBox="0 0 24 24"><path d="M7 4.5h5a2 2 0 0 1 2 2V13H7z"/><path d="M5 13h12.5a1.5 1.5 0 0 1 1.5 1.5V17H5zM7 17v3M17 17v3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3"/><rect x="4" y="8" width="16" height="11" rx="2.5"/><path d="M16 13.5h.01"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></symbol>
+    <symbol id="logo" viewBox="0 0 32 32"><rect x="2.5" y="6.5" width="27" height="19" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M23.5 7v18" stroke="currentColor" stroke-width="2"/><rect x="6.5" y="10" width="5" height="4.6" rx="1.3" fill="currentColor"/><rect x="14" y="10" width="5" height="4.6" rx="1.3" fill="currentColor"/><rect x="6.5" y="17.4" width="5" height="4.6" rx="1.3" fill="currentColor"/><rect x="14" y="17.4" width="5" height="4.6" rx="1.3" fill="#F5C400"/></symbol>
+  </defs>
+</svg>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="logo" href="index.html" aria-label="Jitney home"><svg><use href="#logo"/></svg>Jitney</a>
+    <nav class="tabs" aria-label="App">
+      <a href="#trips" data-v="trips">Trips</a>
+      <a href="#new" data-v="new">Start a trip</a>
+      <a href="#trip" data-v="trip">Live trip</a>
+      <a href="#settled" data-v="settled">Settled</a>
+      <a href="#receipts" data-v="receipts">Receipts</a>
+      <a href="#about" data-v="about">About</a>
+    </nav>
+    <div class="bar-r">
+      <div class="net"><i></i>Testnet<b id="ledger">1,284,551</b></div>
+      <div class="wal">
+        <button class="wal-btn" id="wal-btn" aria-haspopup="menu" aria-expanded="false"><span class="idn" id="wal-idn"></span><b id="wal-name">Rider 5</b><span id="wal-addr" class="mono">GBNE...Q2LM</span><svg class="ico" style="width:16px;height:16px;color:var(--ink3)"><use href="#i-down"/></svg></button>
+        <div class="menu" id="menu" role="menu">
+          <div class="menu-h">Demo wallets made in this browser. Testnet only, funded by friendbot and the JNY faucet.</div>
+          <div id="menu-list"></div>
+          <div class="menu-f">
+            <button class="mi" role="menuitem"><svg class="ico"><use href="#i-wallet"/></svg>Connect a real wallet</button>
+            <button class="mi" role="menuitem"><svg class="ico"><use href="#i-reset"/></svg>Reset demo wallets</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="ref">Reference screens. Seat and price math follow the real contract rule; addresses, hashes and ledgers are fixtures. <a href="#trip" id="ref-reset">Replay the fifth rider</a><a href="#unfunded">Unfunded trip</a></div>
+
+<!-- ============ TRIPS HUB ============ -->
+<main>
+<section class="view" id="v-trips" aria-label="Trips">
+  <div class="head"><div><h1 class="h1">Trips</h1><div class="status"><span>Signed in with demo wallets made in this browser.</span></div></div><div class="head-a"><a class="btn btn-y btn-sm" href="#new">Start a trip<svg class="ico"><use href="#i-arrow"/></svg></a></div></div>
+  <div class="replay">
+    <div>
+      <h2>Replay the fifth rider</h2>
+      <p>Makes a fresh trip with your demo wallets, locks 20, 20, 20 and 12 from Riders 1 to 4, then hands you Rider 5 with 12 ready to lock. Every step is a real Testnet transaction.</p>
+      <button class="btn btn-y" id="rp-go">Replay the fifth rider<svg class="ico"><use href="#i-arrow"/></svg></button>
+    </div>
+    <div class="tx on" id="rp-tx">
+      <div class="tx-s"><span class="dot"><svg class="ico"><use href="#i-check"/></svg></span>Create trip, quote 60, 5 seats<code>Organizer</code></div>
+      <div class="tx-s"><span class="dot"><svg class="ico"><use href="#i-check"/></svg></span>Rider 1 locks 20<code>join</code></div>
+      <div class="tx-s"><span class="dot"><svg class="ico"><use href="#i-check"/></svg></span>Rider 2 locks 20<code>join</code></div>
+      <div class="tx-s"><span class="dot"><svg class="ico"><use href="#i-check"/></svg></span>Rider 3 locks 20<code>join</code></div>
+      <div class="tx-s"><span class="dot"><svg class="ico"><use href="#i-check"/></svg></span>Rider 4 locks 12<code>join</code></div>
+    </div>
+  </div>
+  <div class="sec-t"><h2>Live on Testnet</h2><span>Seeded trips that stay open for a week.</span></div>
+  <table class="tbl trips"><thead><tr><th>Trip</th><th class="r">Seated</th><th class="r hide-s">Per seat</th><th class="r">State</th></tr></thead><tbody>
+    <tr data-go="trip"><td><b>Meetup shuttle</b><small>Trip 12, quote 60</small></td><td class="r num">3 / 5</td><td class="r num hide-s">20</td><td class="r"><span class="st-seat">Open</span></td></tr>
+    <tr data-go="settled"><td><b>Conference car</b><small>Trip 11, quote 60</small></td><td class="r num">5 / 5</td><td class="r num hide-s">12</td><td class="r st-wait">Settled</td></tr>
+    <tr data-go="unfunded"><td><b>Team apartment</b><small>Trip 9, quote 60</small></td><td class="r num">0 / 5</td><td class="r num hide-s">-</td><td class="r st-wait">Not funded</td></tr>
+  </tbody></table>
+</section>
+
+<!-- ============ START A TRIP ============ -->
+<section class="view" id="v-new" aria-label="Start a trip">
+  <div class="crumb"><a href="index.html">Jitney</a><span>/</span><span>New trip</span></div>
+  <div class="head"><div><h1 class="h1">Start a trip</h1><div class="status"><span>Signed by <b id="org-name">Organizer</b>, your demo organizer wallet.</span></div></div></div>
+  <div class="form-grid">
+    <form id="f-new" novalidate>
+      <div class="field"><label for="f-title">Trip name <small id="f-count">14 / 48</small></label><input class="inp" id="f-title" maxlength="48" value="Meetup shuttle" autocomplete="off"><div class="help">Stored on chain and public. No names, phone numbers or addresses.</div></div>
+      <div class="field"><label for="f-quote">Operator's quote <small>Fixed price for the whole trip</small></label><div class="amt" style="max-width:280px"><button type="button" data-st="q" data-d="-1" aria-label="Lower quote"><svg class="ico"><use href="#i-minus"/></svg></button><input id="f-quote" inputmode="numeric" value="60" aria-label="Quote in JNY"><span class="u">JNY</span><button type="button" data-st="q" data-d="1" aria-label="Raise quote"><svg class="ico"><use href="#i-plus"/></svg></button></div></div>
+      <div class="field"><div class="lb">Seats <small>2 to 8. Up to twice as many can wait.</small></div><div class="seats-row"><div class="amt"><button type="button" data-st="s" data-d="-1" aria-label="Fewer seats"><svg class="ico"><use href="#i-minus"/></svg></button><input id="f-seats" inputmode="numeric" value="5" aria-label="Seats"><button type="button" data-st="s" data-d="1" aria-label="More seats"><svg class="ico"><use href="#i-plus"/></svg></button></div><div class="mini" id="f-mini" aria-hidden="true"></div></div></div>
+      <div class="field"><label for="f-op">Operator address <small>Receives the quote at close</small></label><input class="inp addr" id="f-op" value="GCOPR4TQ7M2XKJ3WY6ZB5HLN8DVAEFU2SQRT4PLKMN6XWZ3YJH7OPRTR" spellcheck="false"><div class="help">Filled with your demo Operator wallet. <a href="#new" id="f-op-reset">Use demo operator</a></div></div>
+      <div class="field"><div class="lb">Joining closes in <small id="f-lock-at">at 21:42</small></div><div class="seg" id="f-lock" role="group" aria-label="Joining closes in"><button type="button" data-m="15" aria-pressed="false">15 min</button><button type="button" data-m="60" aria-pressed="true">1 hour</button><button type="button" data-m="180" aria-pressed="false">3 hours</button><button type="button" data-m="1440" aria-pressed="false">1 day</button></div><div class="help">Riders can withdraw freely until then.</div></div>
+      <div class="field"><div class="lb">Trip closes <small id="f-dl-at">at 22:42</small></div><div class="seg three" id="f-dl" role="group" aria-label="Trip closes"><button type="button" data-m="0" aria-pressed="false">Same time</button><button type="button" data-m="15" aria-pressed="false">15 min later</button><button type="button" data-m="60" aria-pressed="true">1 hour later</button></div><div class="help">After this, anyone can close the trip and settle it.</div></div>
+      <p class="disc" id="f-disc"></p>
+      <button class="btn btn-y" type="submit" id="f-submit" style="min-width:220px">Create trip<svg class="ico"><use href="#i-arrow"/></svg></button>
+      <div class="tx" id="f-tx">
+        <div class="tx-s" data-s="0"><span class="dot"><svg class="ico"><use href="#i-check"/></svg></span>Signing create_trip with Organizer</div>
+        <div class="tx-s" data-s="1"><span class="dot"><svg class="ico"><use href="#i-check"/></svg></span>Submitted<code>b71e...04c9</code></div>
+        <div class="tx-s" data-s="2"><span class="dot"><svg class="ico"><use href="#i-check"/></svg></span>Trip 13 created<code>ledger 1,284,563</code></div>
+      </div>
+    </form>
+    <aside class="ticket" aria-label="Trip preview">
+      <div class="tk-top"><small>Trip preview</small><b id="t-title">Meetup shuttle</b></div>
+      <div class="tk-grid">
+        <div class="tk-c"><small>Quote</small><b id="t-quote">60 JNY</b></div>
+        <div class="tk-c"><small>Seats</small><b id="t-seats">5</b></div>
+        <div class="tk-c"><small>Joining closes</small><b id="t-lock">21:42</b></div>
+        <div class="tk-c"><small>Trip closes</small><b id="t-dl">22:42</b></div>
+      </div>
+      <div class="lad-t">What one seat costs at each group size</div>
+      <div id="t-ladder"></div>
+      <p class="tk-note">The contract seats the biggest group where everyone can pay an equal share. Shares round up by at most one unit.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ LIVE TRIP ============ -->
+<section class="view" id="v-trip" aria-label="Live trip">
+  <div class="crumb"><a href="index.html">Jitney</a><span>/</span><span>Trip 12</span></div>
+  <div class="head">
+    <div>
+      <h1 class="h1">Meetup shuttle</h1>
+      <div class="status"><span><span class="sq"></span>Open</span><span>Joining closes in <b class="cd" data-t="lock">--:--</b></span><span>Quote <b>60 JNY</b></span></div>
+    </div>
+    <div class="head-a"><button class="btn btn-g btn-sm" data-copy="https://jitney.dixmail.xyz/t/12"><svg class="ico"><use href="#i-copy"/></svg><span>Copy link</span></button><a class="btn btn-g btn-sm" href="#receipts">Receipts</a></div>
+  </div>
+  <div class="grid">
+    <div>
+      <div class="strip">
+        <div class="cell"><small>Per seat if it closed now</small><div class="big"><span class="odo" id="t-odo"></span><span class="unit">JNY</span></div></div>
+        <div class="cell"><small>Seated</small><b id="t-seated">3 / 5</b></div>
+        <div class="cell"><small>Pledges</small><b id="t-pl">4 / 10</b></div>
+        <div class="cell"><small>Locked</small><b id="t-locked">72</b></div>
+      </div>
+      <div class="sbox"><div class="stage" id="t-stage"></div></div>
+      <div class="hint"><svg class="ico"><use href="#i-spark"/></svg><span id="t-hint"></span></div>
+      <div class="sec-t"><h2>Pledges</h2><span>In join order. Seats go to the earliest riders who can pay the share.</span></div>
+      <table class="tbl"><thead><tr><th>#</th><th>Rider</th><th class="r">Max</th><th class="r">Right now</th></tr></thead><tbody id="t-rows"></tbody></table>
+    </div>
+    <aside class="side">
+      <div class="card" id="join-card">
+        <div id="join-form">
+          <h3>Join as <span class="wname">Rider 5</span></h3>
+          <p class="lead">Lock the most you'd pay for one seat.</p>
+          <div class="amt"><button type="button" data-j="-1" aria-label="Lower max"><svg class="ico"><use href="#i-minus"/></svg></button><input id="j-cap" inputmode="numeric" value="12" aria-label="Your max in JNY"><span class="u">JNY</span><button type="button" data-j="1" aria-label="Raise max"><svg class="ico"><use href="#i-plus"/></svg></button></div>
+          <div class="bal"><span>Demo balance</span><b>100 JNY</b></div>
+          <div class="eff"><small id="j-eff-t">If you join with 12</small><ul id="j-eff"></ul></div>
+          <p class="disc" id="j-disc"></p>
+          <button class="btn btn-y btn-w" id="j-go">Lock 12 JNY</button>
+          <div class="tx" id="j-tx">
+            <div class="tx-s" data-s="0"><span class="dot"><svg class="ico"><use href="#i-check"/></svg></span>Signing join with <span class="wname">&nbsp;Rider 5</span></div>
+            <div class="tx-s" data-s="1"><span class="dot"><svg class="ico"><use href="#i-check"/></svg></span>Submitted<code>9f3c...a1e0</code></div>
+            <div class="tx-s" data-s="2"><span class="dot"><svg class="ico"><use href="#i-check"/></svg></span>Confirmed<code>ledger 1,284,560</code></div>
+          </div>
+        </div>
+        <div class="joined" id="joined">
+          <h3>You're in</h3>
+          <p id="joined-line"></p>
+          <button class="btn btn-g btn-w" id="j-withdraw">Withdraw my pledge</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="timers">
+          <div><small>Joining closes</small><b class="cd" data-t="lock">--:--</b><span id="lock-at">at 21:42</span></div>
+          <div><small>Trip closes</small><b class="cd" data-t="dl">--:--</b><span id="dl-at">at 22:42</span></div>
+        </div>
+        <button class="btn btn-g btn-w" style="margin-top:16px" disabled>Close trip</button>
+        <p class="close-note">Anyone can close it once the trip closes. Closing pays the operator and opens claims.</p>
+      </div>
+    </aside>
+  </div>
+  <div class="mbar" id="mbar"><div>Your max<b id="mb-cap">12 JNY</b></div><button class="btn btn-y" id="mb-go">Lock 12 JNY</button></div>
+</section>
+
+<!-- ============ SETTLED ============ -->
+<section class="view" id="v-settled" aria-label="Settled trip">
+  <div class="crumb"><a href="index.html">Jitney</a><span>/</span><span>Trip <span class="tid">12</span></span></div>
+  <div class="head">
+    <div>
+      <div class="status" style="margin:0 0 12px"><span><span class="sq done" id="s-sq"></span><span id="s-state">Settled</span></span><span>Closed by <b>GA7T...C3NR</b> at ledger <b>1,285,302</b></span></div>
+      <p class="result" id="s-result"></p>
+      <p class="result-sub" id="s-sub"></p>
+    </div>
+    <div class="head-a"><a class="btn btn-g btn-sm" href="#receipts">Receipts</a></div>
+  </div>
+  <div class="grid">
+    <div>
+      <div class="sbox"><div class="stage" id="s-stage"></div></div>
+      <div class="recon">
+        <div class="recon-bar"><i id="s-bar-a"></i><u id="s-bar-b"></u></div>
+        <div class="recon-k" id="s-key"></div>
+      </div>
+      <div class="sec-t"><h2>Claims</h2><span>Any wallet can trigger a claim. The money only goes to the rider.</span></div>
+      <table class="tbl"><thead><tr><th>Rider</th><th class="r">Max</th><th class="r">Paid</th><th class="r">Back</th><th class="r">Claim</th></tr></thead><tbody id="s-rows"></tbody></table>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h3>Where the money went</h3>
+        <p class="lead">Totals reconcile to the smallest unit of JNY.</p>
+        <table class="tbl" id="s-sum"></table>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ RECEIPTS ============ -->
+<section class="view" id="v-receipts" aria-label="Receipts">
+  <div class="crumb"><a href="index.html">Jitney</a><span>/</span><a href="#trip">Trip 12</a><span>/</span><span>Receipts</span></div>
+  <div class="head"><div><h1 class="h1">Receipts</h1><div class="status"><span>Every contract event for trip 12, decoded from Soroban RPC.</span></div></div></div>
+  <p class="note">RPC keeps a limited window of event history. The evidence file in the repository is the permanent record of every demo run.</p>
+  <table class="tbl"><thead><tr><th>Event</th><th>What happened</th><th class="r hide-s">Ledger</th><th class="r">Transaction</th></tr></thead><tbody id="r-rows"></tbody></table>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="view about" id="v-about" aria-label="About">
+  <div class="crumb"><a href="index.html">Jitney</a><span>/</span><span>About</span></div>
+  <h1 class="h1">About and limits</h1>
+  <h2>Who it's for</h2>
+  <p>Groups that already hold dollars on chain and keep sharing fixed-price bookings: meetup shuttles, conference cars, hackathon apartments.</p>
+  <h2>What's real and what's mocked</h2>
+  <ul><li>The contract, every pledge, close and claim run on Stellar Testnet.</li><li>JNY is a Testnet demo token with a public faucet. No real money moves.</li><li>The operator is a test account. No ride is delivered.</li></ul>
+  <h2>Limits</h2>
+  <ul><li>Pledges are public on chain. An address is not a person.</li><li>Shares round up by at most one unit, so a few uneven groups are not formed.</li><li>The operator is paid at close; Jitney guarantees who pays what, not that the ride comes.</li></ul>
+</section>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ---------- seat rule (mirror of SPEC 6.4 and 6.5) ---------- */
+const select = (quote, caps, capacity) => {
+  const n = caps.length;
+  for (let k = Math.min(n, capacity); k >= 1; k--) {
+    const limit = Math.ceil(quote / k), q = [];
+    caps.forEach((c, i) => { if (c >= limit) q.push(i); });
+    if (q.length >= k) {
+      const seated = q.slice(0, k), base = Math.floor(quote / k), rem = quote % k;
+      const charge = caps.map(() => 0);
+      seated.forEach((idx, j) => { charge[idx] = base + (j < rem ? 1 : 0); });
+      return { k, limit, seated, charge, refund: caps.map((c, i) => c - charge[i]) };
+    }
+  }
+  return { k: 0, limit: 0, seated: [], charge: caps.map(() => 0), refund: caps.slice() };
+};
+const preview = (quote, caps, capacity) => {
+  const cur = select(quote, caps, capacity).k;
+  if (caps.length >= capacity * 2) return null;
+  for (let k2 = capacity; k2 > cur; k2--) {
+    const need = Math.ceil(quote / k2);
+    if (caps.filter(c => c >= need).length + 1 >= k2) return { cap: need, seated: k2 };
+  }
+  return null;
+};
+const hintText = (quote, caps, capacity) => {
+  if (caps.length >= capacity * 2) return 'The waitlist is full. Pledges reopen if someone withdraws.';
+  if (select(quote, caps, capacity).k === capacity) return `All ${capacity} seats are filled. Anyone else who joins waits, and gets their full pledge back if no seat opens.`;
+  const p = preview(quote, caps, capacity);
+  if (!p) return 'No single pledge can add a seat right now.';
+  return `One more rider who can pay up to <b>${p.cap} JNY</b> seats ${p.seated} and drops everyone's price to ${p.cap}.`;
+};
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = (ms) => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => n.toLocaleString('en-US');
+const pad = (n) => String(n).padStart(2, '0');
+const hhmm = (d) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+
+/* ---------- identicon ---------- */
+const idn = (seed) => {
+  let h = 2166136261;
+  for (const c of seed) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
+  const cells = [];
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) {
+    const cc = c < 3 ? c : 4 - c;
+    cells.push((h >>> ((r * 3 + cc) % 31)) & 1);
+  }
+  return cells.map(f => `<i class="${f ? 'f' : ''}"></i>`).join('');
+};
+
+/* ---------- rolling meter ---------- */
+const Odo = (el) => {
+  let last = '';
+  return (v) => {
+    const s = v == null ? '-' : String(v);
+    if (s === last) return;
+    if (s.length !== last.length || /\D/.test(s + last)) {
+      el.innerHTML = [...s].map(ch => /\d/.test(ch)
+        ? `<span class="dg"><span class="col">${[0,1,2,3,4,5,6,7,8,9].map(d => `<span>${d}</span>`).join('')}</span></span>`
+        : `<span class="ch">${ch === '-' ? '&ndash;' : ch}</span>`).join('');
+      el.offsetHeight;
+    }
+    [...s].forEach((ch, i) => {
+      const col = el.children[i] && el.children[i].querySelector('.col');
+      if (col) col.style.transform = `translateY(${-Number(ch) * 10}%)`;
+    });
+    last = s;
+  };
+};
+
+/* ---------- van stage ---------- */
+const Van = (host) => {
+  const H = 500, curbY = 418;
+  let cap = 0, geo = null, toks = [], gains = [];
+  const build = (capacity) => {
+    cap = capacity;
+    const cols = Math.ceil(cap / 2), sw = 104, sh = 82, gx = 16;
+    const bodyW = 46 + cols * sw + (cols - 1) * gx + 34 + 150, bodyH = 262;
+    const x0 = Math.round((1000 - bodyW) / 2), y0 = 66, fx = x0 + bodyW, seats = [];
+    for (let i = 0; i < cap; i++) {
+      const col = Math.floor(i / 2), row = i % 2;
+      const x = x0 + bodyW - 150 - 34 - (col + 1) * sw - col * gx;
+      const y = row ? y0 + bodyH - 26 - sh : y0 + 26;
+      seats.push({ x, y, w: sw, h: sh, cx: x + sw / 2, cy: y + sh / 2 });
+    }
+    geo = { x0, bodyW, seats };
+    host.innerHTML = `
+      <svg viewBox="0 0 1000 ${H}" aria-hidden="true">
+        <line class="lane" x1="-200" y1="30" x2="1200" y2="30"/>
+        <line class="curb" x1="-200" y1="362" x2="1200" y2="362"/>
+        <rect class="van-body" x="${x0}" y="${y0}" width="${bodyW}" height="${bodyH}" rx="30"/>
+        <path class="van-glass" d="M${fx - 70} ${y0 + 22}q46 8 50 ${bodyH / 2 - 22}q-4 ${bodyH / 2 - 22} -50 ${bodyH / 2 - 22}"/>
+        <line class="van-glass" x1="${fx - 140}" y1="${y0 + 14}" x2="${fx - 140}" y2="${y0 + bodyH - 14}"/>
+        <circle class="van-glass" cx="${fx - 104}" cy="${y0 + 64}" r="20"/>
+        <line class="van-glass" x1="${fx - 124}" y1="${y0 + 64}" x2="${fx - 84}" y2="${y0 + 64}"/>
+      </svg>
+      <span class="stg-lbl" style="left:${(fx - 128) / 10}%;top:${(y0 + 98) / H * 100}%">Driver</span>
+      <span class="stg-lbl" style="left:${x0 / 10}%;top:${370 / H * 100}%">Waiting</span>
+      ${seats.map((s, i) => `<div class="seat" style="width:${s.w / 10}%;height:${s.h / H * 100}%;left:${s.x / 10}%;top:${s.y / H * 100}%"><i>${i + 1}</i></div>`).join('')}`;
+    toks = []; gains = [];
+  };
+  const ensure = (n) => {
+    while (toks.length < n) {
+      const t = document.createElement('div');
+      t.className = 'tok off now';
+      t.style.setProperty('--x', -80); t.style.setProperty('--y', curbY);
+      host.appendChild(t); toks.push(t);
+      const g = document.createElement('div'); g.className = 'gain'; host.appendChild(g); gains.push(g);
+      t.offsetHeight; t.classList.remove('now');
+    }
+    while (toks.length > n) { toks.pop().remove(); gains.pop().remove(); }
+  };
+  const render = (quote, riders, opts = {}) => {
+    ensure(riders.length);
+    const idx = [], caps = [];
+    riders.forEach((r, i) => { if (r.here) { idx.push(i); caps.push(r.cap); } });
+    const sel = select(quote, caps, cap);
+    const seatOf = new Map(sel.seated.map((ci, j) => [idx[ci], j]));
+    const waiting = idx.filter(i => !seatOf.has(i));
+    const wx0 = geo.x0 + 30, spacing = Math.min(70, (geo.bodyW - 60) / Math.max(1, waiting.length - 1 || 1));
+    host.querySelectorAll('.seat').forEach((s, j) => s.classList.toggle('on', j < sel.k));
+    riders.forEach((r, i) => {
+      const t = toks[i], g = gains[i];
+      let x = -80, y = curbY, cls = 'tok off';
+      if (r.here && seatOf.has(i)) { const s = geo.seats[seatOf.get(i)]; x = s.cx + 8; y = s.cy; cls = 'tok in'; }
+      else if (r.here) { x = wx0 + waiting.indexOf(i) * spacing; cls = 'tok wait'; }
+      t.className = cls + (r.me ? ' me' : '');
+      t.style.setProperty('--x', x); t.style.setProperty('--y', y);
+      const ci = idx.indexOf(i), charge = ci >= 0 ? sel.charge[ci] : 0, back = ci >= 0 ? sel.refund[ci] : 0;
+      t.textContent = opts.settled && seatOf.has(i) ? charge : r.cap;
+      g.style.setProperty('--x', x); g.style.setProperty('--y', y - 52);
+      g.textContent = `+${back} back`;
+      g.classList.toggle('on', !!opts.settled && r.here && back > 0 && seatOf.has(i));
+    });
+    return { sel, caps };
+  };
+  return { build, render };
+};
+
+/* ---------- fixtures ---------- */
+const W = [
+  { n: 'Organizer', a: 'GDORG2K7Q4MZXH5TY3WN8BLCJ6VAEP9RSFU4QK2LMNX7ZY3HJ5ORGA', b: 100 },
+  { n: 'Operator', a: 'GCOPR4TQ7M2XKJ3WY6ZB5HLN8DVAEFU2SQRT4PLKMN6XWZ3YJH7OPRTR', b: 0 },
+  { n: 'Rider 1', a: 'GBQK3M7Z2XH5TY4WN8LC9J6VAEP2RSFU4QKDLMNXZY3HJ5R7QXA', b: 80 },
+  { n: 'Rider 2', a: 'GD2MP4K7Q9ZXH3TY5WN8BLCJ6VAEFRSU4QK2LMNX7ZY3HJ5LW4E', b: 80 },
+  { n: 'Rider 3', a: 'GA7TQ4K2M9ZXH5TY3WN8BLCJ6VAEP9RSFU4QK2LMNX7ZY3HC3NR', b: 80 },
+  { n: 'Rider 4', a: 'GCX5K7Q4M2ZXH3TY9WN8BLCJ6VAEP5RSFU4QK2LMNX7ZY3H92HJ', b: 88 },
+  { n: 'Rider 5', a: 'GBNEK7Q4M2ZXH5TY3WN8BLCJ6VAEP9RSFU4QK2LMNX7ZY3HQ2LM', b: 100 },
+  { n: 'Rider 6', a: 'GDR6K7Q4M2ZXH5TY3WN8BLCJ6VAEP9RSFU4QK2LMNX7ZY3HT6RR', b: 100 }
+];
+const short = (a) => `${a.slice(0, 4)}...${a.slice(-4)}`;
+let active = 6;
+
+/* ---------- wallet menu ---------- */
+const drawWallet = () => {
+  const w = W[active];
+  $('wal-idn').innerHTML = idn(w.a); $('wal-name').textContent = w.n; $('wal-addr').textContent = short(w.a);
+  document.querySelectorAll('.wname').forEach(el => { el.textContent = w.n; });
+  $('menu-list').innerHTML = W.map((x, i) => `<button class="mi" role="menuitemradio" aria-checked="${i === active}" data-w="${i}"><span class="idn">${idn(x.a)}</span><b>${x.n}</b><span>${x.b} JNY</span></button>`).join('');
+};
+const menu = $('menu'), walBtn = $('wal-btn');
+walBtn.addEventListener('click', (e) => { e.stopPropagation(); const o = !menu.classList.contains('open'); menu.classList.toggle('open', o); walBtn.setAttribute('aria-expanded', String(o)); });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-w]');
+  if (b) { active = Number(b.dataset.w); drawWallet(); toast(`Switched to ${W[active].n}`); }
+  if (!e.target.closest('.wal')) { menu.classList.remove('open'); walBtn.setAttribute('aria-expanded', 'false'); }
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { menu.classList.remove('open'); walBtn.setAttribute('aria-expanded', 'false'); } });
+drawWallet();
+
+/* ---------- toast + copy ---------- */
+let toastT = null;
+const toast = (msg) => { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 1800); };
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); toast('Link copied'); } catch (err) { toast('Copy blocked here. Select the address bar instead.'); }
+}));
+
+/* ---------- ledger + countdowns (fixtures) ---------- */
+let ledger = 1284551;
+setInterval(() => { ledger += 1; $('ledger').textContent = fmt(ledger); }, 5200);
+const now0 = Date.now();
+const lockAt = new Date(now0 + (2 * 60 + 41) * 1000), dlAt = new Date(lockAt.getTime() + 60 * 60 * 1000);
+$('lock-at').textContent = `at ${hhmm(lockAt)}`; $('dl-at').textContent = `at ${hhmm(dlAt)}`;
+const tick = () => {
+  const t = Date.now();
+  document.querySelectorAll('.cd').forEach(el => {
+    const left = Math.max(0, Math.round(((el.dataset.t === 'lock' ? lockAt : dlAt) - t) / 1000));
+    const h = Math.floor(left / 3600), m = Math.floor(left % 3600 / 60), s = left % 60;
+    el.textContent = h ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+  });
+};
+tick(); setInterval(tick, 1000);
+
+/* ---------- start a trip ---------- */
+const F = { q: 60, s: 5, lock: 60, dl: 60 };
+const drawNew = () => {
+  const title = $('f-title').value.trim() || 'Untitled trip';
+  $('f-count').textContent = `${$('f-title').value.length} / 48`;
+  $('f-quote').value = F.q; $('f-seats').value = F.s;
+  $('f-mini').innerHTML = Array.from({ length: 8 }, (_, i) => `<i class="${i < F.s ? 'on' : ''}"></i>`).join('');
+  const lock = new Date(Date.now() + F.lock * 60000), dl = new Date(lock.getTime() + F.dl * 60000);
+  const day = (d) => d.toDateString() === new Date().toDateString() ? hhmm(d) : `${hhmm(d)} +1d`;
+  $('f-lock-at').textContent = `at ${day(lock)}`; $('f-dl-at').textContent = `at ${day(dl)}`;
+  $('t-title').textContent = title; $('t-quote').textContent = `${F.q} JNY`; $('t-seats').textContent = F.s;
+  $('t-lock').textContent = day(lock); $('t-dl').textContent = day(dl);
+  $('t-ladder').innerHTML = Array.from({ length: F.s }, (_, j) => {
+    const k = F.s - j, each = Math.ceil(F.q / k);
+    return `<div class="lad"><span>${k} ${k === 1 ? 'rider' : 'riders'}</span><span class="bar"><i style="width:${each / F.q * 100}%"></i></span><b>${each}</b></div>`;
+  }).join('');
+  $('f-disc').innerHTML = `Pledges lock until <b>${day(lock)}</b>. If nobody can afford the quote, everyone takes their pledge back in full.`;
+};
+$('f-title').addEventListener('input', drawNew);
+$('f-quote').addEventListener('change', (e) => { F.q = Math.max(F.s, Math.min(100000, parseInt(e.target.value, 10) || F.q)); drawNew(); });
+$('f-seats').addEventListener('change', (e) => { F.s = Math.max(2, Math.min(8, parseInt(e.target.value, 10) || F.s)); F.q = Math.max(F.q, F.s); drawNew(); });
+document.querySelectorAll('[data-st]').forEach(b => b.addEventListener('click', () => {
+  const d = Number(b.dataset.d);
+  if (b.dataset.st === 'q') F.q = Math.max(F.s, F.q + d); else { F.s = Math.max(2, Math.min(8, F.s + d)); F.q = Math.max(F.q, F.s); }
+  drawNew();
+}));
+const seg = (id, key) => $(id).addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  F[key] = Number(b.dataset.m);
+  $(id).querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  drawNew();
+});
+seg('f-lock', 'lock'); seg('f-dl', 'dl');
+$('f-op-reset').addEventListener('click', (e) => { e.preventDefault(); $('f-op').value = W[1].a; });
+const runTx = async (box, steps) => {
+  box.classList.add('on');
+  const rows = [...box.querySelectorAll('.tx-s')];
+  rows.forEach(r => r.className = 'tx-s');
+  for (let i = 0; i < rows.length; i++) {
+    rows[i].classList.add('run'); await wait(i === 0 ? 700 : 1100);
+    rows[i].classList.remove('run'); rows[i].classList.add('ok');
+  }
+};
+$('f-new').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const b = $('f-submit'); b.disabled = true;
+  await runTx($('f-tx'));
+  await wait(600); b.disabled = false; $('f-tx').classList.remove('on');
+  location.hash = 'trip';
+});
+drawNew();
+
+/* ---------- live trip ---------- */
+const TQ = 60, TS = 5;
+const tOdo = Odo($('t-odo'));
+const tVan = Van($('t-stage')); tVan.build(TS);
+let T = null;
+const resetTrip = () => {
+  T = { riders: [20, 20, 20, 12].map((c, i) => ({ cap: c, here: true, w: 2 + i })), joined: false, fresh: -1 };
+  $('join-form').style.display = ''; $('joined').classList.remove('on'); $('j-tx').classList.remove('on');
+  $('j-go').disabled = false; $('mb-go').disabled = false; $('j-cap').value = 12;
+};
+const drawTrip = () => {
+  const riders = T.riders.map(r => ({ cap: r.cap, here: r.here, me: r.w === active }));
+  const { sel, caps } = tVan.render(TQ, riders);
+  tOdo(sel.k ? Math.max(...sel.charge) : null);
+  $('t-seated').textContent = `${sel.k} / ${TS}`;
+  $('t-pl').textContent = `${caps.length} / ${TS * 2}`;
+  $('t-locked').textContent = caps.reduce((a, b) => a + b, 0);
+  $('t-hint').innerHTML = hintText(TQ, caps, TS);
+  const here = T.riders.filter(r => r.here);
+  $('t-rows').innerHTML = T.riders.map((r, i) => {
+    if (!r.here) return `<tr><td class="num">${i + 1}</td><td><div class="who"><span class="idn">${idn(W[r.w].a)}</span><div>${W[r.w].n}<small>${short(W[r.w].a)}</small></div></div></td><td class="r num">${r.cap}</td><td class="r st-wait">Withdrawn</td></tr>`;
+    const ci = here.indexOf(r), seated = sel.seated.includes(ci);
+    return `<tr class="${i === T.fresh ? 'fresh' : ''}"><td class="num">${i + 1}</td><td><div class="who"><span class="idn">${idn(W[r.w].a)}</span><div>${W[r.w].n}${r.w === active ? '<span class="you">you</span>' : ''}<small>${short(W[r.w].a)}</small></div></div></td><td class="r num">${r.cap}</td><td class="r ${seated ? 'st-seat' : 'st-wait'}">${seated ? `Seated at ${sel.charge[ci]}` : 'Waiting'}</td></tr>`;
+  }).join('');
+  drawJoin();
+};
+const capVal = () => Math.max(1, Math.min(TQ, parseInt($('j-cap').value, 10) || 1));
+const drawJoin = () => {
+  if (T.joined) return;
+  const c = capVal(), caps = T.riders.filter(r => r.here).map(r => r.cap);
+  const before = select(TQ, caps, TS), after = select(TQ, [...caps, c], TS);
+  const meIn = after.seated.includes(caps.length), each = after.k ? Math.max(...after.charge) : 0;
+  $('j-eff-t').textContent = `If you join with ${c}`;
+  const li = (ok, t) => `<li class="${ok ? '' : 'w'}"><svg class="ico"><use href="#${ok ? 'i-check' : 'i-clock'}"/></svg><span>${t}</span></li>`;
+  let out = '';
+  if (caps.length >= TS * 2) out = li(false, 'The waitlist is full. You can join if someone withdraws.');
+  else if (meIn) {
+    out += li(true, `${after.k} of ${TS} seated, everyone pays ${each === Math.min(...after.seated.map(i => after.charge[i])) ? each : `${Math.min(...after.seated.map(i => after.charge[i]))} or ${each}`}`);
+    if (after.k > before.k && before.k) {
+      const saved = before.seated.map(i => before.charge[i] - after.charge[i]).filter(x => x > 0);
+      if (saved.length) out += li(true, `Riders already seated each pay ${saved[0]} less`);
+    }
+    out += li(true, c - after.charge[caps.length] ? `You get ${c - after.charge[caps.length]} back of your ${c}` : `Your whole ${c} pays your seat`);
+  } else {
+    out += li(false, `You'd wait. ${after.k} stay seated at ${each || '-'}.`);
+    out += li(false, `If no seat opens, you get all ${c} back.`);
+  }
+  $('j-eff').innerHTML = out;
+  $('j-disc').innerHTML = `Up to <b>${c} JNY</b> locked until <b>${hhmm(lockAt)}</b>. You may get no seat and a full refund.`;
+  $('j-go').textContent = `Lock ${c} JNY`; $('mb-go').textContent = `Lock ${c} JNY`; $('mb-cap').textContent = `${c} JNY`;
+};
+$('j-cap').addEventListener('input', drawJoin);
+$('j-cap').addEventListener('change', () => { $('j-cap').value = capVal(); drawJoin(); });
+document.querySelectorAll('[data-j]').forEach(b => b.addEventListener('click', () => { $('j-cap').value = Math.max(1, Math.min(TQ, capVal() + Number(b.dataset.j))); drawJoin(); }));
+const doJoin = async () => {
+  if (T.joined) return;
+  if (T.riders.some(r => r.here && r.w === active)) { toast(`${W[active].n} already pledged on this trip`); return; }
+  $('j-go').disabled = true; $('mb-go').disabled = true;
+  await runTx($('j-tx'));
+  const c = capVal();
+  T.riders.push({ cap: c, here: true, w: active }); T.fresh = T.riders.length - 1; T.joined = true;
+  T.myIdx = T.riders.length - 1;
+  drawTrip();
+  const caps = T.riders.filter(r => r.here).map(r => r.cap), sel = select(TQ, caps, TS);
+  const ci = caps.length - 1, seated = sel.seated.includes(ci);
+  $('joined-line').innerHTML = seated
+    ? `Seated at <b>${sel.charge[ci]} JNY</b> if it closed now. You can withdraw until ${hhmm(lockAt)}.`
+    : `Waiting with <b>${c} JNY</b> locked. If no seat opens you get it all back.`;
+  await wait(900);
+  $('join-form').style.display = 'none'; $('joined').classList.add('on');
+  $('mbar').style.display = 'none';
+};
+$('j-go').addEventListener('click', doJoin); $('mb-go').addEventListener('click', doJoin);
+$('j-withdraw').addEventListener('click', () => {
+  T.riders[T.myIdx].here = false; T.joined = false; T.fresh = -1;
+  $('join-form').style.display = ''; $('joined').classList.remove('on'); $('j-tx').classList.remove('on');
+  $('j-go').disabled = false; $('mb-go').disabled = false; $('mbar').style.display = '';
+  T.riders.splice(T.myIdx, 1);
+  drawTrip(); toast(`Pledge withdrawn. ${capVal()} JNY is back in your wallet.`);
+});
+
+/* ---------- settled / unfunded ---------- */
+const sVan = Van($('s-stage')); sVan.build(TS);
+const SETS = { settled: [20, 20, 20, 12, 12], unfunded: [20, 20, 12] };
+let S = null;
+const drawSettled = (kind) => {
+  const caps = SETS[kind];
+  if (!S || S.kind !== kind) S = { kind, claimed: caps.map(() => false), err: -1, tx: caps.map((_, i) => ['3f9a', 'c21d', '07be', 'a4f0', '5e6c'][i]) };
+  const riders = caps.map((c, i) => ({ cap: c, here: true }));
+  const { sel } = sVan.render(TQ, riders, { settled: true });
+  const back = sel.refund.reduce((a, b) => a + b, 0), total = caps.reduce((a, b) => a + b, 0), paid = sel.k ? TQ : 0;
+  document.querySelectorAll('.tid').forEach(el => { el.textContent = kind === 'settled' ? '12' : '9'; });
+  $('s-state').textContent = sel.k ? 'Settled' : 'Closed, not funded';
+  $('s-sq').className = 'sq ' + (sel.k ? 'done' : 'no');
+  $('s-result').textContent = sel.k ? `${sel.k} seated at ${Math.max(...sel.charge)} JNY.` : 'Not enough to fund the trip.';
+  $('s-sub').textContent = sel.k ? `Operator paid ${paid}. ${back} JNY returned to riders.` : 'No group could split 60 within everyone\'s max. Everyone takes their full pledge back.';
+  requestAnimationFrame(() => { $('s-bar-a').style.width = `${paid / total * 100}%`; $('s-bar-b').style.width = `${back / total * 100}%`; });
+  $('s-key').innerHTML = `<span class="a">Paid to operator <b>${paid}</b></span><span class="b">Back to riders <b>${back}</b></span><span>Locked <b>${total}</b></span><span>Left in contract <b>0</b></span>`;
+  $('s-rows').innerHTML = caps.map((c, i) => {
+    const w = W[2 + i], r = sel.refund[i];
+    let act;
+    if (r === 0) act = '<span class="claimed">Nothing to claim</span>';
+    else if (S.claimed[i]) act = `<span class="claimed"><svg class="ico"><use href="#i-check"/></svg>Claimed <span class="mono" style="font-size:12px">${S.tx[i]}...</span></span><button class="linkish" data-again="${i}">Claim again</button>`;
+    else act = `<button class="btn btn-y btn-sm" data-claim="${i}">Claim ${r}</button>`;
+    const err = S.err === i ? `<tr><td colspan="5" style="border-top:0;padding-top:0"><div class="err"><svg class="ico"><use href="#i-x"/></svg>Already claimed. The contract rejected the second claim and nothing moved.</div></td></tr>` : '';
+    return `<tr><td><div class="who"><span class="idn">${idn(w.a)}</span><div>${w.n}<small>${short(w.a)}</small></div></div></td><td class="r num">${c}</td><td class="r num">${sel.charge[i]}</td><td class="r num ${r ? 'g' : ''}">${r}</td><td class="r">${act}</td></tr>${err}`;
+  }).join('');
+  $('s-sum').innerHTML = `<tbody><tr><td>Locked by riders</td><td class="r num">${total}</td></tr><tr><td>Paid to operator</td><td class="r num">${paid}</td></tr><tr><td>Back to riders</td><td class="r num g">${back}</td></tr><tr><td><b>Left in contract</b></td><td class="r num"><b>0</b></td></tr></tbody>`;
+};
+$('s-rows').addEventListener('click', async (e) => {
+  const c = e.target.closest('[data-claim]'), a = e.target.closest('[data-again]');
+  if (c) {
+    const i = Number(c.dataset.claim); c.disabled = true; c.innerHTML = '<span class="mono" style="font-size:12.5px">Submitting...</span>';
+    await wait(1300); S.claimed[i] = true; S.err = -1; drawSettled(S.kind); toast(`Claim confirmed. Back to ${W[2 + i].n}.`);
+  }
+  if (a) { const i = Number(a.dataset.again); a.textContent = 'Checking...'; await wait(900); S.err = i; drawSettled(S.kind); }
+});
+
+/* ---------- receipts ---------- */
+const EV = [
+  ['trip_created', 'Organizer posted a 60 JNY quote for 5 seats', 1284102, '8a41...2f0c'],
+  ['pledged', 'Rider 1 locked 20', 1284170, '1c9e...77ab'],
+  ['pledged', 'Rider 2 locked 20', 1284188, 'e03b...9d14'],
+  ['pledged', 'Rider 3 locked 20', 1284230, '5b7f...c8e2'],
+  ['pledged', 'Rider 4 locked 12', 1284401, 'd96a...031f'],
+  ['pledged', 'Rider 5 locked 12', 1284560, '9f3c...a1e0'],
+  ['closed', '5 seated at 12, operator paid 60', 1285302, '44e8...b6d7'],
+  ['claimed', 'Rider 1 got 8 back', 1285320, '3f9a...e512'],
+  ['claimed', 'Rider 2 got 8 back', 1285327, 'c21d...0a96'],
+  ['claimed', 'Rider 3 got 8 back', 1285341, '07be...4c3a']
+];
+$('r-rows').innerHTML = EV.map(e => `<tr><td class="ev">${e[0]}</td><td>${e[1]}</td><td class="r num hide-s">${fmt(e[2])}</td><td class="r"><a class="ext" href="https://stellar.expert/explorer/testnet">${e[3]}<svg class="ico"><use href="#i-up"/></svg></a></td></tr>`).join('');
+
+/* ---------- routing ---------- */
+const views = ['trips', 'new', 'trip', 'settled', 'receipts', 'about'];
+const route = () => {
+  let h = location.hash.replace('#', '') || 'trips';
+  const kind = h === 'unfunded' ? 'unfunded' : 'settled';
+  const v = h === 'unfunded' ? 'settled' : (views.includes(h) ? h : 'trips');
+  views.forEach(x => $('v-' + x).classList.toggle('on', x === v));
+  document.querySelectorAll('.tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.v === v ? 'page' : 'false'));
+  if (v === 'trip') { if (!T || h === 'trip') { resetTrip(); } T.fresh = -1; drawTrip(); $('mbar').style.display = T.joined ? 'none' : ''; }
+  if (v === 'settled') drawSettled(kind);
+  if (v === 'new') drawNew();
+  scrollTo(0, 0);
+};
+addEventListener('hashchange', route);
+document.querySelectorAll('[data-go]').forEach(tr => tr.addEventListener('click', () => { location.hash = tr.dataset.go; }));
+$('rp-go').addEventListener('click', async () => {
+  const b = $('rp-go'); b.disabled = true;
+  const rows = [...$('rp-tx').querySelectorAll('.tx-s')];
+  rows.forEach(r => r.className = 'tx-s');
+  for (const r of rows) { r.classList.add('run'); await wait(650); r.classList.remove('run'); r.classList.add('ok'); }
+  await wait(400); b.disabled = false; active = 6; drawWallet(); location.hash = 'trip';
+});
+$('ref-reset').addEventListener('click', (e) => { if (location.hash === '#trip') { e.preventDefault(); resetTrip(); drawTrip(); } });
+route();
+}
+</script>
+</body>
+</html>
