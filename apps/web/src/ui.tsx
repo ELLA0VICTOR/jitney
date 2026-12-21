@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { Link } from "react-router-dom";
 import { countdown, jny, short } from "./format";
 import {
-  deployment, displayError, explorer, getTrip, jitneyId, tokenId,
+  displayError, explorer, getTrip, jitneyId, tokenId,
   type TransactionNotice, type TripSnapshot,
 } from "./network";
 import { demoNames, useWallets } from "./wallets";
@@ -87,7 +87,7 @@ export function Footer() {
   return <footer className="shell footer">
     <div className="footer-links">
       <span className="mono">Stellar Testnet</span>
-      {deployment.repositoryUrl && <a href={deployment.repositoryUrl}>GitHub</a>}
+      <a href="https://github.com/ELLA0VICTOR/jitney">GitHub</a>
       <Link to="/about">Limits and demo wallets</Link>
     </div>
     <dl className="contract-list">

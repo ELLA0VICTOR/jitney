@@ -58,7 +58,12 @@ export function Receipts() {
             <span className="mono quiet">Ledger {event.ledger.toLocaleString("en-US")}</span>
           </div>
           <div className="receipt-hash">
-            <a href={`${explorer}/tx/${event.hash}`} target="_blank" rel="noreferrer" title={event.hash} className="mono">{short(event.hash, 15, 8)} ↗</a>
+            <a href={`${explorer}/tx/${event.hash}`} target="_blank" rel="noreferrer" title={event.hash} className="mono">
+              {short(event.hash, 15, 8)}{" "}
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                <path d="M2 8 8 2M3 2h5v5" stroke="currentColor" />
+              </svg>
+            </a>
             <Copy value={event.hash} label="transaction hash" abbreviated />
           </div>
           <details>

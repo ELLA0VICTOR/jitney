@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32v1-none
+          components: clippy,rustfmt
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install Stellar CLI 30.0.1
+        run: |
+          archive="$RUNNER_TEMP/stellar-cli.tar.gz"
+          curl --fail --silent --show-error --location --retry 3 \
+            'https://github.com/stellar/stellar-cli/releases/download/v30.0.1/stellar-cli-30.0.1-x86_64-unknown-linux-gnu.tar.gz' \
+            --output "$archive"
+          printf '%s  %s\n' '48c70074020e09af0a3ebbd2bf62d53c9aec47935e49a112d3cd90fb4e37658f' "$archive" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/stellar-bin"
+          tar -xzf "$archive" -C "$RUNNER_TEMP/stellar-bin"
+          find "$RUNNER_TEMP/stellar-bin" -type f -name stellar -printf '%h\n' >> "$GITHUB_PATH"
+      - run: cargo fmt --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo test --locked
+      - run: stellar contract build --locked
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build -w apps/web

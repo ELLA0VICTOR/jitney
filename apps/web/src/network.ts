@@ -1,6 +1,6 @@
 import {
   BASE_FEE, Contract, Networks, Transaction, TransactionBuilder, nativeToScVal,
-  rpc, scValToNative,
+  rpc, scValToNative, type xdr,
 } from "@stellar/stellar-sdk";
 import { Client as JitneyClient } from "@jitney/bindings/jitney";
 import { Client as TokenClient } from "@jitney/bindings/demo-token";
@@ -9,7 +9,6 @@ import { contractError, contractErrorCode } from "./format";
 
 type Deployment = typeof rawDeployment & {
   seeded?: { open: string; settled: string; unfunded?: string };
-  repositoryUrl?: string;
 };
 
 export const deployment: Deployment = rawDeployment;
@@ -89,7 +88,8 @@ export class TransactionError extends Error {
 
 async function submit(
   signer: Signer, id: string, method: string, args: object, label: string, onNotice?: TransactionNotice,
-) {
+  retries = 2,
+): Promise<xdr.ScVal | undefined> {
   await checkNetwork();
   onNotice?.(null, label);
   const spec = id === jitneyId ? jitney.spec : jnyToken.spec;
@@ -111,6 +111,24 @@ async function submit(
   }
   onNotice?.(sent.hash, label);
   const result = await server.pollTransaction(sent.hash, { attempts: 32, sleepStrategy: () => 1_500 });
+  if (result.status === rpc.Api.GetTransactionStatus.FAILED) {
+    const diagnostics = result.diagnosticEventsXdr ?? [];
+    // A different creation can advance NextTripId after simulation, so the
+    // newly selected trip data key will be outside the prepared footprint.
+    if (method === "create_trip" && retries > 0 && diagnostics.some(({ event }) => {
+      const data: unknown = scValToNative(event.body.v0.data);
+      return Array.isArray(data) && data[0] === "trying to access contract data key outside of the footprint";
+    })) {
+      return submit(signer, id, method, args, label, onNotice, retries - 1);
+    }
+    for (const { event } of diagnostics) {
+      const [kind, detail] = event.body.v0.topics;
+      if (kind?.type === "scvSymbol" && scValToNative(kind) === "error"
+        && detail?.type === "scvError" && detail.error.type === "sceContract") {
+        throw new TransactionError("Testnet rejected the contract call.", detail.error.contractCode);
+      }
+    }
+  }
   if (result.status !== rpc.Api.GetTransactionStatus.SUCCESS) {
     throw new Error(result.status === rpc.Api.GetTransactionStatus.NOT_FOUND
       ? "Testnet has not confirmed the transaction yet. Check its receipt before retrying."
