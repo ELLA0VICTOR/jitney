@@ -14,6 +14,11 @@ A new product: opportunity markets with sealed tickets on Stellar Testnet. New c
 - All three attacks were run again on the live site on a phone and a desktop screen, six runs at once, and every attack failed as it should.
 - All 55 markets finished by then hold exactly zero.
 
+### Prize wording
+
+- The market page used to say that the whole prize was waiting for the right answer. It now says how much is locked. Beside every prize the app shows the most that one right ticket can earn, and that the unused part goes back to the creator. A test checks the figure on more than 400 shared cases.
+- Two sample questions, the beans and the port, got a bigger prize so that visitors find room in them.
+
 ### Known and left alone
 
 - `npm audit` lists 29 advisories in outside packages, 8 of them high. The suggested fix forces version changes that could break connecting a wallet, so it was not applied.

@@ -1,4 +1,4 @@
-import { roomIn, phaseOf, type Market } from "@market/core";
+import { mostEarned, phaseOf, roomIn, type Market } from "@market/core";
 import { useEffect, useRef } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useAccounts } from "../lib/accounts.tsx";
@@ -6,7 +6,7 @@ import { useNow } from "../lib/clock.ts";
 import { KINDS, SAMPLES } from "../lib/config.ts";
 import { money, plural } from "../lib/format.ts";
 import { isHidden, useMarkets } from "../lib/markets.ts";
-import { CellFor, Meter, fillOf, stateOf } from "../market/cell.tsx";
+import { CellFor, Meter, Most, fillOf, stateOf } from "../market/cell.tsx";
 import { sum } from "../market/facts.ts";
 import { Photo, Trouble } from "../ui/bits.tsx";
 import { Icon } from "../ui/icons.tsx";
@@ -38,7 +38,8 @@ function Lead({ market, now }: { market: Market; now: number }) {
       <div>
         <p className="k">The biggest open prize{SAMPLES.has(id) && " · Sample question, opened by us"}</p>
         <h2><Link to={`/m/${id}`}>{texts.question}</Link></h2>
-        <p className="wins"><b>{money(round.prize)}</b> from {texts.creator_name || "the creator"}</p>
+        <p className="wins"><b>{money(round.prize)}</b> prize from {texts.creator_name || "the creator"}</p>
+        <p className="mo"><Most ticket={round.ticket} most={mostEarned(market)} /> on top of its price.</p>
         <ul>{open.slice(0, SHOWN).map(({ title, answer }) => (
           <li key={answer}><Link to={`/m/${id}`} state={{ answer }}>{title}<span>Back this<Icon name="arrow" /></span></Link></li>
         ))}</ul>
@@ -74,8 +75,9 @@ export default function Markets() {
     <>
       <div className="title hero pad">
         <div>
-          <h1>{open.length ? <><span className="slab">{money(sum(open.map(({ round }) => round.prize)))}</span> is waiting for the right answer</> : "Know something others don't?"}</h1>
-          <p>{open.length > 0 && `${plural(open.length, "open question")}, paid in test dollars. `}Back the answer you believe in, or add the one nobody thought of.</p>
+          <h1>{open.length ? <><span className="slab">{money(sum(open.map(({ round }) => round.prize)))}</span> locked behind open questions</> : "Know something others don't?"}</h1>
+          <p>For a person or team that must choose, and doesn't want rivals to see what the crowd thinks. Back an answer, or add the one nobody thought of.</p>
+          <p className="small">{open.length > 0 && `${plural(open.length, "open question")}, in test dollars. `}Right tickets earn a limited share of a prize. The unused part goes back to the creator.</p>
         </div>
         <Link className="b b-y" to="/ask">Ask a question</Link>
       </div>

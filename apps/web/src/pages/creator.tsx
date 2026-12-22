@@ -1,12 +1,12 @@
 /** What a creator did with earlier questions. Everything here can be counted on Testnet. */
-import { phaseOf, type Market } from "@market/core";
+import { mostEarned, phaseOf, type Market } from "@market/core";
 import { StrKey } from "@stellar/stellar-sdk";
 import { Link, useParams } from "react-router-dom";
 import { useNow } from "../lib/clock.ts";
 import { accountLink } from "../lib/config.ts";
 import { money, plural } from "../lib/format.ts";
 import { useRoundsOf } from "../lib/markets.ts";
-import { shortState } from "../market/cell.tsx";
+import { Most, shortState } from "../market/cell.tsx";
 import { BackLink } from "../market/load.tsx";
 import { Face, Photo, Trouble } from "../ui/bits.tsx";
 
@@ -40,7 +40,7 @@ function Record({ address }: { address: string }) {
       {rounds.map((market) => (
         <div className="row" key={market.id}>
           <Link to={`/m/${market.id}`} tabIndex={-1} aria-hidden="true"><Photo name={market.texts.photo} /></Link>
-          <div><h3><Link to={`/m/${market.id}`}>{market.texts.question}</Link></h3><p>{plural(market.answers.length, "answer")} · {plural(market.tickets.length, "ticket")} · {money(market.round.prize)} prize</p></div>
+          <div><h3><Link to={`/m/${market.id}`}>{market.texts.question}</Link></h3><p>{plural(market.answers.length, "answer")} · {plural(market.tickets.length, "ticket")} · {money(market.round.prize)} prize. <Most ticket={market.round.ticket} most={mostEarned(market)} over={market.state.revealed !== null || market.state.cancelled} />.</p></div>
           <div className="end">{shortState(market, now)}</div>
         </div>
       ))}

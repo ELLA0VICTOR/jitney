@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { settlement } from "../src/money.ts";
+import { mostEarned } from "../src/rounds.ts";
+import type { Market } from "../src/ledger.ts";
 import vectors from "./vectors.json" with { type: "json" };
 
 describe("the money rule", () => {
@@ -16,6 +18,18 @@ describe("the money rule", () => {
   it("gives the first test value in RULES.md", () => {
     const sums = settlement({ ticket: 500n, prize: 25_500n, base: 6, picked: 1, tickets: 28, favourite: 10, won: [10, 0, 0] });
     expect([sums.extras, sums.halves, sums.returned, sums.destroyed]).toEqual([9_500n - 0n, 4_500n, 11_500n, 9_000n]);
+  });
+
+  it("never pays a right ticket more than the app says it can earn", () => {
+    let reached = 0;
+    for (const { ticket, prize, base, tickets, extra, won } of vectors) {
+      const most = mostEarned({ round: { ticket: BigInt(ticket), prize: BigInt(prize) }, state: { base, tickets } } as Market);
+      // A period without winners pays nobody.
+      const best = extra.map((amount, period) => (won[period] ? BigInt(amount) : 0n)).reduce((left, right) => (left > right ? left : right));
+      expect(best).toBeLessThanOrEqual(most);
+      if (best === most && best > 0n) reached += 1;
+    }
+    expect(reached).toBeGreaterThan(0);
   });
 
   it("asks the creator for the same 3,280 for each of the eight picks", () => {

@@ -92,7 +92,7 @@ export const SAMPLES = [
   },
   {
     id: "port", state: "open", creator: "Loom & Ladder", kind: "Business", photo: "port",
-    prize: 100, ticket: 10, raise: 30,
+    prize: 100, ticket: 10, raise: 100,
     question: "Which port should we ship through next year?",
     about: "We import furniture, about forty containers a year. Our contract ends in March, and delays cost us more than the fees do.",
     answers: [
@@ -136,7 +136,7 @@ export const SAMPLES = [
   },
   {
     id: "beans", state: "open", creator: "Kettle & Kerb", kind: "Business", photo: "beans",
-    prize: 30, ticket: 3,
+    prize: 30, ticket: 3, raise: 30,
     question: "Which beans should we roast this winter?",
     about: "We buy one lot for the season and sell it until it runs out. Four samples are on our bench.",
     answers: [

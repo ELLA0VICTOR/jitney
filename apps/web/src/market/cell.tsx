@@ -1,4 +1,4 @@
-import { phaseOf, roomIn, type Market } from "@market/core";
+import { mostEarned, phaseOf, roomIn, type Market } from "@market/core";
 import type { ReactNode } from "react";
 import { SAMPLES } from "../lib/config.ts";
 import { left, money, plural } from "../lib/format.ts";
@@ -16,8 +16,13 @@ export function fillOf(market: Market): number {
   return taken ? taken / (taken + roomIn(market)) : 0;
 }
 
-export function CellBody({ photo, question, prize, state, time, filled, crowd, sample = false }: {
-  photo: string; question: string; prize: bigint; state: string; time: string; filled: number; crowd: ReactNode; sample?: boolean;
+/** What a prize can really pay. A winner never gets all of it, so this stands beside every prize. */
+export function Most({ ticket, most, over = false }: { ticket: bigint; most: bigint; over?: boolean }) {
+  return <>One right {money(ticket)} ticket {over ? "could earn" : "earns"} at most <b>{money(most)}</b></>;
+}
+
+export function CellBody({ photo, question, prize, ticket, most, over = false, state, time, filled, crowd, sample = false }: {
+  photo: string; question: string; prize: bigint; ticket: bigint; most: bigint; over?: boolean; state: string; time: string; filled: number; crowd: ReactNode; sample?: boolean;
 }) {
   return (
     <>
@@ -25,6 +30,7 @@ export function CellBody({ photo, question, prize, state, time, filled, crowd, s
       <div className="cb">
         <h2>{question}</h2>
         <div className="pz"><span><b>{money(prize)}</b> prize</span>{crowd}</div>
+        <p className="mo"><Most ticket={ticket} most={most} over={over} /></p>
         <Meter filled={filled} />
         <div className="cf"><span>{state}</span><span>{time}</span></div>
         {sample && <p className="smp">Sample question, opened by us</p>}
@@ -49,8 +55,9 @@ export const shortState = (market: Market, now: number) => stateOf(market, now).
 
 export function CellFor({ market, me, now }: { market: Market; me: string; now: number }) {
   const [state, time] = stateOf(market, now);
+  const { round, state: { revealed, cancelled } } = market;
   return (
-    <CellBody photo={market.texts.photo} question={market.texts.question} prize={market.round.prize} state={state} time={time} filled={fillOf(market)}
+    <CellBody photo={market.texts.photo} question={market.texts.question} prize={round.prize} ticket={round.ticket} most={mostEarned(market)} over={revealed !== null || cancelled} state={state} time={time} filled={fillOf(market)}
       crowd={<Crowd tickets={market.tickets} me={me} most={3} size={26} />} sample={SAMPLES.has(market.id)} />
   );
 }

@@ -1,5 +1,5 @@
 /** One market: the question, who joined, every answer and the panel. */
-import { type Market } from "@market/core";
+import { mostEarned, type Market } from "@market/core";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAccounts } from "../lib/accounts.tsx";
@@ -19,6 +19,7 @@ import { Crowd, Face, Photo } from "../ui/bits.tsx";
 import { Icon } from "../ui/icons.tsx";
 import { AddDialog, PickDialog } from "./dialogs.tsx";
 import { Envelopes } from "./envelopes.tsx";
+import { Most } from "./cell.tsx";
 import { crowdLine, factsOf, mineOn, mostPicks, titleOf, titlesOf, type Facts } from "./facts.ts";
 import { Panel, type Sealed } from "./panel.tsx";
 
@@ -237,6 +238,7 @@ export function MarketView({ market, put, guided = false, first }: MarketViewPro
             ? <><div><small>Tickets left</small><b>{facts.room}</b></div><div><small>Closes in</small><b>{longLeft(Number(round.closes[2]) - now)}</b></div></>
             : <><div><small>Tickets</small><b>{state.tickets}</b></div><div><small>One ticket</small><b>{money(round.ticket)}</b></div></>}
         </div>
+        {!state.cancelled && phase !== "missed" && <p className="mo pad"><Most ticket={round.ticket} most={mostEarned(market)} over={state.revealed !== null} /> on top of its price. The unused part of the prize {state.revealed ? "went" : "goes"} back to the creator.</p>}
         <Envelopes facts={facts} />
         <Joined facts={facts} me={address} />
         <NewAccounts facts={facts} />

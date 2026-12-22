@@ -42,6 +42,14 @@ export function mostFor({ round, state }: Pick<Market, "round" | "state">, count
   return tickets * (round.ticket + (share < cap ? share : cap));
 }
 
+/** The most one right ticket can earn on top of its price: every other ticket is wrong, and the limit still holds. */
+export function mostEarned({ round, state }: Pick<Market, "round" | "state">): bigint {
+  const others = BigInt(Math.max(0, state.tickets - 1));
+  const pot = round.prize - others * halfLost(round.ticket);
+  const cap = limit(round.ticket, state.base);
+  return pot < cap ? pot : cap;
+}
+
 /** Tickets on each answer. `picks` are what the tickets back, and null is a ticket that says nothing. */
 export function countPicks(answers: number, picks: (number | null)[]): number[] {
   const counts = Array.from({ length: answers }, () => 0);

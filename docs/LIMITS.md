@@ -8,7 +8,8 @@
 - **Someone rich can fill a question to keep others out.** It costs them half of what they put in, unless they are right. The creator can make room again by adding to the prize.
 - **A creator who finds no useful answer still pays the bill.**
 - **Answers are public and can't be deleted from the chain.** The app can hide them, with the list in `apps/web/src/lib/hidden.json`.
-- **Testnet and test dollars only.** The contracts have not been audited.
+- **A winner never gets the whole prize.** Winnings have a limit, which the app shows beside every prize. The unused part goes back to the creator.
+- **Testnet and test dollars only.** The contracts have not been audited. `npm audit` lists 29 advisories in outside packages, 8 of them high.
 
 ## What depends on your device
 
