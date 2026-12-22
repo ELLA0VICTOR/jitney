@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://jitney-opal.vercel.app/"><img src="docs/jitney.svg" width="88" height="88" alt="Jitney shuttle logo" /></a>
+  <a href="https://jitney-opal.vercel.app/"><img src="apps/web/public/favicon.svg" width="88" height="88" alt="Jitney shuttle logo" /></a>
 </p>
 
 <h1 align="center">Jitney</h1>
