@@ -1,66 +1,20 @@
 {
   "until": "2027-01-24",
-  "entries": 49,
+  "entries": 52,
   "transactions": [
     {
-      "label": "friendbot funds one account",
-      "hash": "82c2662f07a289c18eaed198e2366a6a00d97ca1189ef77f7f8d613b4dc760d8",
-      "ledger": 6387087,
-      "explorer": "https://stellar.expert/explorer/testnet/tx/82c2662f07a289c18eaed198e2366a6a00d97ca1189ef77f7f8d613b4dc760d8"
-    },
-    {
-      "label": "friendbot funds one account",
-      "hash": "d52715aae0df77260593c3ac505c5a230fe3694fa5dd96c8485286d870c312f7",
-      "ledger": 6387096,
-      "explorer": "https://stellar.expert/explorer/testnet/tx/d52715aae0df77260593c3ac505c5a230fe3694fa5dd96c8485286d870c312f7"
-    },
-    {
-      "label": "friendbot funds one account",
-      "hash": "2b5bf361af4c2adda2413ea2ff80925bf905a4bc6f4c6a1991b5d8635f31b104",
-      "ledger": 6387097,
-      "explorer": "https://stellar.expert/explorer/testnet/tx/2b5bf361af4c2adda2413ea2ff80925bf905a4bc6f4c6a1991b5d8635f31b104"
-    },
-    {
-      "label": "move 3 friendbot accounts into one",
-      "hash": "39b8526b70d059d90ad4f4957dd2940db67500467fb84d67b43a41dda09927c4",
-      "ledger": 6387098,
-      "feeXlm": "0.00",
-      "explorer": "https://stellar.expert/explorer/testnet/tx/39b8526b70d059d90ad4f4957dd2940db67500467fb84d67b43a41dda09927c4"
-    },
-    {
-      "label": "keep contract code until 2027-01-24",
-      "hash": "38ad2a07296458a16e3e23a362a1eaa1eed5d2e3339fb538f04f06ebb799d694",
-      "ledger": 6387099,
-      "feeXlm": "7037.15",
-      "explorer": "https://stellar.expert/explorer/testnet/tx/38ad2a07296458a16e3e23a362a1eaa1eed5d2e3339fb538f04f06ebb799d694"
-    },
-    {
-      "label": "keep contract code until 2027-01-24",
-      "hash": "1d7a077eedf8ba87ec4a6620f8461fedab6c419f94c9d6b031ec406a1554899d",
-      "ledger": 6387100,
-      "feeXlm": "5398.58",
-      "explorer": "https://stellar.expert/explorer/testnet/tx/1d7a077eedf8ba87ec4a6620f8461fedab6c419f94c9d6b031ec406a1554899d"
-    },
-    {
-      "label": "keep contract code until 2027-01-24",
-      "hash": "f9efed13df4a3c1aab850c6dafd3d1238c70dbaab159f2e18ade6f4c15d5f749",
-      "ledger": 6387101,
-      "feeXlm": "22711.02",
-      "explorer": "https://stellar.expert/explorer/testnet/tx/f9efed13df4a3c1aab850c6dafd3d1238c70dbaab159f2e18ade6f4c15d5f749"
-    },
-    {
       "label": "keep 40 entries until 2027-01-24",
-      "hash": "a9ebcc477c73111a486160bd929c3d86c620ed8b783a156e03f704db073d9cdb",
-      "ledger": 6387102,
-      "feeXlm": "930.63",
-      "explorer": "https://stellar.expert/explorer/testnet/tx/a9ebcc477c73111a486160bd929c3d86c620ed8b783a156e03f704db073d9cdb"
+      "hash": "69176d67932c4284591a9410d24db4d56c66094607de38ea45bac63dca0de873",
+      "ledger": 6388793,
+      "feeXlm": "0.90",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/69176d67932c4284591a9410d24db4d56c66094607de38ea45bac63dca0de873"
     },
     {
-      "label": "keep 6 entries until 2027-01-24",
-      "hash": "b2276ec6097cb31e0f83a3daa2d353aea64b793d70d02715b3d060b9291f4874",
-      "ledger": 6387103,
-      "feeXlm": "373.03",
-      "explorer": "https://stellar.expert/explorer/testnet/tx/b2276ec6097cb31e0f83a3daa2d353aea64b793d70d02715b3d060b9291f4874"
+      "label": "keep 12 entries until 2027-01-24",
+      "hash": "fe27d0d81986922b68f2600f7610595305bfed1a2af9a5530799fddfde3a6a46",
+      "ledger": 6388794,
+      "feeXlm": "0.28",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/fe27d0d81986922b68f2600f7610595305bfed1a2af9a5530799fddfde3a6a46"
     }
   ]
 }

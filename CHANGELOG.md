@@ -12,7 +12,10 @@ A new product: opportunity markets with sealed tickets on Stellar Testnet. New c
 - On the live site, Try it in a minute took 1 min 56 s on a phone screen and 1 min 57 s on a desktop screen. It cost about 242 of the 10,000 free test XLM. The three attacks cost between 228 and 273 each where it was measured.
 - Asking, adding an answer, backing, filling a question, adding to the prize, picking, collecting and a full refund were all played through the app's own buttons. A stand-in for the Varial wallet (formerly Freighter) was used to test the wrong network, a refused signature and a purchase.
 - All three attacks were run again on the live site on a phone and a desktop screen, six runs at once, and every attack failed as it should.
-- All 55 markets finished by then hold exactly zero.
+- After the prize wording changed, a full round and all three attacks were played again on the live site, signed out, at 390 and 1440 pixels wide. With everything running at once, the rounds took 2 min 5 s and 2 min 45 s.
+- A new clone on Windows installed, passed all 55 contract tests, the web checks and the build, and `npm run demo` passed five of five rounds.
+- All 69 markets finished by then hold exactly zero.
+- With Testnet blocked the app says so and recovers with one press. With every answer 7 seconds late, a question still opened, after 25 seconds.
 
 ### Prize wording
 
