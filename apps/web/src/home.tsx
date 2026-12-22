@@ -103,8 +103,11 @@ export function Home() {
   useEffect(() => {
     if (new URLSearchParams(search).get("replay") !== "1" || started.current === key) return;
     started.current = key;
+    // The landing link is a one-time request. A reload during setup must not
+    // create another trip with the same wallets.
+    navigate("/app", { replace: true });
     replayRef.current?.();
-  }, [search, key]);
+  }, [search, key, navigate]);
 
   const open = data.trips.filter(({ trip }) => trip.status.tag === "Open");
   const finished = data.trips.filter(({ trip }) => trip.status.tag === "Closed");

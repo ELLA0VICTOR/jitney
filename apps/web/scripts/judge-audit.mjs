@@ -272,9 +272,30 @@ async function parallelReplay() {
   }
 }
 
+async function reloadDuringSetup() {
+  const { context, page } = await profile();
+  await context.route("https://friendbot.stellar.org/**", (request) => request.fulfill({
+    status: 429, headers: { "Access-Control-Allow-Origin": "*" }, body: "Audit simulated rate limit",
+  }));
+  try {
+    await page.goto(url);
+    await page.locator(".hero").getByRole("link", { name: "Replay the fifth rider", exact: true }).click();
+    await visible(page.getByRole("status").filter({ hasText: /Funding demo wallets|Retrying wallet funding/ }));
+    await page.waitForURL(url + "/app");
+    await page.reload();
+    await visible(button(page, "Try it"));
+    assert.equal(await button(page, "Try it").isEnabled(), true);
+    assert.equal(await page.getByRole("status").filter({ hasText: /Funding demo wallets|Retrying wallet funding/ }).count(), 0);
+    console.log("RELOAD DURING SETUP", new Date().toISOString(), "PASS", "The replay link is consumed once.");
+  } finally {
+    await context.close();
+  }
+}
+
 try {
   if (modes.has("--friendbot")) await fundingFailure();
   else if (modes.has("--parallel")) await parallelReplay();
+  else if (modes.has("--reload-setup")) await reloadDuringSetup();
   else {
     if (!modes.has("--phone-only")) await judge("desktop", desktop);
     if (!modes.has("--desktop-only")) await judge("phone", phone);
