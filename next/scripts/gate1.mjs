@@ -1,6 +1,7 @@
 /** Gate 1: the whole idea on real Testnet, with fresh accounts and real signatures. */
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
+import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "vite";
@@ -8,16 +9,20 @@ import { Client as DeskClient } from "../packages/bindings/desk.ts";
 import { Client as TokenClient } from "../packages/bindings/demo-token.ts";
 import { Client as MarketClient } from "../packages/bindings/market.ts";
 import {
-  publicKey, roundKeyFromSignature, roundKeyMessage, seal, secretToBytes, settlement, unseal,
+  publicKey, readMarket, roundKeyFromSignature, roundKeyMessage, seal, secretToBytes, settlement, unseal,
 } from "../packages/core/src/index.ts";
-import { deployContracts } from "./deploy.mjs";
+import { deployer } from "./deployer.mjs";
+import { deploymentFile } from "./deploy.mjs";
 import {
-  UNIT, caller, chainTime, checkTestnet, createAccounts, friendbotAccount, simulate, waitUntil, writeJson,
+  UNIT, caller, chainTime, checkTestnet, createAccounts, mergeAccounts, server, simulate, waitUntil, writeJson,
 } from "./testnet.mjs";
 
 const output = fileURLToPath(new URL("../../evidence/gate1.json", import.meta.url));
 const LIMITS = { instructions: 400_000_000, writeEntries: 200, writeBytes: 132_096 };
 const TICKET = 5n * UNIT;
+const ACCOUNTS = 14;
+/** Enough for the dearest part, which is 40 tickets for one account. What is left goes back. */
+const LUMENS = 800;
 const report = { startedAt: new Date().toISOString(), result: "running", transactions: [], checks: [] };
 
 const check = (name, detail) => {
@@ -28,6 +33,7 @@ const range = (count) => Array.from({ length: count }, (_, index) => index);
 const equal = (left, right) => Buffer.compare(Buffer.from(left), Buffer.from(right)) === 0;
 
 let world;
+let leftovers = async () => {};
 
 /** The creator signs the same message twice. Both signatures must give the same key. */
 function roundKey(creator, nonce) {
@@ -60,9 +66,7 @@ const back = (round, buyer, seals, label) => round.market.send(
   buyer, "back", { who: buyer.publicKey(), seals: seals.map(asArgument) }, `${round.question}: ${label}`, round.evidence,
 );
 const balance = (account) => world.token.read("balance", { id: typeof account === "string" ? account : account.publicKey() });
-const allTickets = (round, count) => Promise.all(
-  range(count).map((number) => round.market.read("ticket", { number })),
-);
+const look = (round) => readMarket(server, round.market.id);
 
 async function payEveryone(round, presser, tickets) {
   for (let start = 0; start < tickets; start += 20) {
@@ -74,32 +78,31 @@ async function payEveryone(round, presser, tickets) {
 }
 
 /** What each ticket must pay, from the formula in packages/core. */
-function expectedPayouts(overview, tickets) {
-  const { round, state } = overview;
+function expectedPayouts({ round, state, tickets }) {
   const sums = settlement({
     ticket: round.ticket, prize: round.prize, base: state.base, picked: state.picked.length,
     tickets: state.tickets, favourite: state.favourite, won: state.won,
   });
   const payouts = tickets.map((ticket) => (
-    ticket.pick !== undefined && state.picked.includes(ticket.pick)
+    ticket.pick !== null && state.picked.includes(ticket.pick)
       ? round.ticket + sums.extra[ticket.period] : round.ticket / 2n));
   return { sums, payouts };
 }
 
 async function checkPayouts(round, startMoney, people) {
-  const overview = await round.market.read("overview");
-  const tickets = await allTickets(round, overview.state.tickets);
-  const { sums, payouts } = expectedPayouts(overview, tickets);
+  const market = await look(round);
+  const { tickets } = market;
+  const { sums, payouts } = expectedPayouts(market);
   for (const person of people) {
     const mine = tickets.map((ticket, index) => [ticket, payouts[index]]).filter(([ticket]) => ticket.who === person.publicKey());
-    const spent = BigInt(mine.length) * overview.round.ticket;
+    const spent = BigInt(mine.length) * market.round.ticket;
     const paid = mine.reduce((sum, [, amount]) => sum + amount, 0n);
     assert.equal(await balance(person), startMoney.get(person) - spent + paid);
   }
-  assert.equal(await balance(round.creator), startMoney.get(round.creator) - overview.round.prize + sums.returned);
+  assert.equal(await balance(round.creator), startMoney.get(round.creator) - market.round.prize + sums.returned);
   const paidOut = payouts.reduce((sum, amount) => sum + amount, 0n);
-  assert.equal(paidOut + sums.returned + sums.destroyed, overview.round.prize + BigInt(tickets.length) * overview.round.ticket);
-  return { tickets, payouts, sums, overview };
+  assert.equal(paidOut + sums.returned + sums.destroyed, market.round.prize + BigInt(tickets.length) * market.round.ticket);
+  return { tickets, payouts, sums };
 }
 
 async function measureOpening(round, tickets) {
@@ -122,22 +125,22 @@ async function measureOpening(round, tickets) {
 }
 
 async function sealInBrowser(round, buyer, answer) {
-  const server = await createServer({
+  const pages = await createServer({
     root: fileURLToPath(new URL("./seal-page/", import.meta.url)), configFile: false, logLevel: "error",
     server: { host: "127.0.0.1", port: 0, fs: { allow: [fileURLToPath(new URL("..", import.meta.url))] } },
   });
-  await server.listen();
+  await pages.listen();
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage();
-    await page.goto(server.resolvedUrls.local[0]);
+    await page.goto(pages.resolvedUrls.local[0]);
     await page.getByText("Ready").waitFor({ timeout: 60_000 });
     const sealed = await page.evaluate((input) => window.sealInPage(...input),
       [[...round.terms.key], round.market.id, buyer.publicKey(), answer]);
     return { ...sealed, browser: `Chromium ${browser.version()}` };
   } finally {
     await browser.close();
-    await server.close();
+    await pages.close();
   }
 }
 
@@ -178,14 +181,12 @@ async function fullRound(people, startMoney, evidence) {
   await waitUntil(Number(round.terms.closes[0]) + 1, "the second period of round 1");
   await back(round, third, spread(third, range(20).map((index) => (index % 4 ? 7 : 2))), "20 tickets in the second period");
 
-  const before = await round.market.read("overview");
-  const sealedTickets = await allTickets(round, before.state.tickets);
-  const heats = await Promise.all(range(9).map((answer) => round.market.read("heat", { answer })));
-  const hidden = sealedTickets.filter((ticket) => ticket.cover.tag === "Sealed");
+  const before = await look(round);
+  const hidden = before.tickets.filter((ticket) => ticket.seal);
   assert.equal(hidden.length, before.state.tickets - 1);
-  assert(hidden.every((ticket) => ticket.pick === undefined) && heats.every((heat) => heat === 0));
-  const creatorReads = unseal(hidden[0].cover.values[0], round.secret, { market: round.market.id, buyer: first.publicKey() });
-  const copierReads = unseal(hidden[20].cover.values[0], round.secret, { market: round.market.id, buyer: copier.publicKey() });
+  assert(hidden.every((ticket) => ticket.pick === null) && before.heat.every((heat) => heat === 0));
+  const creatorReads = unseal(hidden[0].seal, round.secret, { market: round.market.id, buyer: first.publicKey() });
+  const copierReads = unseal(hidden[20].seal, round.secret, { market: round.market.id, buyer: copier.publicKey() });
   assert.equal(creatorReads, 2);
   assert.equal(copierReads, null);
   check("stored tickets show no answer before the pick, and the creator can read them", { sealedTickets: hidden.length });
@@ -212,7 +213,7 @@ async function fullRound(people, startMoney, evidence) {
   const result = await checkPayouts(round, startMoney, people.slice(1));
   const copy = result.tickets.findIndex((ticket) => ticket.who === copier.publicKey());
   assert.equal(result.payouts[copy], TICKET / 2n);
-  assert(equal(result.tickets[copy].cover.values[0].point, result.tickets[1].cover.values[0].point));
+  assert(equal(result.tickets[copy].seal.point, result.tickets[1].seal.point));
   check("a copied ticket was bought and lost", { original: result.payouts[1], copy: result.payouts[copy] });
   check("every payout equals the formula and the market holds exactly zero", { settlement: result.sums });
 }
@@ -265,10 +266,12 @@ async function cheatingCreator(people, startMoney, evidence) {
 async function main() {
   await checkTestnet();
   const evidence = report.transactions;
-  const funder = await friendbotAccount(evidence);
-  const accounts = await createAccounts(funder, 14, evidence, "300");
-  const deployment = await deployContracts(funder, evidence);
-  report.contracts = deployment;
+  const deployment = JSON.parse(await readFile(deploymentFile, "utf8"));
+  evidence.push(...deployment.transactions);
+  const funder = await deployer(ACCOUNTS * LUMENS, evidence);
+  const accounts = await createAccounts(funder, ACCOUNTS, evidence, String(LUMENS));
+  leftovers = () => mergeAccounts(accounts, funder, evidence);
+  report.contracts = { token: deployment.token, desk: deployment.desk, market: deployment.market };
   world = {
     network: deployment.networkPassphrase,
     token: caller(TokenClient, deployment.token.id), desk: caller(DeskClient, deployment.desk.id),
@@ -282,6 +285,8 @@ async function main() {
     neverPicked(accounts.slice(6, 9), startMoney, evidence),
     cheatingCreator(accounts.slice(9, 14), startMoney, evidence),
   ]);
+  const fees = evidence.reduce((sum, { feeXlm }) => sum + Number(feeXlm ?? 0), 0);
+  report.spentXlm = fees.toFixed(2);
 }
 
 try {
@@ -293,6 +298,7 @@ try {
   console.error("FAIL", error);
   process.exitCode = 1;
 } finally {
+  await leftovers().catch((error) => console.log(`The leftover XLM stayed behind: ${error.message}`));
   report.finishedAt = new Date().toISOString();
   await writeJson(output, report);
   console.log(`${report.result}: ${report.checks.length} checks, ${report.transactions.length} transactions, saved to evidence/gate1.json`);

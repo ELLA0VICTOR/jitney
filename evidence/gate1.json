@@ -1,0 +1,187 @@
+{
+  "startedAt": "2026-12-22T15:44:18.980Z",
+  "result": "FAIL",
+  "transactions": [
+    {
+      "label": "friendbot funds one account",
+      "hash": "267e5324f312e05d69b7547f30fc2cad793080f94bcace44f8dfe74cea8d747b",
+      "ledger": 6386074,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/267e5324f312e05d69b7547f30fc2cad793080f94bcace44f8dfe74cea8d747b"
+    },
+    {
+      "label": "friendbot funds one account",
+      "hash": "0d6758d6403800bbcbdb12e2d3ea097ae7db66a61ad6eab36f5859c5c3c3242d",
+      "ledger": 6386075,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/0d6758d6403800bbcbdb12e2d3ea097ae7db66a61ad6eab36f5859c5c3c3242d"
+    },
+    {
+      "label": "move 1 friendbot accounts into one",
+      "hash": "ac5d2912e30ca2e89292480b2d493743850cdc8e761c69b512e1dddf01c73846",
+      "ledger": 6386076,
+      "feeXlm": "0.00",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/ac5d2912e30ca2e89292480b2d493743850cdc8e761c69b512e1dddf01c73846"
+    },
+    {
+      "label": "upload the demo_token code",
+      "hash": "3425b1ac1ea7d5115c23d4a25b0e80031d7c16909274c824847ee51b38a79699",
+      "ledger": 6386077,
+      "feeXlm": "1548.43",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/3425b1ac1ea7d5115c23d4a25b0e80031d7c16909274c824847ee51b38a79699"
+    },
+    {
+      "label": "create the token",
+      "hash": "9d18ba158a897ce95fba91798a1b04429aac07ccce701a6715762a396f12dfc4",
+      "ledger": 6386078,
+      "feeXlm": "3.02",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/9d18ba158a897ce95fba91798a1b04429aac07ccce701a6715762a396f12dfc4"
+    },
+    {
+      "label": "upload the market code",
+      "hash": "688f38cc24da88c03f441e51e5828beaf7ad325cbdf2a63641fa7359f3b3f848",
+      "ledger": 6386079,
+      "feeXlm": "4997.27",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/688f38cc24da88c03f441e51e5828beaf7ad325cbdf2a63641fa7359f3b3f848"
+    },
+    {
+      "label": "upload the desk code",
+      "hash": "61dfa64743c3be2b6cec1ba4bb0b32abff59397e831000e3f375c060f213e2a6",
+      "ledger": 6386080,
+      "feeXlm": "1187.89",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/61dfa64743c3be2b6cec1ba4bb0b32abff59397e831000e3f375c060f213e2a6"
+    },
+    {
+      "label": "create the factory",
+      "hash": "d4de8457365d206be2815b63de9b7cd8648d920da53d2e9d77c1395be8a99bda",
+      "ledger": 6386081,
+      "feeXlm": "8.03",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/d4de8457365d206be2815b63de9b7cd8648d920da53d2e9d77c1395be8a99bda"
+    },
+    {
+      "label": "friendbot funds one account",
+      "hash": "629eb0d8de387a4c073ff8b2908316fbb2df128234bba69094e16891c9e5d2aa",
+      "ledger": 6386114,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/629eb0d8de387a4c073ff8b2908316fbb2df128234bba69094e16891c9e5d2aa"
+    },
+    {
+      "label": "friendbot funds one account",
+      "hash": "6f115aedc00da1a9398114e0f743fa063d0a30ab47a780ce8dfa3c83757ec912",
+      "ledger": 6386117,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/6f115aedc00da1a9398114e0f743fa063d0a30ab47a780ce8dfa3c83757ec912"
+    },
+    {
+      "label": "move 2 friendbot accounts into one",
+      "hash": "a6c0b5e39b2ecb4bce915d076a51772ab2e0f52a2f022691a7d41ccf86f4fc4a",
+      "ledger": 6386118,
+      "feeXlm": "0.00",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/a6c0b5e39b2ecb4bce915d076a51772ab2e0f52a2f022691a7d41ccf86f4fc4a"
+    },
+    {
+      "label": "create 14 accounts",
+      "hash": "a6700c4b8c3ac71584affb19f1662541b5123b6be8e39f9ffe97c899850d580a",
+      "ledger": 6386119,
+      "feeXlm": "0.00",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/a6700c4b8c3ac71584affb19f1662541b5123b6be8e39f9ffe97c899850d580a"
+    },
+    {
+      "label": "faucet for account 1",
+      "hash": "26110538dd6b8f639fb15cfc005c0187013a652241faeb6c2e280e695b87c852",
+      "ledger": 6386120,
+      "feeXlm": "8.36",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/26110538dd6b8f639fb15cfc005c0187013a652241faeb6c2e280e695b87c852",
+      "simulatedXlm": "9.62"
+    },
+    {
+      "label": "faucet for account 12",
+      "hash": "657022bcf58b767174497108d0b67f81eca7b07336de32524af06b395778ae19",
+      "ledger": 6386120,
+      "feeXlm": "8.36",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/657022bcf58b767174497108d0b67f81eca7b07336de32524af06b395778ae19",
+      "simulatedXlm": "9.62"
+    },
+    {
+      "label": "faucet for account 14",
+      "hash": "8af85cc5a7a61a6cbe42e99c40fdcd445001d2348cc1485e14ac346f75b9417d",
+      "ledger": 6386120,
+      "feeXlm": "8.36",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/8af85cc5a7a61a6cbe42e99c40fdcd445001d2348cc1485e14ac346f75b9417d",
+      "simulatedXlm": "9.62"
+    },
+    {
+      "label": "faucet for account 7",
+      "hash": "e49966d890f825337fc1ac3ff5dd3b4282859a0613cf75f0c4caba770aae9023",
+      "ledger": 6386120,
+      "feeXlm": "8.36",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/e49966d890f825337fc1ac3ff5dd3b4282859a0613cf75f0c4caba770aae9023",
+      "simulatedXlm": "9.62"
+    },
+    {
+      "label": "faucet for account 8",
+      "hash": "8170a4885934f44d66fbec23eefee594e59b040d48426926e58f5de2552fa0ef",
+      "ledger": 6386120,
+      "feeXlm": "8.36",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/8170a4885934f44d66fbec23eefee594e59b040d48426926e58f5de2552fa0ef",
+      "simulatedXlm": "9.62"
+    },
+    {
+      "label": "faucet for account 5",
+      "hash": "8efb287fb4de5ea10e117b29a9ccdf53a181d6afed0b6eb6e65f3cc57a776349",
+      "ledger": 6386120,
+      "feeXlm": "8.36",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/8efb287fb4de5ea10e117b29a9ccdf53a181d6afed0b6eb6e65f3cc57a776349",
+      "simulatedXlm": "9.62"
+    },
+    {
+      "label": "faucet for account 11",
+      "hash": "a93dbcb285b8717ee3414b85278d0554ca36bb70a67b71ff870775b6df75d619",
+      "ledger": 6386120,
+      "feeXlm": "8.36",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/a93dbcb285b8717ee3414b85278d0554ca36bb70a67b71ff870775b6df75d619",
+      "simulatedXlm": "9.62"
+    },
+    {
+      "label": "faucet for account 3",
+      "hash": "3913fe66433ce1bedf249f099216eb94e3324eee8519f5904fbc65ab099cae00",
+      "ledger": 6386120,
+      "feeXlm": "8.36",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/3913fe66433ce1bedf249f099216eb94e3324eee8519f5904fbc65ab099cae00",
+      "simulatedXlm": "9.62"
+    },
+    {
+      "label": "faucet for account 13",
+      "hash": "33592dc3b19186b2d13eb22a85ad42bf4db7dccf6db6fcf1c36dc57fb5c1e43d",
+      "ledger": 6386120,
+      "feeXlm": "8.36",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/33592dc3b19186b2d13eb22a85ad42bf4db7dccf6db6fcf1c36dc57fb5c1e43d",
+      "simulatedXlm": "9.62"
+    },
+    {
+      "label": "move 14 friendbot accounts into one",
+      "hash": "b89b3cec18f7e43f3177f65b555fecd7509d99452d00fd08228577d35090303a",
+      "ledger": 6386125,
+      "feeXlm": "0.00",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/b89b3cec18f7e43f3177f65b555fecd7509d99452d00fd08228577d35090303a"
+    }
+  ],
+  "checks": [
+    {
+      "name": "token, market code and factory deployed",
+      "token": "CDUJHT5UIPEMS45Z653FKBVR65OUYJZKSSPKQL5HHU67SFC3OAOSDLJP",
+      "factory": "CC2Q6LQ546XFJJH5RXGOIX54GHNFRXZKVFUY7AQEBE26LSA3SUJGAEQ3"
+    }
+  ],
+  "contracts": {
+    "token": {
+      "id": "CDUJHT5UIPEMS45Z653FKBVR65OUYJZKSSPKQL5HHU67SFC3OAOSDLJP",
+      "wasmHash": "f48729e75440740a275dd9dfaeb6fd6310a44a6a5adb9f52bfbcba3cb76904e3"
+    },
+    "desk": {
+      "id": "CC2Q6LQ546XFJJH5RXGOIX54GHNFRXZKVFUY7AQEBE26LSA3SUJGAEQ3",
+      "wasmHash": "f47a387ca7ac0d187ea904a2e4e1af92a71decdae29c44a7bb0036de2e3f541e"
+    },
+    "market": {
+      "wasmHash": "be97c7c6e1476db40ea5ab431fc17de6209762c366e1e713cc07d7ff94f37e78"
+    }
+  },
+  "failure": "Account not found: GDJMTESK5Q3SQWWNNV7FKTZGRADH5SXIYJWG7HRIFCQ653N3VYUAMLOU",
+  "finishedAt": "2026-12-22T15:45:19.480Z"
+}

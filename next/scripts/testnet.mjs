@@ -3,34 +3,15 @@ import { dirname } from "node:path";
 import {
   Account, BASE_FEE, Contract, Keypair, Networks, Operation, TransactionBuilder, contract, rpc, scValToNative,
 } from "@stellar/stellar-sdk";
-import { prepareCall } from "../packages/core/src/index.ts";
+import { prepareCall, steadyServer } from "../packages/core/src/index.ts";
 
 export const RPC_URL = "https://soroban-testnet.stellar.org";
 export const FRIENDBOT_URL = "https://friendbot.stellar.org";
 export const EXPLORER = "https://stellar.expert/explorer/testnet/tx/";
 export const UNIT = 10_000_000n;
-export const server = new rpc.Server(RPC_URL, { timeout: 25_000 });
+export const server = steadyServer(RPC_URL);
 export const xlm = (stroops) => (Number(stroops) / 1e7).toFixed(2);
 export const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-/**
- * Asks again when the connection drops. Sending the same transaction twice is safe, because it has
- * the same hash and the network runs it once.
- */
-for (const name of ["getNetwork", "getLatestLedger", "getLedgerEntries", "simulateTransaction", "sendTransaction", "getTransaction"]) {
-  const ask = server[name].bind(server);
-  server[name] = async (...args) => {
-    for (let attempt = 1; ; attempt += 1) {
-      try {
-        return await ask(...args);
-      } catch (error) {
-        const dropped = error.isAxiosError && !error.response;
-        if (!dropped || attempt === 6) throw new Error(`Testnet, ${name}: ${error.message}`);
-        await delay(1_000 * attempt);
-      }
-    }
-  };
-}
 
 /** A refusal by one of our contracts, with its error number. */
 export class ContractRefusal extends Error {
@@ -93,6 +74,7 @@ export async function friendbotAccount(evidence, key = Keypair.random()) {
       if (response.ok && body.hash) {
         const result = await server.pollTransaction(body.hash, { attempts: 20, sleepStrategy: () => 1_000 });
         if (result.status === "SUCCESS") {
+          server.sawLedger(result.ledger);
           evidence.push(record("friendbot funds one account", body.hash, result.ledger));
           return key;
         }
@@ -152,6 +134,7 @@ async function send(tx, label, evidence) {
     throw failure;
   }
   evidence.push(entry);
+  server.sawLedger(result.ledger);
   return result;
 }
 
@@ -180,12 +163,15 @@ export async function simulate(address, operation, label) {
 export async function submit(key, operation, label, evidence) {
   for (let attempt = 0; ; attempt += 1) {
     const { tx, result } = await simulate(key.publicKey(), operation, label);
+    const asked = result.minResourceFee;
     const { call, wrap } = prepareCall(tx, result, Networks.TESTNET);
     call.sign(key);
     const ready = wrap ? wrap(key.publicKey()) : call;
     if (wrap) ready.sign(key);
     try {
-      return { value: (await send(ready, label, evidence)).returnValue, result };
+      const { returnValue } = await send(ready, label, evidence);
+      evidence.at(-1).simulatedXlm = xlm(asked);
+      return { value: returnValue, result };
     } catch (error) {
       if (!error.retry || attempt === 2) throw error;
       console.log(`${label}: another transaction came first, trying again`);
