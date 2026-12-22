@@ -1,9 +1,0 @@
-{
-  "name": "@market/bindings",
-  "version": "0.1.0",
-  "private": true,
-  "type": "module",
-  "exports": { "./*": "./*.ts" },
-  "scripts": { "typecheck": "tsc -p tsconfig.json" },
-  "dependencies": { "@stellar/stellar-sdk": "17.4.0" }
-}

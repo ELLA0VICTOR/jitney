@@ -1,32 +1,28 @@
 {
-  "name": "jitney",
-  "version": "0.1.0",
+  "name": "opportunity-market",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "engines": {
-    "node": ">=22.12.0"
-  },
-  "workspaces": [
-    "packages/core",
-    "packages/bindings",
-    "apps/web"
-  ],
+  "engines": { "node": ">=22.18.0" },
+  "workspaces": ["packages/core", "packages/bindings", "apps/web"],
   "scripts": {
-    "deploy": "node scripts/deploy.mjs",
-    "bindings": "node scripts/bindings.mjs",
-    "demo": "node scripts/demo.mjs",
-    "seed": "node scripts/seed.mjs",
-    "verify": "node scripts/verify.mjs",
+    "dev": "npm run dev -w apps/web",
     "build": "npm run build -w apps/web",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:contracts": "stellar contract build --locked",
+    "break-rules": "node scripts/break-rules.mjs",
+    "bindings": "node scripts/bindings.mjs",
+    "costs": "node scripts/upload-cost.mjs && node scripts/round-cost.mjs",
+    "deploy": "npm run build:contracts && npm run bindings && node scripts/deploy.mjs",
+    "gate1": "node scripts/gate1.mjs"
   },
-  "dependencies": {
-    "@stellar/stellar-sdk": "17.4.0"
-  },
+  "dependencies": { "@stellar/stellar-sdk": "17.4.0" },
   "devDependencies": {
     "@types/node": "22.19.3",
+    "playwright": "1.66.1",
     "typescript": "5.9.3",
+    "vite": "8.4.5",
     "vitest": "5.1.2"
   }
 }

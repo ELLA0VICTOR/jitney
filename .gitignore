@@ -8,3 +8,5 @@ node_modules/
 .env.*
 !.env.example
 *.log
+# Keys for deploying and seeding on Testnet
+.secrets/

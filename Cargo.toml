@@ -1,5 +1,5 @@
 [workspace]
-members = ["contracts/demo_token", "contracts/jitney"]
+members = ["contracts/shared", "contracts/market", "contracts/desk", "contracts/demo_token"]
 resolver = "2"
 
 [workspace.package]
@@ -8,7 +8,8 @@ edition = "2021"
 license = "MIT"
 
 [workspace.dependencies]
-soroban-sdk = "=30.0.0"
+soroban-sdk = "=30.1.0"
+shared = { path = "contracts/shared" }
 
 [profile.release]
 opt-level = "z"
@@ -17,3 +18,8 @@ panic = "abort"
 lto = true
 codegen-units = 1
 strip = "symbols"
+
+# Also keeps the Windows GNU linker under its limit of 65,535 exports.
+[profile.dev]
+opt-level = 1
+debug = 0

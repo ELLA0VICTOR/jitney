@@ -1,17 +1,9 @@
 {
-  "name": "@jitney/bindings",
+  "name": "@market/bindings",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "exports": {
-    "./jitney": "./jitney.ts",
-    "./demo-token": "./demo-token.ts"
-  },
-  "scripts": {
-    "typecheck": "tsc -p tsconfig.json"
-  },
-  "dependencies": {
-    "@stellar/stellar-sdk": "17.4.0",
-    "buffer": "6.0.3"
-  }
+  "exports": { "./*": "./*.ts" },
+  "scripts": { "typecheck": "tsc -p tsconfig.json" },
+  "dependencies": { "@stellar/stellar-sdk": "17.4.0" }
 }

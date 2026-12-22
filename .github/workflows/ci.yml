@@ -7,7 +7,7 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  contracts:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -15,10 +15,6 @@ jobs:
         with:
           targets: wasm32v1-none
           components: clippy,rustfmt
-      - uses: actions/setup-node@v5
-        with:
-          node-version: '22'
-          cache: npm
       - name: Install Stellar CLI 30.0.1
         run: |
           archive="$RUNNER_TEMP/stellar-cli.tar.gz"
@@ -30,10 +26,20 @@ jobs:
           tar -xzf "$archive" -C "$RUNNER_TEMP/stellar-bin"
           find "$RUNNER_TEMP/stellar-bin" -type f -name stellar -printf '%h\n' >> "$GITHUB_PATH"
       - run: cargo fmt --check
+      # The tests run the compiled contracts, so these are built first.
+      - run: stellar contract build --locked
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - run: cargo test --locked
-      - run: stellar contract build --locked
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
-      - run: npm run build -w apps/web
+      - run: npm run build

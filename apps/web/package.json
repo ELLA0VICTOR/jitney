@@ -1,6 +1,6 @@
 {
-  "name": "@jitney/web",
-  "version": "0.1.0",
+  "name": "@market/web",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -13,9 +13,10 @@
     "@creit.tech/stellar-wallets-kit": "2.8.0",
     "@fontsource-variable/funnel-display": "5.3.1",
     "@fontsource-variable/funnel-sans": "5.3.1",
-    "@fontsource-variable/geist-mono": "5.3.1",
-    "@jitney/bindings": "0.1.0",
-    "@jitney/core": "0.1.0",
+    "@fontsource-variable/inter": "5.3.2",
+    "@fontsource/chakra-petch": "5.3.1",
+    "@market/bindings": "0.1.0",
+    "@market/core": "0.1.0",
     "@stellar/stellar-sdk": "17.4.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
