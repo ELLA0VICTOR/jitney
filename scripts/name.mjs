@@ -15,7 +15,7 @@ const parts = {
   steps: [
     `1. **Play a round.** Open [Try it in a minute](${SITE}/try) and follow the yellow button. You back an answer, look at it as a passer-by who sees only scrambled bytes, then become the creator and pick. The contract opens every ticket, pays everyone and ends on zero.`,
     `2. **Try to cheat.** Open [Try to cheat](${SITE}/cheat) and press **Run this attack** on any of the three: a creator who picks its own answer, fake accounts that push one answer, and a copied ticket. Each one loses money.`,
-    "3. **Look at the proof.** Open [the transaction](https://stellar.expert/explorer/testnet/tx/110c64e652c02b3f7d4ff666721343ea067bd228fcb864046fd7b392d7ea42db) that opened 80 sealed tickets at once.",
+    "3. **Look at the proof.** Open [the transaction](https://stellar.expert/explorer/testnet/tx/110c64e652c02b3f7d4ff666721343ea067bd228fcb864046fd7b392d7ea42db) that opened 80 tickets at once.",
   ].join("\n"),
   sample: `[Open this sample](${SITE}/m/${FINISHED}), see [its receipts](${SITE}/m/${FINISHED}/receipts), or back an answer in [one that is still open](${SITE}/markets).`,
   clone: `\`\`\`sh\ngit clone ${REPO}.git\ncd ${REPO.split("/").at(-1)}\nnpm install\nnpm run demo\n\`\`\``,
