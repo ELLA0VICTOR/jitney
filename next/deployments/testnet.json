@@ -1,0 +1,73 @@
+{
+  "network": "testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "token": {
+    "id": "CDUJHT5UIPEMS45Z653FKBVR65OUYJZKSSPKQL5HHU67SFC3OAOSDLJP",
+    "wasmHash": "f48729e75440740a275dd9dfaeb6fd6310a44a6a5adb9f52bfbcba3cb76904e3"
+  },
+  "desk": {
+    "id": "CC2Q6LQ546XFJJH5RXGOIX54GHNFRXZKVFUY7AQEBE26LSA3SUJGAEQ3",
+    "wasmHash": "f47a387ca7ac0d187ea904a2e4e1af92a71decdae29c44a7bb0036de2e3f541e"
+  },
+  "market": {
+    "wasmHash": "be97c7c6e1476db40ea5ab431fc17de6209762c366e1e713cc07d7ff94f37e78"
+  },
+  "startLedger": 6386081,
+  "spentXlm": "7744.65",
+  "transactions": [
+    {
+      "label": "friendbot funds one account",
+      "hash": "267e5324f312e05d69b7547f30fc2cad793080f94bcace44f8dfe74cea8d747b",
+      "ledger": 6386074,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/267e5324f312e05d69b7547f30fc2cad793080f94bcace44f8dfe74cea8d747b"
+    },
+    {
+      "label": "friendbot funds one account",
+      "hash": "0d6758d6403800bbcbdb12e2d3ea097ae7db66a61ad6eab36f5859c5c3c3242d",
+      "ledger": 6386075,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/0d6758d6403800bbcbdb12e2d3ea097ae7db66a61ad6eab36f5859c5c3c3242d"
+    },
+    {
+      "label": "move 1 friendbot accounts into one",
+      "hash": "ac5d2912e30ca2e89292480b2d493743850cdc8e761c69b512e1dddf01c73846",
+      "ledger": 6386076,
+      "feeXlm": "0.00",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/ac5d2912e30ca2e89292480b2d493743850cdc8e761c69b512e1dddf01c73846"
+    },
+    {
+      "label": "upload the demo_token code",
+      "hash": "3425b1ac1ea7d5115c23d4a25b0e80031d7c16909274c824847ee51b38a79699",
+      "ledger": 6386077,
+      "feeXlm": "1548.43",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/3425b1ac1ea7d5115c23d4a25b0e80031d7c16909274c824847ee51b38a79699"
+    },
+    {
+      "label": "create the token",
+      "hash": "9d18ba158a897ce95fba91798a1b04429aac07ccce701a6715762a396f12dfc4",
+      "ledger": 6386078,
+      "feeXlm": "3.02",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/9d18ba158a897ce95fba91798a1b04429aac07ccce701a6715762a396f12dfc4"
+    },
+    {
+      "label": "upload the market code",
+      "hash": "688f38cc24da88c03f441e51e5828beaf7ad325cbdf2a63641fa7359f3b3f848",
+      "ledger": 6386079,
+      "feeXlm": "4997.27",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/688f38cc24da88c03f441e51e5828beaf7ad325cbdf2a63641fa7359f3b3f848"
+    },
+    {
+      "label": "upload the desk code",
+      "hash": "61dfa64743c3be2b6cec1ba4bb0b32abff59397e831000e3f375c060f213e2a6",
+      "ledger": 6386080,
+      "feeXlm": "1187.89",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/61dfa64743c3be2b6cec1ba4bb0b32abff59397e831000e3f375c060f213e2a6"
+    },
+    {
+      "label": "create the factory",
+      "hash": "d4de8457365d206be2815b63de9b7cd8648d920da53d2e9d77c1395be8a99bda",
+      "ledger": 6386081,
+      "feeXlm": "8.03",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/d4de8457365d206be2815b63de9b7cd8648d920da53d2e9d77c1395be8a99bda"
+    }
+  ]
+}

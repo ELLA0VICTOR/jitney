@@ -13,6 +13,25 @@ export const server = new rpc.Server(RPC_URL, { timeout: 25_000 });
 export const xlm = (stroops) => (Number(stroops) / 1e7).toFixed(2);
 export const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+/**
+ * Asks again when the connection drops. Sending the same transaction twice is safe, because it has
+ * the same hash and the network runs it once.
+ */
+for (const name of ["getNetwork", "getLatestLedger", "getLedgerEntries", "simulateTransaction", "sendTransaction", "getTransaction"]) {
+  const ask = server[name].bind(server);
+  server[name] = async (...args) => {
+    for (let attempt = 1; ; attempt += 1) {
+      try {
+        return await ask(...args);
+      } catch (error) {
+        const dropped = error.isAxiosError && !error.response;
+        if (!dropped || attempt === 6) throw new Error(`Testnet, ${name}: ${error.message}`);
+        await delay(1_000 * attempt);
+      }
+    }
+  };
+}
+
 /** A refusal by one of our contracts, with its error number. */
 export class ContractRefusal extends Error {
   constructor(label, code, detail) {
