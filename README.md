@@ -1,60 +1,69 @@
 # Jitney
 
-[![CI](https://github.com/ELLA0VICTOR/jitney/actions/workflows/ci.yml/badge.svg)](https://github.com/ELLA0VICTOR/jitney/actions/workflows/ci.yml)
-
-[Live demo](https://jitney-opal.vercel.app) · [GitHub repository](https://github.com/ELLA0VICTOR/jitney)
-
-Jitney lets a group share a fixed-price booking on Stellar Testnet. Each rider pledges the most they’re willing to pay. At the deadline, a Soroban contract seats the largest group that can split the operator’s quote within everyone’s cap, pays the operator, and lets riders claim their change. If the trip fails to fund, riders can claim their full pledges.
-
-The first users are meetup organizers, conference groups and hackathon teams who already hold dollars on chain. Jitney takes the price uncertainty out of collecting money for one shuttle, car or group booking. The contract holds the pledges throughout settlement.
-
-## How it works
-
-1. The organizer posts an operator address, fixed quote, seat count and deadline.
-2. Riders lock their individual caps. They can withdraw before the join window closes.
-3. At the deadline, anyone can close. The contract checks group sizes from largest to smallest and seats eligible riders in join order.
-4. The operator gets exactly the quote if the trip funds. Riders claim their change or their full pledge if they didn’t get a seat.
-
-### The fifth rider
-
-The operator quotes 60 JNY for up to five seats.
-
-| Pledges | Seats if closed now | Share | Outcome |
-| --- | ---: | ---: | --- |
-| 20, 20, 20 | 3 | 20 JNY | Three riders can split the fare. |
-| 20, 20, 20, 12 | 3 | 20 JNY | Four seats would require 15 JNY each. |
-| 20, 20, 20, 12, 12 | 5 | 12 JNY | Both waiting riders get seats. The first three can each claim 8 JNY. |
+**[Open the live demo](https://jitney-opal.vercel.app/)**
 
 ## Try it in 3 minutes
 
-1. Press **Replay the fifth rider**. Jitney creates a fresh trip and locks four pledges from demo wallets in your browser.
-2. **Rider 5** is selected with a 12 JNY cap. Press **Join trip** to see the seat count rise from three to five and the share drop from 20 to 12 JNY.
-3. The trip’s real Testnet deadline is four minutes after creation. When **Close trip** becomes available, close it, claim an 8 JNY refund, and press **Claim again** to verify the duplicate is rejected.
-4. Open **Receipts** to see the contract events and their transaction hashes. The home page also links to a completed trip.
+**No signup, wallet extension, or setup.** Everything runs on Stellar Testnet. Demo JNY and Testnet XLM have **no real value**. JNY's public faucet gives each address 100 JNY once. Friendbot provides Testnet XLM for fees.
 
-[Browser screenshots](docs/screens)
+1. On the [landing page](https://jitney-opal.vercel.app/), press **Replay the fifth rider**. You can also open [Trips](https://jitney-opal.vercel.app/app) and press **Try it** in **Try the fifth rider**. Jitney funds the demo wallets and adds four pledges while you watch the progress.
+2. Jitney opens **The fifth rider** as **Rider 5**. Press **Lock 12 JNY**. The price falls from 20 to 12 JNY and all five seats fill. Under **Riders**, the first three show **8 JNY back if settled now**.
+3. Press **Take my money back**, then **Lock 12 JNY** again. Watch **Closes in**. When the countdown finishes, press **Settle the trip**.
+4. Open the **Rider 5** wallet menu in the top right and select **Rider 1**. Press **Claim 8 JNY**, then **Try claiming again**. The first claim returns 8 JNY. The second shows **Already claimed** and the balance stays the same.
+5. Open **Receipts** and select any transaction link to see it on Stellar Expert Testnet.
+6. Go back to **Trips**, open **Unfunded demo**, and press **Return full pledge**. The original rider gets their full pledge back. This is a shared example. Once all seed refunds have been returned, **Receipts** shows the original transfers.
 
-## How to run
+You can reload the trip or open its link in another tab in the same browser. Your demo wallets and confirmed pledges are still there.
 
-Use Node 22.12 or later on an LTS release. Run from the repository root:
+[Browser screenshots](docs/screens) · [Testnet evidence](#testnet-evidence) · [Run it locally](#run-it-locally) · [License](#license)
+
+<p>
+  <a href="https://stellar.org/"><img src="https://img.shields.io/badge/Stellar-Testnet-111111?style=for-the-badge&logo=stellar&logoColor=white" alt="Stellar Testnet" /></a>
+  <a href="https://developers.stellar.org/docs/build/smart-contracts"><img src="https://img.shields.io/badge/Soroban-SDK_30-F5C400?style=for-the-badge&logo=stellar&logoColor=black" alt="Soroban SDK 30" /></a>
+  <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/Rust-Contracts-000000?style=for-the-badge&logo=rust&logoColor=white" alt="Rust contracts" /></a>
+  <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React 19" /></a>
+  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-Strict-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="Strict TypeScript" /></a>
+  <a href="https://vite.dev/"><img src="https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 8" /></a>
+  <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-LTS-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js LTS" /></a>
+  <a href="https://jitney-opal.vercel.app/"><img src="https://img.shields.io/badge/Vercel-Production-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel production" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-18764B?style=for-the-badge" alt="MIT license" /></a>
+</p>
+
+[![GitHub Actions CI](https://github.com/ELLA0VICTOR/jitney/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ELLA0VICTOR/jitney/actions/workflows/ci.yml)
+
+## How Jitney works
+
+Jitney splits a fixed price between riders who each name the most they would pay. A Soroban contract holds the pledges, seats the biggest group that can afford the trip together, pays the driver, and lets riders claim their change. If a trip cannot go ahead, the riders get their full pledges back.
+
+| Pledges on a 60 JNY trip | Seats filled | Price each |
+| --- | ---: | ---: |
+| 20, 20, 20 | 3 | 20 JNY |
+| 20, 20, 20, 12 | 3 | 20 JNY |
+| 20, 20, 20, 12, 12 | 5 | 12 JNY |
+
+## Run it locally
+
+Install [Git](https://git-scm.com/downloads), a [Node.js LTS release](https://nodejs.org/en/download) (22.12 or newer), and [stable Rust](https://www.rust-lang.org/tools/install) for the contract tests. On Windows, use the native Rust installer and follow its linker setup. With the MSVC toolchain, select **Desktop development with C++** in Visual Studio Build Tools. Open a new terminal after installing.
 
 ```sh
+git clone https://github.com/ELLA0VICTOR/jitney.git
+cd jitney
 npm install
 npm run demo
+cargo test
 ```
 
-PowerShell users can invoke `npm.cmd install` and `npm.cmd run demo` when the execution policy blocks `npm.ps1`. The demo uses the committed Testnet deployment and waits for actual ledger deadlines. Initial account funding and the three deadlines usually take several minutes.
+In Windows PowerShell, use `npm.cmd install` and `npm.cmd run demo` if the execution policy blocks `npm.ps1`. The demo uses the committed Testnet deployment and waits for real ledger deadlines, so it takes several minutes. It needs an internet connection and creates its own temporary Testnet accounts. Cargo compiles the contract dependencies on its first run. Stellar CLI is only needed if you want to build or deploy the contracts to Testnet.
+
+Expected demo results
 
 ```text
-Trip A · 5 seated · 60 JNY paid · 24 JNY refunded
-Trip B · 0 seated · 0 JNY paid · 52 JNY refunded
-Trip C · 3 seated · 30 JNY paid · 12 JNY refunded
-Evidence: evidence/testnet-run-<UTC timestamp>.json
+Trip A: 5 seated, 60 JNY paid, 24 JNY refunded
+Trip B: 0 seated, 0 JNY paid, 52 JNY refunded
+Trip C: 3 seated, 30 JNY paid, 12 JNY refunded
 ```
 
-Run `npm run dev -w apps/web` for the browser demo and `npm run verify -- <tripId>` for Testnet state and receipts. To rebuild or redeploy the contracts, install stable Rust, the `wasm32v1-none` target and Stellar CLI 30.0.1. Then run `npm run deploy` and `npm run seed`. See [AGENTS.md](AGENTS.md) for build commands and public configuration names.
-
-The browser defaults to the committed deployment. The optional public overrides are `PUBLIC_RPC_URL`, `PUBLIC_NETWORK_PASSPHRASE`, `PUBLIC_JITNEY_CONTRACT_ID`, and `PUBLIC_TOKEN_CONTRACT_ID`.
+The script prints its evidence file under `evidence/`. To open the app locally, run `npm run dev -w apps/web`. To check the JavaScript tests and production build, run `npm test`, `npm run typecheck`, and `npm run build`. [More build commands](AGENTS.md)
 
 ## Testnet evidence
 
@@ -63,7 +72,10 @@ The browser defaults to the committed deployment. The optional public overrides 
 | Jitney escrow | [CAFZSYFIU4YAUDPVOEEUC7X72JRXNJTCKGQLEWJTI2GDCIZAWEUOD5H4](https://stellar.expert/explorer/testnet/contract/CAFZSYFIU4YAUDPVOEEUC7X72JRXNJTCKGQLEWJTI2GDCIZAWEUOD5H4) |
 | JNY demo token | [CDUHP7UTOIXXZQNKPH4YVAMTQ5RO56WUB5KUSZCS7MC6T3B3IU33TIDS](https://stellar.expert/explorer/testnet/contract/CDUHP7UTOIXXZQNKPH4YVAMTQ5RO56WUB5KUSZCS7MC6T3B3IU33TIDS) |
 
-These receipts come from the latest scripted run. [Full evidence](evidence/testnet-run-2026-12-21T20-04-33-705Z.json)
+These receipts come from the recorded demo run. [Full evidence](evidence/testnet-run-2026-12-21T20-04-33-705Z.json)
+
+<details>
+<summary>Transaction hashes from deployment and all three trips</summary>
 
 | Action | Ledger | Transaction |
 | --- | ---: | --- |
@@ -116,27 +128,28 @@ These receipts come from the latest scripted run. [Full evidence](evidence/testn
 | Trip C: Rider 2 claim | 6372021 | [`a849f18bf8082ab60b72c4be244569128ace454bffbc709dace17e5dec4fc9ab`](https://stellar.expert/explorer/testnet/tx/a849f18bf8082ab60b72c4be244569128ace454bffbc709dace17e5dec4fc9ab) |
 | Trip C: Rider 3 claim | 6372022 | [`74eab7689332416811a85ce828368447c56c3055694c25da14b4dcd08d8b2703`](https://stellar.expert/explorer/testnet/tx/74eab7689332416811a85ce828368447c56c3055694c25da14b4dcd08d8b2703) |
 
+</details>
+
 Testnet simulation rejected the second Trip A claim with error 15. The operator and rider balances stayed unchanged.
 
-## What is mocked
+## Optional wallet and demo limits
 
-JNY is a Testnet demo token with a public faucet. The operator is a Testnet account, and ride delivery is outside the demo. Jitney’s contract works with SEP-41 tokens, including a Stellar Asset Contract such as USDC on mainnet. Mainnet and real payments are out of scope.
+- **Connect a real wallet** is optional. Browser demo wallets need no extension. To use Freighter, switch it to **Testnet** and have Testnet XLM for fees and demo JNY for pledges.
+- The driver is a Testnet account. Jitney shows the payment flow without delivering a ride.
+- Trip names and pledges are public. A rider must be able to cover the share rounded up to the smallest unit. Transfer tokens through **Lock** so the contract knows the refund address. The RPC has a limited receipt history. [Full limits](docs/LIMITS.md)
 
-The signed-out browser flow uses runtime-generated demo wallets. **Connect wallet** is an optional Stellar Wallets Kit path for an existing wallet on Testnet. Bring Testnet XLM for fees and JNY for pledges when using that path.
+## Project map
 
-## Limits
+| Area | What it contains |
+| --- | --- |
+| `apps/web` | The React app, demo wallets, and Testnet transaction UI |
+| `contracts/jitney` and `contracts/demo_token` | The Rust seat selection, escrow, and JNY faucet contracts |
+| `packages/core` and `packages/bindings` | The TypeScript pricing mirror and contract clients |
+| `scripts`, `deployments`, and `evidence` | Demo commands, committed Testnet addresses, and public transaction records |
+| `.github/workflows/ci.yml` | GitHub Actions for the Rust and JavaScript checks and the web build |
 
-Pledges and titles are public. An address represents a wallet. Seated riders must cover the rounded-up share, and some groups that could split the quote unevenly will not form. The difference is at most one base unit per rider. Receipts are limited by RPC history, and archived state may need restoration. Transfer tokens through **Join trip** so the contract can record the cap and refund address. [Full limits](docs/LIMITS.md)
+Vercel builds production from `main` in `ELLA0VICTOR/jitney`. The app defaults to the committed Testnet deployment. [CI workflow](.github/workflows/ci.yml) · [Vercel project](https://vercel.com/victor-ellas-projects/jitney)
 
-## Architecture and tests
+## License
 
-- `contracts/jitney` holds trip escrow, bounded seat selection, previews and settlement.
-- `contracts/demo_token` provides the JNY faucet and token operations.
-- `packages/core` mirrors selection and preview in TypeScript and tests them against 89 vectors exported from Rust.
-- `packages/bindings` contains the generated Soroban clients used by the Vite and React site.
-
-The Rust suite includes 10,980,560 ordered selection inputs checked against a brute-force subset search, contract errors, authorization, and token conservation. Run `cargo test --locked`, `npm run typecheck`, and `npm test`. Set `JITNEY_TESTNET=1` to include the separate Testnet integration case in Vitest.
-
-## Licence
-
-Jitney is MIT licensed. The app uses the Stellar SDKs, Stellar Wallets Kit, React, React Router, Vite, and IBM Plex through Fontsource under their respective upstream licences. [Jitney MIT licence](LICENSE) · [Bundled dependency licences](https://jitney-opal.vercel.app/third-party-licenses.txt)
+Jitney is MIT licensed. The web build includes notices for the Stellar SDKs, Stellar Wallets Kit, React, React Router, Vite, and the Funnel and Geist fonts. [MIT license](LICENSE) · [Bundled third-party notices](https://jitney-opal.vercel.app/third-party-licenses.txt)
