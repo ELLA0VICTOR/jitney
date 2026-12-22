@@ -3,25 +3,43 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.18.0" },
-  "workspaces": ["packages/core", "packages/bindings", "apps/web"],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "workspaces": [
+    "packages/core",
+    "packages/bindings",
+    "apps/web"
+  ],
   "scripts": {
     "dev": "npm run dev -w apps/web",
     "build": "npm run build -w apps/web",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "test": "vitest run",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run --root .",
     "build:contracts": "stellar contract build --locked",
     "break-rules": "node scripts/break-rules.mjs",
     "bindings": "node scripts/bindings.mjs",
     "costs": "node scripts/upload-cost.mjs && node scripts/round-cost.mjs",
     "deploy": "npm run build:contracts && npm run bindings && node scripts/deploy.mjs",
-    "gate1": "node scripts/gate1.mjs"
+    "gate1": "node scripts/gate1.mjs",
+    "seed": "node scripts/seed.mjs",
+    "extend": "node scripts/extend.mjs",
+    "demo": "node scripts/demo.mjs",
+    "name": "node scripts/name.mjs"
   },
-  "dependencies": { "@stellar/stellar-sdk": "17.4.0" },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.4.0"
+  },
   "devDependencies": {
+    "@eslint/js": "10.0.1",
     "@types/node": "22.19.3",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.1",
     "playwright": "1.66.1",
     "typescript": "5.9.3",
+    "typescript-eslint": "8.77.0",
     "vite": "8.4.5",
     "vitest": "5.1.2"
   }

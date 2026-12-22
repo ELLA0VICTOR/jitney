@@ -6,7 +6,8 @@ import { prepareCall } from "./fees.ts";
 import type { SteadyServer } from "./server.ts";
 
 const SECONDS_TO_SEND = 90;
-const TRIES = 4;
+const TRIES = 7;
+const LONGEST_PAUSE = 6_000;
 
 export interface Signer {
   address: string;
@@ -72,7 +73,7 @@ async function confirm(server: SteadyServer, hash: string): Promise<Sent> {
     const code = codeIn(result.diagnosticEventsXdr);
     throw code === undefined ? new Failed("Testnet ran this and it changed nothing. Try again.") : new ContractError(code);
   }
-  return { hash, ledger: result.ledger, fee: BigInt(result.resultXdr.feeCharged), value: result.returnValue };
+  return { hash, ledger: result.ledger, fee: result.resultXdr.feeCharged, value: result.returnValue };
 }
 
 async function sendOnce(options: CallOptions): Promise<Sent> {
@@ -96,7 +97,7 @@ async function sendOnce(options: CallOptions): Promise<Sent> {
 
 /**
  * Two people buying in the same ledger want the same place in the list, and one of them fails.
- * Trying again with fresh data is the right answer. A refusal by a contract is never repeated.
+ * Trying again with fresh data is the right answer, after a random pause so they don't meet again. A refusal by a contract is never repeated.
  */
 export async function sendCall(options: CallOptions): Promise<Sent> {
   for (let attempt = 1; ; attempt += 1) {
@@ -104,6 +105,7 @@ export async function sendCall(options: CallOptions): Promise<Sent> {
       return await sendOnce(options);
     } catch (error) {
       if (!(error instanceof Failed) || attempt === TRIES) throw error;
+      if (attempt > 1) await new Promise((resolve) => setTimeout(resolve, Math.random() * LONGEST_PAUSE));
     }
   }
 }

@@ -110,7 +110,7 @@ function record(label, hash, ledger, fee) {
   return { label, hash, ledger, ...(fee && { feeXlm: xlm(fee) }), explorer: `${EXPLORER}${hash}` };
 }
 
-async function send(tx, label, evidence) {
+export async function send(tx, label, evidence) {
   const hash = Buffer.from(tx.hash()).toString("hex");
   const sent = await server.sendTransaction(tx);
   if (sent.status !== "PENDING" && sent.status !== "DUPLICATE") {

@@ -4,7 +4,7 @@ import { scValToNative } from "@stellar/stellar-sdk";
 import { readPurse, type Account } from "./accounts.tsx";
 import { chainNow, clockReady } from "./clock.ts";
 import { marketCall, openCall, tokenCall } from "./config.ts";
-import { money } from "./format.ts";
+import { money, plural } from "./format.ts";
 import type { Tools, Who } from "./job.ts";
 import { rememberPicks } from "./picks.ts";
 import { keepKey, newRoundKey, recoverKey, type SignMessage } from "./round-keys.ts";
@@ -13,8 +13,8 @@ import { keepKey, newRoundKey, recoverKey, type SignMessage } from "./round-keys
 export const MOST_AT_ONCE = 20;
 export const FAUCET = "Get 1,000 test dollars";
 
-export const getDollars = (tools: Tools, address: string, as?: Who) =>
-  tools.call("Getting 1,000 test dollars", tokenCall("faucet", { to: address }), as);
+export const getDollars = (tools: Tools, address: string, as?: Who, name?: string) =>
+  tools.call(`Getting 1,000 test dollars${name ? ` for ${name}` : ""}`, tokenCall("faucet", { to: address }), as);
 
 /** Practice pages fill an account by themselves. Everywhere else a visitor presses the button. */
 export async function ensureDollars(tools: Tools, account: Pick<Account, "address" | "name">, need: bigint, as?: Who) {
@@ -23,7 +23,7 @@ export async function ensureDollars(tools: Tools, account: Pick<Account, "addres
   if (hadFaucet) {
     throw new Error(`${account.name} has ${money(dollars)} left and this needs ${money(need)}. Get new demo accounts on the Positions page, then try again.`);
   }
-  await getDollars(tools, account.address, as);
+  await getDollars(tools, account.address, as, account.name);
 }
 
 export interface Draft {
@@ -65,12 +65,12 @@ export async function openMarket(tools: Tools, creator: string, sign: SignMessag
 }
 
 /** Seals the tickets in this browser, writes down what they back, and buys them. */
-export async function backAnswer(tools: Tools, market: Pick<Market, "id" | "round">, buyer: string, answer: number, count: number, as?: Who) {
+export async function backAnswer(tools: Tools, market: Pick<Market, "id" | "round">, buyer: string, answer: number, count: number, as?: Who, name?: string) {
   const target = { roundKey: market.round.key, market: market.id, buyer };
   const seals = Array.from({ length: count }, () => seal(target, answer));
   // Written down first: if this page closes while Testnet works, the buyer still knows what they backed.
   rememberPicks(market.id, buyer, seals, answer);
-  const text = count === 1 ? "Buying 1 sealed ticket" : `Buying ${count} sealed tickets`;
+  const text = `${name ? `${name} buys` : "Buying"} ${plural(count, "sealed ticket")}`;
   return tools.call(text, marketCall(market.id, "back", { who: buyer, seals }), as);
 }
 

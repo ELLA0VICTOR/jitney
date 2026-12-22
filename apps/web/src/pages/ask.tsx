@@ -74,7 +74,7 @@ function KeyCheck({ fields, creator, onClose }: { fields: Fields; creator: strin
       closes: [third, third * 2, fields.seconds], decide: fields.seconds + PICK_DAYS * DAY,
     };
     const id = await job.run((tools) => openMarket(tools, creator, signMessage, draft));
-    if (id) navigate(`/m/${id}`);
+    if (id) void navigate(`/m/${id}`);
   };
   return (
     <Dialog above="Before it opens" title="Check the key that opens the tickets" onClose={() => { if (!job.busy) onClose(); }}>

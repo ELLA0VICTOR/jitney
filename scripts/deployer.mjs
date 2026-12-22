@@ -13,6 +13,8 @@ async function key() {
   try {
     return Keypair.fromSecret(JSON.parse(await readFile(file, "utf8")).secret);
   } catch (error) {
+    // The cause stays out of the message, because it could quote the key.
+    // eslint-disable-next-line preserve-caught-error
     if (error.code !== "ENOENT") throw new Error("The deployer file could not be read");
     return undefined;
   }

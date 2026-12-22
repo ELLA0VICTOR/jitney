@@ -8,7 +8,7 @@ import {
 } from "../lib/actions.ts";
 import { useCreated } from "../lib/ages.ts";
 import { useNow } from "../lib/clock.ts";
-import { SAMPLES } from "../lib/config.ts";
+import { PRACTICE, SAMPLES } from "../lib/config.ts";
 import { finishMarket } from "../lib/finish.ts";
 import { ago, longLeft, money, plural, short } from "../lib/format.ts";
 import { useJob, type Tools } from "../lib/job.ts";
@@ -44,7 +44,7 @@ function NewAccounts({ facts }: { facts: Facts }) {
   if (young * 2 <= right.length && !unknown) return null;
   return (
     <p className="note pad">
-      {young * 2 > right.length && <><b>Look twice at this one.</b> {young} of {plural(right.length, "winning ticket")} came from accounts less than a day old when they bought. One person can hold many accounts. </>}
+      {young * 2 > right.length && <><b>Look twice at this one.</b> {young} of {plural(right.length, "winning ticket")} came from accounts less than a day old when they bought. {market.texts.kind === PRACTICE ? "That is expected here, because demo accounts are new. " : "One person can hold many accounts. "}</>}
       {unknown > 0 && `The age of the accounts behind ${plural(unknown, "winning ticket")} is unknown.`}
     </p>
   );
@@ -116,7 +116,7 @@ function Tickets({ facts, me }: { facts: Facts; me: string }) {
   const shown = all ? latest : latest.slice(0, FEW);
   return (
     <>
-      <button className="see pad" onClick={() => setOpen(!open)} aria-expanded={open}>{open ? "Latest tickets" : `See all ${plural(total, "ticket")}`}<Icon name={open ? "up" : "down"} /></button>
+      <button className="see pad" onClick={() => setOpen(!open)} aria-expanded={open}>{open ? "Latest tickets" : total === 1 ? "See the ticket" : `See all ${total} tickets`}<Icon name={open ? "up" : "down"} /></button>
       {open && (
         <ul className="act pad">
           {shown.map(({ who, seal, number, bought_at }) => {

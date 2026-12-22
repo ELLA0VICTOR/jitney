@@ -8,12 +8,13 @@ import { desk, token } from "../../../../deployments/testnet.json";
 import samples from "../../../../deployments/samples.json";
 import hidden from "./hidden.json";
 
+const env = import.meta.env as Record<string, string | undefined>;
 export const PASSPHRASE = Networks.TESTNET;
-export const RPC_URL: string = import.meta.env.PUBLIC_RPC_URL || "https://soroban-testnet.stellar.org";
+export const RPC_URL = env.PUBLIC_RPC_URL || "https://soroban-testnet.stellar.org";
 export const HORIZON_URL = "https://horizon-testnet.stellar.org";
 export const FRIENDBOT_URL = "https://friendbot.stellar.org";
-export const DESK: string = import.meta.env.PUBLIC_DESK_CONTRACT_ID || desk.id;
-export const TOKEN: string = import.meta.env.PUBLIC_TOKEN_CONTRACT_ID || token.id;
+export const DESK = env.PUBLIC_DESK_CONTRACT_ID || desk.id;
+export const TOKEN = env.PUBLIC_TOKEN_CONTRACT_ID || token.id;
 export const server = steadyServer(RPC_URL);
 
 const EXPLORER = "https://stellar.expert/explorer/testnet";

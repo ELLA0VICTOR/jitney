@@ -43,8 +43,8 @@ const mixed = answers.flatMap(({ votes }, answer) => Array.from({ length: votes 
 
 export const tickets = mixed.map(({ answer }, index) => {
   const boughtAt = ((index + 0.6) / mixed.length) * HOURS_RUN;
-  const period = boughtAt < DAYS * 8 ? 0 : boughtAt < DAYS * 16 ? 1 : 2;
-  return { answer, period: period as 0 | 1 | 2, who: sampleAddress(`cart${index}`) };
+  const period: 0 | 1 | 2 = boughtAt < DAYS * 8 ? 0 : boughtAt < DAYS * 16 ? 1 : 2;
+  return { answer, period, who: sampleAddress(`cart${index}`) };
 });
 
 export const sample = {

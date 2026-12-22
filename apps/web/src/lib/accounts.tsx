@@ -74,7 +74,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     return ROLES.find(({ id }) => id === saved)?.id ?? "backer";
   });
   const [wallet, setWallet] = useState<Wallet>();
-  const [purse, setPurse] = useState<Purse & { address: string }>();
+  const [purses, setPurses] = useState<Record<string, Purse>>({});
   const [fee, setFee] = useState<{ most: bigint; answer: (yes: boolean) => void }>();
   const funding = useRef<{ keys: Keys; done: Promise<void> } | undefined>(undefined);
 
@@ -82,15 +82,20 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     ...ROLES.map(({ id, name }) => ({ id, name, address: keys[id].publicKey() })),
     ...(wallet ? [{ id: "wallet" as const, name: "Your wallet", address: wallet.address }] : []),
   ], [keys, wallet]);
-  const account = accounts.find(({ id }) => id === active) ?? accounts[0] as Account;
+  const account = useMemo<Account>(() => accounts.find(({ id }) => id === active)
+    ?? { id: "backer", name: "Backer", address: keys.backer.publicKey() }, [accounts, active, keys]);
   const { address } = account;
 
   const refreshPurse = useCallback(async () => {
     const fresh = await readPurse(address);
-    setPurse({ ...fresh, address });
+    setPurses((before) => ({ ...before, [address]: fresh }));
     return fresh;
   }, [address]);
-  useEffect(() => { refreshPurse().catch(() => undefined); }, [refreshPurse]);
+  useEffect(() => {
+    let stopped = false;
+    readPurse(address).then((fresh) => { if (!stopped) setPurses((before) => ({ ...before, [address]: fresh })); }, () => undefined);
+    return () => { stopped = true; };
+  }, [address]);
 
   const choose = useCallback((id: Account["id"]) => {
     setActive(id);
@@ -123,7 +128,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<Accounts>(() => ({
     account, signMessage, signAs, accounts, choose, signer, refreshPurse,
-    purse: purse?.address === address ? purse : undefined,
+    purse: purses[address],
     isDemo: account.id !== "wallet",
     approveFee: account.id !== "wallet" ? undefined : (most) =>
       (most < HIGH_FEE ? Promise.resolve(true) : new Promise((resolve) => setFee({ most, answer: resolve }))),
@@ -137,7 +142,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
       choose("backer");
     },
     startOver: () => { setKeys(loadKeys(true)); choose("backer"); },
-  }), [account, accounts, address, choose, purse, refreshPurse, signAs, signMessage, signer, wallet]);
+  }), [account, accounts, address, choose, purses, refreshPurse, signAs, signMessage, signer, wallet]);
 
   const answer = (yes: boolean) => { fee?.answer(yes); setFee(undefined); };
   return (

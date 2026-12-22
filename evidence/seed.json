@@ -1,0 +1,384 @@
+{
+  "finishedAt": "2026-12-22T16:59:19.224Z",
+  "questions": {
+    "cart": {
+      "state": "open",
+      "market": "CAWFRLJ7IR6O4HWBVM4HYVOV55GX6XTZ25ZKQGENW74RNV5B4SVAXXNS"
+    },
+    "crop": {
+      "state": "open",
+      "market": "CABS567ASFRR6XYMOAPDFGHY5NLO2TVFXXUI4VZJYM2SFA67ZSATE4FB"
+    },
+    "solar": {
+      "state": "open",
+      "market": "CBN6P2O6IX2DWDMRNV4YALPH3LNTUOC6IR6R5YFQNUOH7SZX6Z3CGKNP"
+    },
+    "room": {
+      "state": "open",
+      "market": "CCFZ522LD7XCPZI6UMI7E4G2DIRRXSFUKSBWU7XE6JHZYL6X2PP6TXFI"
+    },
+    "host": {
+      "state": "waiting",
+      "market": "CA2ARGIA7KTAMTIAOUJB3VMMJZPJOXBYKHBN6PODGP5DZJ2CDOAPMVQH"
+    },
+    "port": {
+      "state": "open",
+      "market": "CDYTOO7NYCHSCG2MZZCPTPRYP2M45XATWXVI6BXF2VQZRAHZDLZIMORL"
+    },
+    "grant": {
+      "state": "open",
+      "market": "CBMKKCIWBIWH7BQSELISOHDGYHRF6RMXVK3J6BWXLNZI3DXNAGOVBKTS"
+    },
+    "bus": {
+      "state": "open",
+      "market": "CAQ32OF5DIARM3X4ETS3VHP6SC6KR773JWT2OS4SAZ2V36KU7IRQGSVE"
+    },
+    "beans": {
+      "state": "open",
+      "market": "CBHBB5FPEA5AKXP7IOUO2V4WKD6LHTFZXCXZVAUUFWZOJPMXQPMEPE4K"
+    },
+    "film": {
+      "state": "picked",
+      "market": "CBZRHLE456LV2MJX2OMW23H77UBEQLVPZDN5G7PAE5JPH5SQPVPYSLE4"
+    },
+    "street": {
+      "state": "picked",
+      "market": "CCPUNXPLAF3BHIV4ALAMXRHDFRRKBGVOJIA6TWBBBM7CJAMF274REAHZ"
+    },
+    "letter": {
+      "state": "refunded",
+      "market": "CB52LE5PQZJ2TYD5H7UZQRFKEERE4WPHGIE5YVT5C64Z2YXM74ELYAPI"
+    }
+  },
+  "transactions": [
+    {
+      "label": "give 36 sample accounts test XLM",
+      "hash": "e63a98539b038cde82308c11eced1435b45068cabdfc7b8ce3d1b58962de18c7",
+      "ledger": 6386957,
+      "feeXlm": "0.00",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/e63a98539b038cde82308c11eced1435b45068cabdfc7b8ce3d1b58962de18c7"
+    },
+    {
+      "label": "street: open the question",
+      "hash": "d486ddfe32549a829dc36c58016bdbf2aec0c33927942d4c218157bf4e730f7f",
+      "ledger": 6386968,
+      "feeXlm": "645.74",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/d486ddfe32549a829dc36c58016bdbf2aec0c33927942d4c218157bf4e730f7f"
+    },
+    {
+      "label": "street: buy 2 sealed tickets",
+      "hash": "b5b3cc3e650a74b4755ab26ea427942acf6f7a93486962f0ec7bc50f577b1cfc",
+      "ledger": 6386969,
+      "feeXlm": "201.70",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/b5b3cc3e650a74b4755ab26ea427942acf6f7a93486962f0ec7bc50f577b1cfc"
+    },
+    {
+      "label": "bus: open the question",
+      "hash": "b2121fc650ad8d753121a256f36853fe69557abbbd84b2f709c4d4f0bf9a5ed5",
+      "ledger": 6386969,
+      "feeXlm": "748.17",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/b2121fc650ad8d753121a256f36853fe69557abbbd84b2f709c4d4f0bf9a5ed5"
+    },
+    {
+      "label": "street: buy 1 sealed tickets",
+      "hash": "6dabe5dd5923953fbd327eaf006f96e6b0c07f015065232983d460c5280156a7",
+      "ledger": 6386970,
+      "feeXlm": "100.85",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/6dabe5dd5923953fbd327eaf006f96e6b0c07f015065232983d460c5280156a7"
+    },
+    {
+      "label": "grant: open the question",
+      "hash": "dacff0a1f246dfaf2f0a9fb354c4aa96c32c91b1aecdb33c53ad2170d22e0b40",
+      "ledger": 6386970,
+      "feeXlm": "795.81",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/dacff0a1f246dfaf2f0a9fb354c4aa96c32c91b1aecdb33c53ad2170d22e0b40"
+    },
+    {
+      "label": "bus: add an answer",
+      "hash": "d7160ef4445e1efd4b716670599b2f382a656a975cc4dcde715237a877b1232f",
+      "ledger": 6386970,
+      "feeXlm": "147.70",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/d7160ef4445e1efd4b716670599b2f382a656a975cc4dcde715237a877b1232f"
+    },
+    {
+      "label": "street: buy 1 sealed tickets",
+      "hash": "f891bcf935c3133cce5e624a63c26c4b8a13c68577ab20eac0ce785368d52c85",
+      "ledger": 6386971,
+      "feeXlm": "100.85",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/f891bcf935c3133cce5e624a63c26c4b8a13c68577ab20eac0ce785368d52c85"
+    },
+    {
+      "label": "grant: a team agrees to be listed",
+      "hash": "c2375ade089b33476128985eac9d700135e30e4bff5adbe262b7081a57aa273d",
+      "ledger": 6386971,
+      "feeXlm": "0.00",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/c2375ade089b33476128985eac9d700135e30e4bff5adbe262b7081a57aa273d"
+    },
+    {
+      "label": "bus: buy 2 sealed tickets",
+      "hash": "edd0cc4aea33e69ed338c56fb6298a102136b05e1517cc50b948fd024c90f5a4",
+      "ledger": 6386971,
+      "feeXlm": "201.70",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/edd0cc4aea33e69ed338c56fb6298a102136b05e1517cc50b948fd024c90f5a4"
+    },
+    {
+      "label": "cart: open the question",
+      "hash": "e3beda98b8d6f80d67df26464e7b1f719b8ed7dde7bdd45892f99aa016dbdf25",
+      "ledger": 6386971,
+      "feeXlm": "967.33",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/e3beda98b8d6f80d67df26464e7b1f719b8ed7dde7bdd45892f99aa016dbdf25"
+    },
+    {
+      "label": "grant: a team agrees to be listed",
+      "hash": "65b329930a1f85b6b4bf5792d7570e50c60db077bccf46d44fcf18d459ea6d8f",
+      "ledger": 6386972,
+      "feeXlm": "0.00",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/65b329930a1f85b6b4bf5792d7570e50c60db077bccf46d44fcf18d459ea6d8f"
+    },
+    {
+      "label": "street: buy 2 sealed tickets",
+      "hash": "94f7e6189f17778ef8a65ca4ec38d62477c14dd5d367e1666e2b02a11ade624d",
+      "ledger": 6386972,
+      "feeXlm": "201.70",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/94f7e6189f17778ef8a65ca4ec38d62477c14dd5d367e1666e2b02a11ade624d"
+    },
+    {
+      "label": "cart: add an answer",
+      "hash": "0f6cbc5e8f6b4f22d3b54d1ff2fb83eb2c57ac0cd4a882be03554457b6a07d27",
+      "ledger": 6386972,
+      "feeXlm": "160.41",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/0f6cbc5e8f6b4f22d3b54d1ff2fb83eb2c57ac0cd4a882be03554457b6a07d27"
+    },
+    {
+      "label": "cart: add an answer",
+      "hash": "0682506588a423c72bde4424a8d467d1a7749d9ec0f5e6ace1f8c38c1803e496",
+      "ledger": 6386973,
+      "feeXlm": "158.03",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/0682506588a423c72bde4424a8d467d1a7749d9ec0f5e6ace1f8c38c1803e496"
+    },
+    {
+      "label": "grant: a team agrees to be listed",
+      "hash": "be9f8dca0c589422492712d2af486835399236d98d2bf527630b613029890034",
+      "ledger": 6386973,
+      "feeXlm": "0.00",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/be9f8dca0c589422492712d2af486835399236d98d2bf527630b613029890034"
+    },
+    {
+      "label": "street: buy 2 sealed tickets",
+      "hash": "a09552d8e2bcd4c874eee591fad3037996f40859d13fa8708703654245385cf0",
+      "ledger": 6386973,
+      "feeXlm": "201.70",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/a09552d8e2bcd4c874eee591fad3037996f40859d13fa8708703654245385cf0"
+    },
+    {
+      "label": "grant: a team agrees to be listed",
+      "hash": "7fb4dff782576b978a32bb4c00cad6d664f66616b3226a22afa26ca833f5aa70",
+      "ledger": 6386974,
+      "feeXlm": "0.00",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/7fb4dff782576b978a32bb4c00cad6d664f66616b3226a22afa26ca833f5aa70"
+    },
+    {
+      "label": "cart: buy 2 sealed tickets",
+      "hash": "5e544b90c8e53b732cbadb4b60884c68e3ebed10954d817adad74c0195e9a3e6",
+      "ledger": 6386974,
+      "feeXlm": "201.70",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/5e544b90c8e53b732cbadb4b60884c68e3ebed10954d817adad74c0195e9a3e6"
+    },
+    {
+      "label": "bus: buy 2 sealed tickets",
+      "hash": "adffb2346f3ab56bb364415881c3c96c4ab33267a5d6586f30c1c9543b31f7ef",
+      "ledger": 6386972,
+      "feeXlm": "201.70",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/adffb2346f3ab56bb364415881c3c96c4ab33267a5d6586f30c1c9543b31f7ef"
+    },
+    {
+      "label": "cart: buy 1 sealed tickets",
+      "hash": "9633d9581ab5ad53e781ab9458aba30bf6c786ac819da16e4daeab9dcc6a36c2",
+      "ledger": 6386975,
+      "feeXlm": "100.85",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/9633d9581ab5ad53e781ab9458aba30bf6c786ac819da16e4daeab9dcc6a36c2"
+    },
+    {
+      "label": "bus: buy 1 sealed tickets",
+      "hash": "4940a2c0fd61a39dac5656925929ecd5a3fcc4f9003b1a55553f78d18f8644ca",
+      "ledger": 6386975,
+      "feeXlm": "100.85",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/4940a2c0fd61a39dac5656925929ecd5a3fcc4f9003b1a55553f78d18f8644ca"
+    },
+    {
+      "label": "grant: buy 2 sealed tickets",
+      "hash": "877aa611ef7d6c24c4550f42e1c906817adb002fa6fcc4e393a639989731fce8",
+      "ledger": 6386975,
+      "feeXlm": "201.70",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/877aa611ef7d6c24c4550f42e1c906817adb002fa6fcc4e393a639989731fce8"
+    },
+    {
+      "label": "bus: buy 1 sealed tickets",
+      "hash": "ffa12da74c4e6bab3151fd734b57304069789a47d5bdeb8c8f2c0cefe149f537",
+      "ledger": 6386976,
+      "feeXlm": "100.85",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/ffa12da74c4e6bab3151fd734b57304069789a47d5bdeb8c8f2c0cefe149f537"
+    },
+    {
+      "label": "cart: buy 2 sealed tickets",
+      "hash": "ec2f9396bef238835192f730ac463edf29308b6703c93689d8ff8534ff83e9f3",
+      "ledger": 6386976,
+      "feeXlm": "201.70",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/ec2f9396bef238835192f730ac463edf29308b6703c93689d8ff8534ff83e9f3"
+    },
+    {
+      "label": "bus: buy 2 sealed tickets",
+      "hash": "4b1178bd5230e9090003a2176f5e183cded75617f5e7976ee79bc00da032b2e7",
+      "ledger": 6386977,
+      "feeXlm": "201.70",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/4b1178bd5230e9090003a2176f5e183cded75617f5e7976ee79bc00da032b2e7"
+    },
+    {
+      "label": "cart: buy 1 sealed tickets",
+      "hash": "ff9a1f71e863d708ec2fec1399fcb6252772a56db165ba97046d35c84c519ca0",
+      "ledger": 6386977,
+      "feeXlm": "100.85",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/ff9a1f71e863d708ec2fec1399fcb6252772a56db165ba97046d35c84c519ca0"
+    },
+    {
+      "label": "grant: buy 1 sealed tickets",
+      "hash": "12a3274de61a6807640170220be73ed6d8681d6a6e1824a25a2371d61159c43d",
+      "ledger": 6386977,
+      "feeXlm": "100.85",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/12a3274de61a6807640170220be73ed6d8681d6a6e1824a25a2371d61159c43d"
+    },
+    {
+      "label": "bus: buy 1 sealed tickets",
+      "hash": "7f1c86567c91606fe75313ad3fc2bc251170c4dec0afb2045075abd1d13e536a",
+      "ledger": 6386978,
+      "feeXlm": "100.85",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/7f1c86567c91606fe75313ad3fc2bc251170c4dec0afb2045075abd1d13e536a"
+    },
+    {
+      "label": "grant: buy 1 sealed tickets",
+      "hash": "4ab422477de82881717c890025800a10e239a598659ed2ea226099d8426d2f62",
+      "ledger": 6386978,
+      "feeXlm": "100.85",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/4ab422477de82881717c890025800a10e239a598659ed2ea226099d8426d2f62"
+    },
+    {
+      "label": "grant: buy 1 sealed tickets",
+      "hash": "7baaa2646c593bcef7dbb8882b302a266ef56397e64796cfdbb4ce4c52f66f9b",
+      "ledger": 6386979,
+      "feeXlm": "100.85",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/7baaa2646c593bcef7dbb8882b302a266ef56397e64796cfdbb4ce4c52f66f9b"
+    },
+    {
+      "label": "cart: buy 1 sealed tickets",
+      "hash": "7fb9fca7b5c1ddb8c25434f7af1822008cb9f1626b4eaf94b29b7657a8192c20",
+      "ledger": 6386978,
+      "feeXlm": "100.85",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/7fb9fca7b5c1ddb8c25434f7af1822008cb9f1626b4eaf94b29b7657a8192c20"
+    },
+    {
+      "label": "grant: buy 1 sealed tickets",
+      "hash": "93a47168d481cdb1cedf8516eaf1878cafc23189dba9bf38883fb505a59584ef",
+      "ledger": 6386980,
+      "feeXlm": "100.85",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/93a47168d481cdb1cedf8516eaf1878cafc23189dba9bf38883fb505a59584ef"
+    },
+    {
+      "label": "cart: buy 2 sealed tickets",
+      "hash": "a2aa5c8d18645e7791142bbbfa7f0ae36d235b2aac524aaa0eb2fd1767d30b60",
+      "ledger": 6386981,
+      "feeXlm": "201.70",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/a2aa5c8d18645e7791142bbbfa7f0ae36d235b2aac524aaa0eb2fd1767d30b60"
+    },
+    {
+      "label": "beans: open the question",
+      "hash": "56a86b91a987f7f2cf31fc4eee750dc6a74d97beff66e19aa9353dc4e11a00a0",
+      "ledger": 6386982,
+      "feeXlm": "717.98",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/56a86b91a987f7f2cf31fc4eee750dc6a74d97beff66e19aa9353dc4e11a00a0"
+    },
+    {
+      "label": "beans: buy 2 sealed tickets",
+      "hash": "ba0f7479c28966c8b02ef4b54b41c7d5cbc6adb559c33a9865494c59ece679e4",
+      "ledger": 6386983,
+      "feeXlm": "201.70",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/ba0f7479c28966c8b02ef4b54b41c7d5cbc6adb559c33a9865494c59ece679e4"
+    },
+    {
+      "label": "beans: buy 1 sealed tickets",
+      "hash": "d7c2e22e4f9a84774a417324a1161c926d2730d40b39774b7c596b936166bb78",
+      "ledger": 6386984,
+      "feeXlm": "100.85",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/d7c2e22e4f9a84774a417324a1161c926d2730d40b39774b7c596b936166bb78"
+    },
+    {
+      "label": "beans: buy 2 sealed tickets",
+      "hash": "97a1356413b53e9a36cbe972e9e92f4ab1b0f92fb76f8af5b488e48d54a665aa",
+      "ledger": 6386985,
+      "feeXlm": "201.70",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/97a1356413b53e9a36cbe972e9e92f4ab1b0f92fb76f8af5b488e48d54a665aa"
+    },
+    {
+      "label": "beans: buy 2 sealed tickets",
+      "hash": "fed452dc30ec21a8f3eae8bfd167279a177e49f82199fad2aad418d29a9c7569",
+      "ledger": 6386986,
+      "feeXlm": "201.70",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/fed452dc30ec21a8f3eae8bfd167279a177e49f82199fad2aad418d29a9c7569"
+    },
+    {
+      "label": "beans: buy 2 sealed tickets",
+      "hash": "30393d3aef5c06435f7e09653081f4822c1c7849c78caea74d4efa11295bd91f",
+      "ledger": 6386987,
+      "feeXlm": "201.70",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/30393d3aef5c06435f7e09653081f4822c1c7849c78caea74d4efa11295bd91f"
+    },
+    {
+      "label": "beans: buy 1 sealed tickets",
+      "hash": "8eae5786a3e0814b532880c8a345fe95b82c9968531ffc45d63c66ac8033c01a",
+      "ledger": 6386988,
+      "feeXlm": "100.85",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/8eae5786a3e0814b532880c8a345fe95b82c9968531ffc45d63c66ac8033c01a"
+    },
+    {
+      "label": "street: pick",
+      "hash": "fcfe1504433b1c6402500dab72974072d09ef7396dbe6ac119313fc99566a26c",
+      "ledger": 6387003,
+      "feeXlm": "8.73",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/fcfe1504433b1c6402500dab72974072d09ef7396dbe6ac119313fc99566a26c"
+    },
+    {
+      "label": "street: open tickets",
+      "hash": "6c04fe8fdd16c6c3085b742f8334552928b55465a47943ff40817641c9759b56",
+      "ledger": 6387004,
+      "feeXlm": "63.53",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/6c04fe8fdd16c6c3085b742f8334552928b55465a47943ff40817641c9759b56"
+    },
+    {
+      "label": "street: pay 8 tickets",
+      "hash": "66d8418ae5c59acb900032cd9810ba56ab1ff17c60bc09605b3ecec4f2939a3c",
+      "ledger": 6387005,
+      "feeXlm": "0.01",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/66d8418ae5c59acb900032cd9810ba56ab1ff17c60bc09605b3ecec4f2939a3c"
+    },
+    {
+      "label": "street: settle",
+      "hash": "32a07d56f4211aae2ff09e46e76b9fca4201e6beb9bc3120bef54fcafbf00bd9",
+      "ledger": 6387006,
+      "feeXlm": "0.00",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/32a07d56f4211aae2ff09e46e76b9fca4201e6beb9bc3120bef54fcafbf00bd9"
+    },
+    {
+      "label": "sample accounts hand back unused test XLM",
+      "hash": "762faa8c2a65c34f1862fd6d3d92c368cfc94e641bb0c14dc2a66955ed9a612d",
+      "ledger": 6387010,
+      "feeXlm": "0.00",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/762faa8c2a65c34f1862fd6d3d92c368cfc94e641bb0c14dc2a66955ed9a612d"
+    },
+    {
+      "label": "sample accounts hand back unused test XLM",
+      "hash": "9532c8c537335c228f42b2239c8c71864906cb5862047944178a9fb1b6781c34",
+      "ledger": 6387013,
+      "feeXlm": "0.00",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/9532c8c537335c228f42b2239c8c71864906cb5862047944178a9fb1b6781c34"
+    }
+  ]
+}

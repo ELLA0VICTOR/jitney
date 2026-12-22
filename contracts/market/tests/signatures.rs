@@ -67,7 +67,7 @@ struct Call {
 }
 
 fn sc(address: &Address) -> xdr::ScAddress {
-    address.try_into().unwrap()
+    address.into()
 }
 
 fn person(world: &World, seed: u8, money: i128) -> Person {

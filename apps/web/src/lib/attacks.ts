@@ -55,8 +55,8 @@ async function ownAnswer(stage: Stage): Promise<Market> {
   return round(stage, "Attack 1: the creator picks its own answer", TARGET, async (market) => {
     tools.say("Backer honestly backs one answer. The creator secretly backs another through a second account, Passer-by.");
     await Promise.all([
-      backAnswer(tools, market, people.backer.address, HONEST, 2, "backer"),
-      backAnswer(tools, market, people.passerby.address, TARGET, 2, "passerby"),
+      backAnswer(tools, market, people.backer.address, HONEST, 2, "backer", "Backer"),
+      backAnswer(tools, market, people.passerby.address, TARGET, 2, "passerby", "The creator's second account"),
     ]);
   });
 }
@@ -77,8 +77,8 @@ async function fakeAccounts(stage: Stage): Promise<Market> {
     return await round(stage, "Attack 2: fake accounts push one answer", HONEST, async (market) => {
       tools.say("Three accounts push the same answer with two tickets each. Backer puts one ticket on another answer.");
       await Promise.all([
-        backAnswer(tools, market, people.backer.address, HONEST, 1, "backer"),
-        ...[people.passerby, ...fakes].map(({ address, as }) => backAnswer(tools, market, address, TARGET, 2, as)),
+        backAnswer(tools, market, people.backer.address, HONEST, 1, "backer", "Backer"),
+        ...[people.passerby, ...fakes].map(({ name, address, as }) => backAnswer(tools, market, address, TARGET, 2, as, name)),
       ]);
     });
   } finally {
@@ -91,11 +91,11 @@ async function copiedTicket(stage: Stage): Promise<Market> {
   const { tools, people } = stage;
   await ready(stage);
   return round(stage, "Attack 3: someone copies a sealed ticket", HONEST, async (market) => {
-    await backAnswer(tools, market, people.backer.address, HONEST, 1, "backer");
+    await backAnswer(tools, market, people.backer.address, HONEST, 1, "backer", "Backer");
     const seal = (await reload(market.id)).tickets[0]?.seal;
     if (!seal) throw new Error("Testnet didn't return the ticket. Try again.");
     tools.say("Passer-by reads Backer's sealed ticket from Testnet and buys an exact copy, without knowing what is inside.");
-    await tools.call("Buying the copied ticket", marketCall(market.id, "back", { who: people.passerby.address, seals: [seal] }), "passerby");
+    await tools.call("Passer-by buys the copied ticket", marketCall(market.id, "back", { who: people.passerby.address, seals: [seal] }), "passerby");
   });
 }
 

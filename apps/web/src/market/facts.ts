@@ -1,5 +1,5 @@
 /** What one visitor can know about a market. Every part of the page draws from this. */
-import { countPicks, outcomeOf, payoutsOf, phaseOf, roomIn, type Market, type Outcome, type Phase } from "@market/core";
+import { countPicks, outcomeOf, payoutsOf, phaseOf, roomIn, secretFromBytes, type Market, type Outcome, type Phase } from "@market/core";
 import { isHidden } from "../lib/markets.ts";
 import { ownPick } from "../lib/picks.ts";
 import { readTicket } from "../lib/round-keys.ts";
@@ -31,9 +31,11 @@ export function factsOf(market: Market, address: string, key: bigint | undefined
   const phase = phaseOf(market, now);
   const asked = round.creator === address;
   const allOpen = state.revealed !== null && state.opened === state.tickets;
+  // After the pick the key is public, so nobody has to wait for the contract to read the tickets.
+  const known = state.revealed ? secretFromBytes(state.revealed) : asked ? key : undefined;
   const picks = tickets.map((ticket, number) => {
-    if (state.revealed) return number < state.opened ? ticket.pick : undefined;
-    if (asked && key) return readTicket(market.id, number, ticket, key);
+    if (state.revealed && number < state.opened) return ticket.pick;
+    if (known) return readTicket(market.id, number, ticket, known);
     return ticket.who === address ? ownPick(market, ticket) : ticket.pick ?? undefined;
   });
   const room = roomIn(market);

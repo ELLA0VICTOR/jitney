@@ -69,7 +69,7 @@ function Top({ onHow, onConnect }: { onHow: () => void; onConnect: () => void })
   const find = (text: string) => {
     const next = new URLSearchParams(list ? search : undefined);
     if (text) next.set("find", text); else next.delete("find");
-    navigate({ pathname: "/markets", search: next.toString() }, { replace: list });
+    void navigate({ pathname: "/markets", search: next.toString() }, { replace: list });
   };
   return (
     <header className="top"><div className="col">

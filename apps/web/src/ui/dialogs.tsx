@@ -40,7 +40,7 @@ export function ConnectDialog({ onClose }: { onClose: () => void }) {
       <p>You don't need one. The three demo accounts in this browser can do everything here.</p>
       <p>If you want to use your own, set the wallet to Testnet first. This app never uses real money.</p>
       {error && <p className="err" role="alert">{error}</p>}
-      <div className="acts"><button className="b b-y" onClick={start} disabled={busy}>Choose a wallet</button><button className="b b-o" onClick={onClose}>Keep the demo accounts</button></div>
+      <div className="acts"><button className="b b-y" onClick={() => void start()} disabled={busy}>Choose a wallet</button><button className="b b-o" onClick={onClose}>Keep the demo accounts</button></div>
     </Dialog>
   );
 }

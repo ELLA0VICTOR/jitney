@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const DIGITS = [..."0123456789"];
+const DIGITS = Array.from("0123456789");
 
 function Reel({ digit }: { digit: number }) {
   // Starts at zero and rolls to its figure after the first paint.
@@ -22,7 +22,7 @@ function Reel({ digit }: { digit: number }) {
 export function Odometer({ value }: { value: string }) {
   return (
     <span className="odo" role="img" aria-label={value}>
-      {[...value].map((letter, at) => (
+      {Array.from(value).map((letter, at) => (
         /\d/.test(letter)
           ? <Reel key={`${value.length}-${at}`} digit={Number(letter)} />
           : <span key={`${value.length}-${at}`} className="chr">{letter}</span>

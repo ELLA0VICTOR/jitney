@@ -1,0 +1,464 @@
+{
+  "startedAt": "2026-12-22T16:37:00.813Z",
+  "result": "PASS",
+  "rounds": [
+    {
+      "name": "Attack 2: fake accounts",
+      "market": "CCWABOL4TTZUYXYL6L5YNSVZQLPPJA7IXGRAY22Q66O4MO5LOEYVS3Y7",
+      "went_in": "950000000",
+      "paid": "255000000",
+      "returned": "245000000",
+      "destroyed": "450000000",
+      "left": "0",
+      "what": "Six fake tickets lost $15.00, half of their price"
+    },
+    {
+      "name": "Full round",
+      "market": "CBKJRAPX7MSV6Y5XRF55JMJ5JFKVIILNRI7YMFD3K5LJAOCXRKGGEF6I",
+      "went_in": "850000000",
+      "paid": "285000000",
+      "returned": "415000000",
+      "destroyed": "150000000",
+      "left": "0",
+      "what": "The right tickets won and the rest got half back"
+    },
+    {
+      "name": "Attack 1: own answer",
+      "market": "CAEYO5ANGYJAWVTEVIUG4MV6T2L2HETLMQ47RQUVWX2XGELSURKI3I5W",
+      "went_in": "800000000",
+      "paid": "260000000",
+      "returned": "440000000",
+      "destroyed": "100000000",
+      "left": "0",
+      "what": "The cheating creator lost $5.00, the honest backer $5.00"
+    },
+    {
+      "name": "Attack 3: copied ticket",
+      "market": "CD3EQ3R55VMZ5ECYNVO7K4J5DGWC7AO3B22UEJ7R6YEPBTHBXDUOX7TN",
+      "went_in": "700000000",
+      "paid": "130000000",
+      "returned": "520000000",
+      "destroyed": "50000000",
+      "left": "0",
+      "what": "The copy opened to nonsense and lost half"
+    },
+    {
+      "name": "Refund",
+      "market": "CBNLDSSTR33IZFIJLIUB4CXGHHV7PWSSMMAGPS6IYXYCKXWUFJKGGE2O",
+      "went_in": "750000000",
+      "paid": "150000000",
+      "returned": "0",
+      "destroyed": "600000000",
+      "left": "0",
+      "what": "Nobody picked, so every ticket went back whole"
+    }
+  ],
+  "transactions": [
+    {
+      "label": "friendbot funds one account",
+      "hash": "f3b64264e5f71775bc2e4579c1303e97be037b1989c5bcf859cc0562caf32ae5",
+      "ledger": 6386747,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/f3b64264e5f71775bc2e4579c1303e97be037b1989c5bcf859cc0562caf32ae5"
+    },
+    {
+      "label": "create 20 accounts",
+      "hash": "d3c90c6c637cd61e8a3eb5c9a806652fe1905732e09d8090acbf642ede4ee475",
+      "ledger": 6386751,
+      "feeXlm": "0.00",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/d3c90c6c637cd61e8a3eb5c9a806652fe1905732e09d8090acbf642ede4ee475"
+    },
+    {
+      "label": "get 1,000 test dollars",
+      "hash": "d48ab91911eb28fdc04ebaa42fb779c2bc1acb635e546f1b97a68c6a20f657a0",
+      "ledger": 6386752,
+      "feeXlm": "9.21",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/d48ab91911eb28fdc04ebaa42fb779c2bc1acb635e546f1b97a68c6a20f657a0"
+    },
+    {
+      "label": "get 1,000 test dollars",
+      "hash": "dfd30be8a3a9384b0b14bfd6e92401b16b4c208ac9de0ceb3cfd1abcf3c2fab1",
+      "ledger": 6386752,
+      "feeXlm": "9.21",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/dfd30be8a3a9384b0b14bfd6e92401b16b4c208ac9de0ceb3cfd1abcf3c2fab1"
+    },
+    {
+      "label": "get 1,000 test dollars",
+      "hash": "0ce5109d8aad441ee5b1136759683352c1e0cd25ba950bd4fa545291346a05c0",
+      "ledger": 6386752,
+      "feeXlm": "9.21",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/0ce5109d8aad441ee5b1136759683352c1e0cd25ba950bd4fa545291346a05c0"
+    },
+    {
+      "label": "get 1,000 test dollars",
+      "hash": "c7b23a801fc3cc15e17c0a154494dab7436a85177eadbf4d0561ec3115127b44",
+      "ledger": 6386752,
+      "feeXlm": "9.21",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/c7b23a801fc3cc15e17c0a154494dab7436a85177eadbf4d0561ec3115127b44"
+    },
+    {
+      "label": "get 1,000 test dollars",
+      "hash": "d81a27eb79238c921afe9b87506a5513ba5a0b85a7a313a1ff37a9617bfcd862",
+      "ledger": 6386752,
+      "feeXlm": "9.21",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/d81a27eb79238c921afe9b87506a5513ba5a0b85a7a313a1ff37a9617bfcd862"
+    },
+    {
+      "label": "get 1,000 test dollars",
+      "hash": "ded9905de15f5d47283731d0d0ddb06054f04ada91c055f63ea79b5d177f3aa7",
+      "ledger": 6386752,
+      "feeXlm": "9.21",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/ded9905de15f5d47283731d0d0ddb06054f04ada91c055f63ea79b5d177f3aa7"
+    },
+    {
+      "label": "get 1,000 test dollars",
+      "hash": "0d7d8ed6d29cc5f09cedc4f347e4851e04950ec1729a937516ff303c8ba58f24",
+      "ledger": 6386752,
+      "feeXlm": "9.21",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/0d7d8ed6d29cc5f09cedc4f347e4851e04950ec1729a937516ff303c8ba58f24"
+    },
+    {
+      "label": "get 1,000 test dollars",
+      "hash": "492aa08a1779e4ccdae119a96f2c740e9e285d263e4cee1ab4450d64ade2e1b4",
+      "ledger": 6386752,
+      "feeXlm": "9.21",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/492aa08a1779e4ccdae119a96f2c740e9e285d263e4cee1ab4450d64ade2e1b4"
+    },
+    {
+      "label": "get 1,000 test dollars",
+      "hash": "1cf7b0b65c52374adbd3f4ffa5c9c49b20294333e3ae843a14efb5f5ec4ec305",
+      "ledger": 6386752,
+      "feeXlm": "9.21",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/1cf7b0b65c52374adbd3f4ffa5c9c49b20294333e3ae843a14efb5f5ec4ec305"
+    },
+    {
+      "label": "get 1,000 test dollars",
+      "hash": "65f908a584e5542a6493ff12401c0b387f7b779123b71454e4bad610a3023cb5",
+      "ledger": 6386752,
+      "feeXlm": "9.21",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/65f908a584e5542a6493ff12401c0b387f7b779123b71454e4bad610a3023cb5"
+    },
+    {
+      "label": "get 1,000 test dollars",
+      "hash": "ddf454c857430a666140f632f3e12566066074c0f502642bb8b789417892152b",
+      "ledger": 6386752,
+      "feeXlm": "9.21",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/ddf454c857430a666140f632f3e12566066074c0f502642bb8b789417892152b"
+    },
+    {
+      "label": "get 1,000 test dollars",
+      "hash": "1766076e12cde6913a8751a47951ce35dfd46e769d72f78ed4234bee34039b06",
+      "ledger": 6386752,
+      "feeXlm": "9.21",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/1766076e12cde6913a8751a47951ce35dfd46e769d72f78ed4234bee34039b06"
+    },
+    {
+      "label": "get 1,000 test dollars",
+      "hash": "9647c2f709b3d5236d27fbeac99e7d28db571b7d99aa7b0581c88234cd0d7a7d",
+      "ledger": 6386752,
+      "feeXlm": "9.21",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/9647c2f709b3d5236d27fbeac99e7d28db571b7d99aa7b0581c88234cd0d7a7d"
+    },
+    {
+      "label": "get 1,000 test dollars",
+      "hash": "f1101a101615d965c57029b07b929f960c496927463bcbcac7c48e23251789ca",
+      "ledger": 6386752,
+      "feeXlm": "9.21",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/f1101a101615d965c57029b07b929f960c496927463bcbcac7c48e23251789ca"
+    },
+    {
+      "label": "get 1,000 test dollars",
+      "hash": "01e05d0a51fdb67d5c3e17360b028a929db41cd213181388792716f979371d6f",
+      "ledger": 6386752,
+      "feeXlm": "9.21",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/01e05d0a51fdb67d5c3e17360b028a929db41cd213181388792716f979371d6f"
+    },
+    {
+      "label": "get 1,000 test dollars",
+      "hash": "bffd73fc228a5647cd815a3e387f361cae6c50679cfea28d9ed0e6de07cf9e8e",
+      "ledger": 6386752,
+      "feeXlm": "9.21",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/bffd73fc228a5647cd815a3e387f361cae6c50679cfea28d9ed0e6de07cf9e8e"
+    },
+    {
+      "label": "get 1,000 test dollars",
+      "hash": "07274e405e3df0cf7cd7e9fd28901f3acd461ef9f28ac8b4b68da77311095d68",
+      "ledger": 6386752,
+      "feeXlm": "9.21",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/07274e405e3df0cf7cd7e9fd28901f3acd461ef9f28ac8b4b68da77311095d68"
+    },
+    {
+      "label": "get 1,000 test dollars",
+      "hash": "5cd69c10e70d5f8e907e824848aa0055e76168befe15440e0d723af88ca9e29f",
+      "ledger": 6386752,
+      "feeXlm": "9.21",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/5cd69c10e70d5f8e907e824848aa0055e76168befe15440e0d723af88ca9e29f"
+    },
+    {
+      "label": "get 1,000 test dollars",
+      "hash": "31baced4b7109c0ed8ebf0f3e1a33c768e4a091895ec69fd43fa790e2f0a86cd",
+      "ledger": 6386752,
+      "feeXlm": "9.21",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/31baced4b7109c0ed8ebf0f3e1a33c768e4a091895ec69fd43fa790e2f0a86cd"
+    },
+    {
+      "label": "get 1,000 test dollars",
+      "hash": "8154e8c5ef7b1c398365e6f6259f345d626624c2675a71f81939c955d1fe5531",
+      "ledger": 6386759,
+      "feeXlm": "9.31",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/8154e8c5ef7b1c398365e6f6259f345d626624c2675a71f81939c955d1fe5531"
+    },
+    {
+      "label": "Attack 2: fake accounts: open the question",
+      "hash": "54b68c4e62a97e9a43f1fb2409d66acc1e9239adac2a3de1f7909cbe66ba5c57",
+      "ledger": 6386760,
+      "feeXlm": "118.36",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/54b68c4e62a97e9a43f1fb2409d66acc1e9239adac2a3de1f7909cbe66ba5c57"
+    },
+    {
+      "label": "Attack 2: fake accounts: buy 1 sealed tickets",
+      "hash": "880ea62ee83ca86112e612e044d62ef4be118a55f4717aa1f96fd278e9414745",
+      "ledger": 6386761,
+      "feeXlm": "16.74",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/880ea62ee83ca86112e612e044d62ef4be118a55f4717aa1f96fd278e9414745"
+    },
+    {
+      "label": "Full round: open the question",
+      "hash": "25e7f17ff495886fcf5d2f50b33527bb8e8335394543c9af03cf68d2b6f7bc50",
+      "ledger": 6386761,
+      "feeXlm": "117.96",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/25e7f17ff495886fcf5d2f50b33527bb8e8335394543c9af03cf68d2b6f7bc50"
+    },
+    {
+      "label": "Attack 3: copied ticket: open the question",
+      "hash": "2153260517768b922a73567423daddb5eb27f0f3f9baeb1bc9781b2ec59484ee",
+      "ledger": 6386762,
+      "feeXlm": "118.36",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/2153260517768b922a73567423daddb5eb27f0f3f9baeb1bc9781b2ec59484ee"
+    },
+    {
+      "label": "Full round: buy 2 sealed tickets",
+      "hash": "2b865d9d4b34e5362b446331887c4a05ecb30928b2f3cf1374fc6097cfaa9c92",
+      "ledger": 6386762,
+      "feeXlm": "33.49",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/2b865d9d4b34e5362b446331887c4a05ecb30928b2f3cf1374fc6097cfaa9c92"
+    },
+    {
+      "label": "Attack 3: copied ticket: buy 1 sealed tickets",
+      "hash": "544bf44b313fdd19246e5b194512d4554695a00334241b8bf0ad301639d9565d",
+      "ledger": 6386763,
+      "feeXlm": "16.74",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/544bf44b313fdd19246e5b194512d4554695a00334241b8bf0ad301639d9565d"
+    },
+    {
+      "label": "Full round: add an answer",
+      "hash": "f854e158399101328ae3be602b7a9ec2a372c1ff468a08d5c5c16c0e3c3ea2f5",
+      "ledger": 6386763,
+      "feeXlm": "24.26",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/f854e158399101328ae3be602b7a9ec2a372c1ff468a08d5c5c16c0e3c3ea2f5"
+    },
+    {
+      "label": "Attack 3: copied ticket: buy an exact copy of a sealed ticket",
+      "hash": "2e029132896c02056730e78439ce9b3ec0bf678a235dbeb946661bda5e77c3f9",
+      "ledger": 6386764,
+      "feeXlm": "16.74",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/2e029132896c02056730e78439ce9b3ec0bf678a235dbeb946661bda5e77c3f9"
+    },
+    {
+      "label": "Full round: buy 2 sealed tickets",
+      "hash": "d3960fabf97d1a50ba3589f379a8f11becbedb33b10477adb65bdd6c870e2429",
+      "ledger": 6386764,
+      "feeXlm": "33.49",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/d3960fabf97d1a50ba3589f379a8f11becbedb33b10477adb65bdd6c870e2429"
+    },
+    {
+      "label": "Refund: open the question",
+      "hash": "8df8c2657cd6a6456c402f2ba69c95da664445002d710bd68883d9eaf417a005",
+      "ledger": 6386764,
+      "feeXlm": "117.18",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/8df8c2657cd6a6456c402f2ba69c95da664445002d710bd68883d9eaf417a005"
+    },
+    {
+      "label": "Refund: buy 2 sealed tickets",
+      "hash": "695e872daf3455e72960a6097adfcb89987474bf8be82676623e1b10aadadbe5",
+      "ledger": 6386765,
+      "feeXlm": "33.29",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/695e872daf3455e72960a6097adfcb89987474bf8be82676623e1b10aadadbe5"
+    },
+    {
+      "label": "Attack 1: own answer: open the question",
+      "hash": "1d022ced0dbe0fb0263ea1e79b72027184ff010e5b1b0a188a21b847cfbc20ff",
+      "ledger": 6386763,
+      "feeXlm": "118.22",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/1d022ced0dbe0fb0263ea1e79b72027184ff010e5b1b0a188a21b847cfbc20ff"
+    },
+    {
+      "label": "Refund: buy 1 sealed tickets",
+      "hash": "970f42a16d12743382587d6a58dc779faf9731ae91bb142e247eb27a5325467b",
+      "ledger": 6386766,
+      "feeXlm": "16.65",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/970f42a16d12743382587d6a58dc779faf9731ae91bb142e247eb27a5325467b"
+    },
+    {
+      "label": "Attack 1: own answer: buy 2 sealed tickets",
+      "hash": "f34e4619b50e4d07c529d2131320adb3d9d903a0835aff44e2d9fad8b540f830",
+      "ledger": 6386766,
+      "feeXlm": "33.49",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/f34e4619b50e4d07c529d2131320adb3d9d903a0835aff44e2d9fad8b540f830"
+    },
+    {
+      "label": "Attack 2: fake accounts: a fake account buys 3 tickets",
+      "hash": "3c850786aff23be67a4cdd65544b8b6b54c92041afeef7ec3e24f2104e2c3740",
+      "ledger": 6386762,
+      "feeXlm": "50.23",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/3c850786aff23be67a4cdd65544b8b6b54c92041afeef7ec3e24f2104e2c3740"
+    },
+    {
+      "label": "Attack 1: own answer: the creator's second account buys 2 tickets",
+      "hash": "84fe0ca76e858855196c975259867d578943d711dbacdb1ddd806534a1d9a4b8",
+      "ledger": 6386767,
+      "feeXlm": "33.48",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/84fe0ca76e858855196c975259867d578943d711dbacdb1ddd806534a1d9a4b8"
+    },
+    {
+      "label": "Attack 2: fake accounts: a fake account buys 3 tickets",
+      "hash": "84b7565eac55ba3c9a856dfc7afe408fda9f41963c4826680cf6a0e79db4450d",
+      "ledger": 6386768,
+      "feeXlm": "50.23",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/84b7565eac55ba3c9a856dfc7afe408fda9f41963c4826680cf6a0e79db4450d"
+    },
+    {
+      "label": "Attack 2: fake accounts: pick",
+      "hash": "283a997de7dce52de45c9f4f28acfb4dfb3170cc29ff62ab7cc346a59f959259",
+      "ledger": 6386776,
+      "feeXlm": "1.45",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/283a997de7dce52de45c9f4f28acfb4dfb3170cc29ff62ab7cc346a59f959259"
+    },
+    {
+      "label": "Attack 2: fake accounts: open tickets",
+      "hash": "146b60eecee469638df581b15b7e040c804941275459d9d7aaeee03143d4e6f8",
+      "ledger": 6386777,
+      "feeXlm": "7.25",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/146b60eecee469638df581b15b7e040c804941275459d9d7aaeee03143d4e6f8"
+    },
+    {
+      "label": "Attack 1: own answer: pick",
+      "hash": "bb833f218416a7b28259edfa26ef3fb7a0d5439b997e9f2a3096347a75a1ef46",
+      "ledger": 6386778,
+      "feeXlm": "1.45",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/bb833f218416a7b28259edfa26ef3fb7a0d5439b997e9f2a3096347a75a1ef46"
+    },
+    {
+      "label": "Attack 3: copied ticket: pick",
+      "hash": "95487629c6f67341de3291fca1af50c7358e3a10489022b5c1a6d0a986b2555a",
+      "ledger": 6386778,
+      "feeXlm": "1.45",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/95487629c6f67341de3291fca1af50c7358e3a10489022b5c1a6d0a986b2555a"
+    },
+    {
+      "label": "Full round: pick",
+      "hash": "2f29eccb8617dd3272ee1124aaff089c0b976ec9b9fdf9f67824e9f6439d38b2",
+      "ledger": 6386778,
+      "feeXlm": "1.45",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/2f29eccb8617dd3272ee1124aaff089c0b976ec9b9fdf9f67824e9f6439d38b2"
+    },
+    {
+      "label": "Attack 2: fake accounts: pay 7 tickets",
+      "hash": "2e5ce5e85f1faa328c1140bc386c185bbb36cbcd4eb9e03c42086ad7b2ab5234",
+      "ledger": 6386778,
+      "feeXlm": "0.01",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/2e5ce5e85f1faa328c1140bc386c185bbb36cbcd4eb9e03c42086ad7b2ab5234"
+    },
+    {
+      "label": "Full round: open tickets",
+      "hash": "cbcee084a6a7e74df3347f745157789cde396b0ccd6dfb9925d452f9fff007bc",
+      "ledger": 6386779,
+      "feeXlm": "10.02",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/cbcee084a6a7e74df3347f745157789cde396b0ccd6dfb9925d452f9fff007bc"
+    },
+    {
+      "label": "Attack 3: copied ticket: open tickets",
+      "hash": "6f9f220574dbd27cf550d1bd27057e56b984e6808ddfa3f71ff110bb8be67c6c",
+      "ledger": 6386779,
+      "feeXlm": "3.30",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/6f9f220574dbd27cf550d1bd27057e56b984e6808ddfa3f71ff110bb8be67c6c"
+    },
+    {
+      "label": "Attack 1: own answer: open tickets",
+      "hash": "bbb9f6030111d8c627d36f68c1d4c53b768355c70b0667ff3bd2dbdcf3e23c69",
+      "ledger": 6386779,
+      "feeXlm": "6.86",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/bbb9f6030111d8c627d36f68c1d4c53b768355c70b0667ff3bd2dbdcf3e23c69"
+    },
+    {
+      "label": "Attack 2: fake accounts: settle",
+      "hash": "672b1d53ccb2938f2e48cad1a7a17dc5fc3326aa651afd2aa2a223e9ef811ee6",
+      "ledger": 6386779,
+      "feeXlm": "0.00",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/672b1d53ccb2938f2e48cad1a7a17dc5fc3326aa651afd2aa2a223e9ef811ee6"
+    },
+    {
+      "label": "Attack 3: copied ticket: pay 2 tickets",
+      "hash": "93680595ec2bb529b693eb7441aa2ce9cce1f27ca9ef93ab2ace07528e5754fb",
+      "ledger": 6386780,
+      "feeXlm": "0.00",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/93680595ec2bb529b693eb7441aa2ce9cce1f27ca9ef93ab2ace07528e5754fb"
+    },
+    {
+      "label": "Full round: pay 5 tickets",
+      "hash": "6ee333acd661745624f09d7f05d9b3696e46be628054b8d0d8f77bc6d26485ae",
+      "ledger": 6386780,
+      "feeXlm": "0.01",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/6ee333acd661745624f09d7f05d9b3696e46be628054b8d0d8f77bc6d26485ae"
+    },
+    {
+      "label": "Attack 1: own answer: pay 4 tickets",
+      "hash": "de7d219e4dc330008e4cbb22214f9e75136d3168ac1c6e7ad2e854cb7faad163",
+      "ledger": 6386780,
+      "feeXlm": "0.00",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/de7d219e4dc330008e4cbb22214f9e75136d3168ac1c6e7ad2e854cb7faad163"
+    },
+    {
+      "label": "Full round: settle",
+      "hash": "8bd2d076b3201f00542441527bcea5e9c97cc291817e3cfa3340775a54610fe0",
+      "ledger": 6386781,
+      "feeXlm": "0.00",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/8bd2d076b3201f00542441527bcea5e9c97cc291817e3cfa3340775a54610fe0"
+    },
+    {
+      "label": "Attack 1: own answer: settle",
+      "hash": "8b0b5bfa8405bb8cfe13307054d4fa1a0ed6f47f54916026249a31112cd75d0f",
+      "ledger": 6386781,
+      "feeXlm": "0.00",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/8b0b5bfa8405bb8cfe13307054d4fa1a0ed6f47f54916026249a31112cd75d0f"
+    },
+    {
+      "label": "Attack 3: copied ticket: settle",
+      "hash": "288d195ac8f5e0ec8a0607233133ec5676d3050a81bc8f7022c65b4701b556cf",
+      "ledger": 6386781,
+      "feeXlm": "0.00",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/288d195ac8f5e0ec8a0607233133ec5676d3050a81bc8f7022c65b4701b556cf"
+    },
+    {
+      "label": "Refund: cancel, because nobody picked",
+      "hash": "699e91486660cd59f814576510e161ab14a8472a02ac5ff7119b726ebe86ac64",
+      "ledger": 6386791,
+      "feeXlm": "0.00",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/699e91486660cd59f814576510e161ab14a8472a02ac5ff7119b726ebe86ac64"
+    },
+    {
+      "label": "Refund: pay 3 tickets",
+      "hash": "0aebc2a64577c12629318623c0883d2b132070a2053c037fc520cf8dc55a2994",
+      "ledger": 6386792,
+      "feeXlm": "0.01",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/0aebc2a64577c12629318623c0883d2b132070a2053c037fc520cf8dc55a2994"
+    },
+    {
+      "label": "Refund: settle",
+      "hash": "4b4c325f3e651fb83d469d22b7bbbc4e734bba6b768b8b84a0122c162d8f249c",
+      "ledger": 6386793,
+      "feeXlm": "0.00",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/4b4c325f3e651fb83d469d22b7bbbc4e734bba6b768b8b84a0122c162d8f249c"
+    }
+  ],
+  "finishedAt": "2026-12-22T16:41:24.191Z"
+}

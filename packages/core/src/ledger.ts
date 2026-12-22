@@ -113,7 +113,7 @@ export async function readStored(server: rpc.Server, contract: string, keys: xdr
   const found = await readEntries(server, wanted);
   return wanted.map((key) => {
     const value = found.get(plain(key));
-    return value && scValToNative(value);
+    return value && scValToNative(value) as unknown;
   });
 }
 
@@ -125,7 +125,7 @@ export async function readInstances(server: rpc.Server, contracts: string[]): Pr
     const value = found.get(plain(key));
     if (value?.type !== "scvContractInstance") return undefined;
     return Object.fromEntries((value.value.storage ?? []).map((entry) =>
-      [(scValToNative(entry.key) as string[])[0], scValToNative(entry.val)]));
+      [String((scValToNative(entry.key) as string[])[0]), scValToNative(entry.val) as unknown]));
   });
 }
 

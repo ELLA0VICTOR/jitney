@@ -3,7 +3,7 @@
  * and that account shares it with the others, so nobody waits for friendbot more than once.
  */
 import type { Signer } from "@market/core";
-import { Asset, Keypair, Operation, TransactionBuilder, xdr } from "@stellar/stellar-sdk";
+import { Asset, Keypair, Operation, TransactionBuilder, rpc, xdr } from "@stellar/stellar-sdk";
 import { FRIENDBOT_URL, PASSPHRASE, server } from "./config.ts";
 
 export type Say = (line: string) => void;
@@ -19,7 +19,7 @@ export async function xlmOf(addresses: string[]): Promise<bigint[]> {
     new xdr.LedgerKeyAccount({ accountId: Keypair.fromPublicKey(address).xdrPublicKey() })));
   const { entries } = await server.getLedgerEntries(...keys);
   const found = new Map(entries.map(({ key, val }) =>
-    [key.toXdr("base64"), val.type === "account" ? BigInt(val.value.balance) : 0n]));
+    [key.toXdr("base64"), val.type === "account" ? val.value.balance : 0n]));
   return keys.map((key) => found.get(key.toXdr("base64")) ?? 0n);
 }
 
@@ -33,7 +33,7 @@ export async function friendbot(address: string, say: Say): Promise<void> {
       const body = await response.json().catch(() => ({})) as { hash?: string };
       if (response.ok && body.hash) {
         const result = await server.pollTransaction(body.hash, { attempts: 25, sleepStrategy: () => 800 });
-        if (result.status === "SUCCESS") return server.sawLedger(result.ledger);
+        if (result.status === rpc.Api.GetTransactionStatus.SUCCESS) return server.sawLedger(result.ledger);
       }
     } catch { /* A dropped answer can still have worked, so the balance decides. */ }
     if ((await xlmOf([address]))[0]) return;
@@ -54,7 +54,7 @@ export async function send(source: Keypair | Signer, operations: xdr.Operation[]
   const { hash, status } = await server.sendTransaction(tx);
   if (status === "ERROR") throw new Error("Testnet didn't accept the transfer of test XLM. Try again.");
   const result = await server.pollTransaction(hash, { attempts: 60, sleepStrategy: () => 800 });
-  if (result.status !== "SUCCESS") throw new Error("Testnet didn't confirm the transfer of test XLM. Try again.");
+  if (result.status !== rpc.Api.GetTransactionStatus.SUCCESS) throw new Error("Testnet didn't confirm the transfer of test XLM. Try again.");
   server.sawLedger(result.ledger);
 }
 

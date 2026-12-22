@@ -5,10 +5,11 @@ use std::fmt::Write;
 
 use market::money::Sums;
 
-const FILE: &str = concat!(
-    env!("CARGO_MANIFEST_DIR"),
-    "/../../packages/core/test/vectors.json"
-);
+/// Asked for when the test runs, so that moving the folder does not leave an old path behind.
+fn file() -> String {
+    let here = std::env::var("CARGO_MANIFEST_DIR").expect("run the tests with cargo");
+    format!("{here}/../../packages/core/test/vectors.json")
+}
 
 fn row(sums: Sums) -> String {
     let [first, second, third] = sums.won;
@@ -98,10 +99,10 @@ fn the_shared_test_values_are_up_to_date() {
     let rows: std::vec::Vec<_> = samples().into_iter().map(row).collect();
     write!(text, "  {}\n]\n", rows.join(",\n  ")).unwrap();
     if std::env::var_os("EXPORT_VECTORS").is_some() {
-        std::fs::write(FILE, text).unwrap();
+        std::fs::write(file(), text).unwrap();
         return;
     }
-    let saved = std::fs::read_to_string(FILE).unwrap().replace('\r', "");
+    let saved = std::fs::read_to_string(file()).unwrap().replace('\r', "");
     assert_eq!(
         saved, text,
         "run EXPORT_VECTORS=1 cargo test --test vectors"

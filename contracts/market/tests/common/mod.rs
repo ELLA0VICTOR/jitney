@@ -67,7 +67,8 @@ pub fn wasm(name: &str) -> std::vec::Vec<u8> {
     let folder = std::env::var("WASM_DIR").unwrap_or_else(|_| {
         format!(
             "{}/../../target/wasm32v1-none/release",
-            env!("CARGO_MANIFEST_DIR")
+            // Read when the test runs, so that moving the folder does not leave an old path behind.
+            std::env::var("CARGO_MANIFEST_DIR").expect("run the tests with cargo")
         )
     });
     std::fs::read(format!("{folder}/{name}.wasm")).expect("run `stellar contract build` first")

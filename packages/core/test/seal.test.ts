@@ -3,7 +3,7 @@ import { Address, Keypair, StrKey } from "@stellar/stellar-sdk";
 import { describe, expect, it } from "vitest";
 import { NAME } from "../src/name.ts";
 import { roundKeyFromSignature, roundKeyMessage } from "../src/round-key.ts";
-import { publicKey, seal, toScalar, unseal } from "../src/seal.ts";
+import { publicKey, seal, secretFromBytes, secretToBytes, toScalar, unseal } from "../src/seal.ts";
 
 const secret = toScalar(randomBytes(48));
 const market = StrKey.encodeContract(randomBytes(32));
@@ -23,6 +23,10 @@ describe("a sealed ticket", () => {
     const ticket = seal(target, 3);
     expect(unseal(ticket, secret, { market, buyer: Keypair.random().publicKey() })).toBeNull();
     expect(unseal(ticket, secret, { market: StrKey.encodeContract(randomBytes(32)), buyer })).toBeNull();
+  });
+
+  it("opens for anyone once the pick has made the key public", () => {
+    expect(secretFromBytes(secretToBytes(secret))).toBe(secret);
   });
 
   it("looks different every time, even for the same answer", () => {

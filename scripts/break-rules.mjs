@@ -9,6 +9,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
+const WORKERS = 3;
 const TESTS = ["rounds", "refusals", "attacks", "grants"];
 
 const RULES = [
@@ -55,6 +56,16 @@ function run(command, args, options) {
   });
 }
 
+/** The tests that fail with the contracts in this folder. They are already built and only load other contract files. */
+async function failures(folder) {
+  const env = { ...process.env, WASM_DIR: join(folder, "target", "wasm32v1-none", "release") };
+  const results = await Promise.all(TESTS.map((test) =>
+    run("cargo", ["test", "--quiet", "--locked", "--package", "market", "--test", test], { cwd: root, env })));
+  const failed = results.flatMap(({ output }) => [...output.matchAll(/^test (\S+) ... FAILED|^---- (\S+) stdout/gm)].map((found) => found[1] ?? found[2]));
+  if (!failed.length && results.some(({ status }) => status !== 0)) throw new Error(results.map(({ output }) => output).join("\n"));
+  return failed;
+}
+
 async function breakRule({ name, file, from, to, also }, folder) {
   const path = join(folder, "contracts", "market", "src", file);
   const good = await readFile(path, "utf8");
@@ -67,30 +78,37 @@ async function breakRule({ name, file, from, to, also }, folder) {
   try {
     const built = await run("stellar", ["contract", "build", "--package", "market"], { cwd: folder });
     if (built.status !== 0) throw new Error(`${name}: the broken contract did not compile\n${built.output}`);
-    // The tests are the ones already built. They only load another contract file.
-    const env = { ...process.env, WASM_DIR: join(folder, "target", "wasm32v1-none", "release") };
-    const results = await Promise.all(TESTS.map((test) =>
-      run("cargo", ["test", "--quiet", "--locked", "--package", "market", "--test", test], { cwd: root, env })));
-    return results.flatMap(({ output }) => [...output.matchAll(/^test (\S+) ... FAILED|^---- (\S+) stdout/gm)].map((found) => found[1] ?? found[2]));
+    return await failures(folder);
   } finally {
     await writeFile(path, good);
   }
 }
 
-const folder = await mkdtemp(join(tmpdir(), "market-broken-"));
+const waiting = [...RULES];
 let unprotected = 0;
-try {
-  for (const part of ["Cargo.toml", "Cargo.lock", "contracts"]) await cp(join(root, part), join(folder, part), { recursive: true });
-  await run("cargo", ["test", "--locked", "--package", "market", "--no-run"], { cwd: root });
-  const whole = await run("stellar", ["contract", "build", "--locked"], { cwd: folder });
-  if (whole.status !== 0) throw new Error(whole.output);
-  for (const rule of RULES) {
-    const caught = [...new Set(await breakRule(rule, folder))];
-    if (!caught.length) unprotected += 1;
-    console.log(`${caught.length ? "CAUGHT" : "MISSED"}  ${rule.name}\n        ${caught.join(", ") || "no test failed"}`);
+
+/** Works through the list in its own copy, so that several rules can be broken at the same time. */
+async function worker() {
+  const folder = await mkdtemp(join(tmpdir(), "market-broken-"));
+  try {
+    for (const part of ["Cargo.toml", "Cargo.lock", "contracts"]) await cp(join(root, part), join(folder, part), { recursive: true });
+    const whole = await run("stellar", ["contract", "build", "--locked"], { cwd: folder });
+    if (whole.status !== 0) throw new Error(whole.output);
+    // Every test must pass before anything is broken, or a failure would prove nothing.
+    const early = await failures(folder);
+    if (early.length) throw new Error(`these tests fail before any rule is broken: ${early.join(", ")}`);
+    for (let rule = waiting.shift(); rule; rule = waiting.shift()) {
+      const caught = [...new Set(await breakRule(rule, folder))];
+      if (!caught.length) unprotected += 1;
+      console.log(`${caught.length ? "CAUGHT" : "MISSED"}  ${rule.name}\n        ${caught.join(", ") || "no test failed"}`);
+    }
+  } finally {
+    await rm(folder, { recursive: true, force: true });
   }
-} finally {
-  await rm(folder, { recursive: true, force: true });
 }
+
+const built = await run("cargo", ["test", "--locked", "--package", "market", "--no-run"], { cwd: root });
+if (built.status !== 0) throw new Error(built.output);
+await Promise.all(Array.from({ length: WORKERS }, worker));
 console.log(unprotected ? `${unprotected} rules are not protected` : `All ${RULES.length} broken rules were caught`);
 process.exitCode = unprotected ? 1 : 0;

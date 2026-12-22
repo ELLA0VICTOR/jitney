@@ -62,7 +62,7 @@ function useLoaded<T>(load: () => Promise<T>, start: T | undefined, every: numbe
     let stopped = false;
     const next = async () => {
       if (!document.hidden) await refresh();
-      if (!stopped) timer = window.setTimeout(next, every);
+      if (!stopped) timer = window.setTimeout(() => void next(), every);
     };
     void next();
     return () => { stopped = true; clearTimeout(timer); };

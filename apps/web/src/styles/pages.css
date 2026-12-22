@@ -60,7 +60,6 @@ a.see{border-top:1px solid var(--line)}
 .guide p{color:var(--ink2);font-size:15px;max-width:66ch}
 .guide code{display:block;margin-top:10px;font:400 13px/1.5 ui-monospace,Consolas,monospace;color:var(--ink3);overflow-wrap:anywhere}
 .guide .b{min-width:150px}
-.guide+.log{margin:0}
 .steps{overflow-x:auto;scrollbar-width:none}.steps li{flex:none;white-space:nowrap}
 .cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
 .cast>div{padding:26px 28px;border-right:1px solid var(--line);font-size:14.5px;color:var(--ink2)}.cast>div:last-child{border:0}
@@ -79,7 +78,8 @@ a.see{border-top:1px solid var(--line)}
   &:has(.dock.on){padding-bottom:66px}
   .sums,.cast{grid-template-columns:minmax(0,1fr)}
   .sums>div,.cast>div{padding:22px 18px;border-right:0;border-bottom:1px solid var(--line)}.sums>div:last-child,.cast>div:last-child{border-bottom:0}
-  .guide{grid-template-columns:44px minmax(0,1fr);gap:14px;position:sticky;top:0;z-index:12}
+  .guide{grid-template-columns:minmax(0,1fr);gap:14px;padding-block:18px;position:sticky;top:0;z-index:12}.guide .face{display:none}
+  .only li:not([aria-current]){display:none}
   .guide .b{grid-column:1/-1;width:100%}
   .trick>div{padding:26px 18px}.run{padding-inline:18px}
   .tl td+td,.tl th+th{padding-left:12px}

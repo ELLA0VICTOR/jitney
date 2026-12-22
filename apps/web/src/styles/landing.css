@@ -56,7 +56,7 @@ svg{display:block}
 .lines .rt{stroke:var(--y);opacity:.55;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 3.4s var(--io) .3s forwards}
 .lines .rt2{stroke:var(--y);opacity:.28}
 .lines circle{fill:var(--bg);stroke:var(--line2);stroke-width:1.2;vector-effect:non-scaling-stroke}
-.lines .rider{fill:var(--y);stroke:none}
+.lines .courier{fill:var(--y);stroke:none}
 .hero-in{position:relative;max-width:980px;padding:0 var(--pad)}
 .h1{font-family:var(--disp);font-weight:500;font-size:clamp(40px,6.2vw,86px);line-height:1.04;letter-spacing:-.045em;margin:0 0 30px}
 .ln{display:block;overflow:hidden;padding:.06em .2em .12em;margin:-.06em -.2em -.12em}

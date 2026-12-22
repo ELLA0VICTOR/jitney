@@ -21,13 +21,14 @@ function walletError(cause: unknown, refused: string): Error {
 }
 
 export async function connectWallet(): Promise<Wallet> {
-  const [{ StellarWalletsKit }, { defaultModules }] = await Promise.all([
+  const [{ StellarWalletsKit }, { Networks }, { defaultModules }] = await Promise.all([
     import("@creit.tech/stellar-wallets-kit/sdk"),
+    import("@creit.tech/stellar-wallets-kit/types"),
     import("@creit.tech/stellar-wallets-kit/modules/utils"),
   ]);
   StellarWalletsKit.init({
     modules: defaultModules(),
-    network: PASSPHRASE as never,
+    network: Networks.TESTNET,
     theme: {
       background: "#121210", "background-secondary": "#1B1A17", "foreground-strong": "#F2EFE6", foreground: "#F2EFE6",
       "foreground-secondary": "#B4B0A5", primary: "#F5C400", "primary-foreground": "#15130A", transparent: "transparent",
@@ -43,7 +44,7 @@ export async function connectWallet(): Promise<Wallet> {
     const network = await StellarWalletsKit.getNetwork().catch((cause: unknown) => {
       throw walletError(cause, "The app couldn't see which network it is on.");
     });
-    if (network.networkPassphrase !== PASSPHRASE) throw new Error(WRONG_NETWORK);
+    if (network.networkPassphrase !== (PASSPHRASE as string)) throw new Error(WRONG_NETWORK);
   };
   await requireTestnet().catch(async (error: unknown) => {
     await StellarWalletsKit.disconnect().catch(() => undefined);
@@ -60,9 +61,9 @@ export async function connectWallet(): Promise<Wallet> {
     },
     async sign(tx) {
       await requireTestnet();
-      const { signedTxXdr } = await StellarWalletsKit.signTransaction(tx.toXDR(), { address, networkPassphrase: PASSPHRASE })
+      const { signedTxXdr } = await StellarWalletsKit.signTransaction(tx.toXdr(), { address, networkPassphrase: PASSPHRASE })
         .catch((cause: unknown) => { throw walletError(cause, "It wasn't signed, so nothing was sent."); });
-      const signed = TransactionBuilder.fromXDR(signedTxXdr, PASSPHRASE);
+      const signed = TransactionBuilder.fromXdr(signedTxXdr, PASSPHRASE);
       const before = tx.hash();
       if (signed.hash().some((byte, at) => byte !== before[at])) {
         throw new Error("The wallet signed something else than the app asked for, so nothing was sent.");

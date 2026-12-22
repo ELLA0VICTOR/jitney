@@ -37,6 +37,11 @@ export function secretToBytes(secret: bigint): Uint8Array {
   return Fr.toBytes(secret);
 }
 
+/** Reads a key back, such as the one a pick makes public. */
+export function secretFromBytes(bytes: Uint8Array): bigint {
+  return Fr.fromBytes(bytes);
+}
+
 export function seal(target: SealTarget, answer: number): Seal {
   const secret = toScalar(randomBytes(48));
   const shared = Point.fromBytes(target.roundKey).multiply(secret);
