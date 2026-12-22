@@ -224,6 +224,7 @@ async function judge(device, viewport) {
 
 async function fundingFailure() {
   const { context, page } = await profile();
+  const start = Date.now();
   let blocked = 0;
   await page.route("https://friendbot.stellar.org/**", (request) => {
     blocked++;
@@ -235,11 +236,19 @@ async function fundingFailure() {
     await visible(page.getByRole("status").filter({ hasText: "Retrying wallet funding" }));
     await visible(page.getByRole("alert").filter({ hasText: "Select Retry" }));
     assert.ok(blocked > 7, `Expected actual automatic retries, saw ${blocked} requests`);
+    const failureAt = Date.now();
     await context.unroute("https://friendbot.stellar.org/**");
     await button(page, "Retry").click();
-    await page.waitForURL(/\/t\/\d+\?cap=12$/, { timeout: 180_000 });
+    try {
+      await page.waitForURL(/\/t\/\d+\?cap=12$/, { timeout: 120_000 });
+    } catch (error) {
+      const diagnostic = await page.locator("[role=alert], .note[role=status]").allTextContents();
+      throw new Error(`Retry did not open a trip. ${diagnostic.join(" ")}`, { cause: error });
+    }
     await visible(state(page, "join"));
-    console.log("FRIENDBOT", new Date().toISOString(), "PASS", blocked, "blocked requests, visible retries and recovery");
+    console.log("FRIENDBOT", new Date().toISOString(), "PASS", JSON.stringify({
+      blocked, failureSeconds: (failureAt - start) / 1000, recoverySeconds: (Date.now() - failureAt) / 1000,
+    }));
   } finally {
     await context.close();
   }

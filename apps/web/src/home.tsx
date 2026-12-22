@@ -62,11 +62,15 @@ export function Home() {
         notice(hash, label, status);
       };
       const operator = wallets.demoAddress("Operator");
-      const [organizer, , ...riders] = await Promise.all([
+      const funding = await Promise.allSettled([
         wallets.ensure("Organizer", fundingNotice),
         wallets.ensure("Operator", fundingNotice),
         ...replayRiders.map((name) => wallets.ensure(name, fundingNotice)),
       ]);
+      const [organizer, , ...riders] = funding.map((result) => {
+        if (result.status === "rejected") throw result.reason;
+        return result.value;
+      });
       setMessage("Opening your trip on Stellar Testnet…");
       const { timestamp: now } = await ledgerNow();
       if (!progress.current) {
