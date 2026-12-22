@@ -28,6 +28,7 @@
   <a href="https://jitney-opal.vercel.app/"><strong>Open the live demo</strong></a> ·
   <a href="#try-it-in-3-minutes">Judge walkthrough</a> ·
   <a href="#how-jitney-works">How it works</a> ·
+  <a href="#architecture">Architecture</a> ·
   <a href="#run-it-locally">Run it locally</a> ·
   <a href="#testnet-evidence">Testnet receipts</a>
 </p>
@@ -57,13 +58,57 @@ You can reload the trip or open its link in another tab in the same browser. You
 
 ## How Jitney works
 
-Jitney splits a fixed price between riders who each name the most they would pay. A Soroban contract holds the pledges, seats the biggest group that can afford the trip together, pays the driver, and lets riders claim their change. If a trip cannot go ahead, the riders get their full pledges back.
+Jitney is a Stellar Testnet prototype for groups that already have a fixed quote from a driver. A meetup group might have five people headed the same way and a shuttle that costs 60 JNY. The organizer can share a trip link before collecting money. Each rider chooses a maximum, and the contract holds those pledges until the group knows how much each seat costs.
+
+| Step | What happens |
+| --- | --- |
+| Create | The organizer enters the quote, seat count, driver address, and deadline. Riders open the same trip link. |
+| Pledge | A rider locks the most they would pay. The page shows the seats and price the current pledges can support. Riders can withdraw before joining locks. |
+| Settle | After the deadline, anyone can settle. The contract picks the largest group that can cover the quote within each rider's limit and pays the driver's Testnet address. |
+| Claim | Seated riders can claim the difference between their pledge and their share. Riders left on the waitlist get their full pledge back. If the trip fails to fund, every rider gets a full refund. |
+| Verify | **Receipts** shows the Testnet transactions for creation, pledges, withdrawals, settlement, and claims. |
+
+### The fifth rider
 
 | Pledges on a 60 JNY trip | Seats filled | Price each |
 | --- | ---: | ---: |
 | 20, 20, 20 | 3 | 20 JNY |
 | 20, 20, 20, 12 | 3 | 20 JNY |
 | 20, 20, 20, 12, 12 | 5 | 12 JNY |
+
+The first three riders each lock 20 JNY. The fifth pledge makes the 12 JNY split possible, so those first three riders can each claim 8 JNY after settlement. The driver receives exactly 60 JNY.
+
+<p align="center">
+  <img src="docs/screens/judge-fifth-rider.png" width="880" alt="Jitney on Stellar Testnet with all five seats filled at 12 JNY and 8 JNY projected back for the first three riders" />
+</p>
+
+### How the contract chooses seats
+
+The contract starts with the largest group the trip can seat. It divides the quote by that group size and rounds the required pledge up to the smallest token unit. If too few riders can cover that share, it tries the next smaller group. If more riders qualify than there are seats, earlier qualifying pledges take those seats.
+
+At settlement, the actual charges sum to the quote down to the base unit. Riders claim the difference individually. The refund always goes to the recorded rider, and a second claim on the same pledge is rejected.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    UI["React web app on Vercel"] --> Wallet["Browser demo wallet or Varial"]
+    UI -->|Read trips and receipts| RPC["Stellar Testnet RPC"]
+    Wallet -->|Sign transactions| UI
+    UI -->|Submit signed transactions| RPC
+    RPC --> Escrow["Jitney Soroban escrow"]
+    RPC --> Token["JNY token and faucet"]
+    Escrow -->|Lock, pay, and refund JNY| Token
+```
+
+| Layer | Responsibilities |
+| --- | --- |
+| React, TypeScript and Vite | Trip screens, wallet selection, price previews, and receipt links. Demo keys and created trip IDs stay in the browser. |
+| Stellar JS SDK and contract bindings | Read contract state, prepare transactions with Stellar RPC, and submit them after signing. The wallet signs for the selected rider or organizer. |
+| Rust and Soroban | Hold pledged funds, enforce deadlines, choose seats, pay the driver, and record each claim. The separate JNY contract supplies the public faucet. |
+| GitHub Actions and Vercel | Build and test the repo on GitHub. Vercel deploys the web app from pushes to `main`. |
+
+Vercel serves the web app. The contract on Stellar Testnet is the source of truth for pledges and settlements. The TypeScript preview mirrors the Rust selection rule so the UI can show the effect of a proposed pledge before the rider signs.
 
 ## Who it could help
 
@@ -95,7 +140,36 @@ Trip B: 0 seated, 0 JNY paid, 52 JNY refunded
 Trip C: 3 seated, 30 JNY paid, 12 JNY refunded
 ```
 
-The script prints its evidence file under `evidence/`. To open the app locally, run `npm run dev -w apps/web`. To check the JavaScript tests and production build, run `npm test`, `npm run typecheck`, and `npm run build`. [More build commands](AGENTS.md)
+The script checks settled balances and prints the path to its evidence file under `evidence/`. Open the app locally or inspect the public settled sample from the same checkout.
+
+```sh
+npm run dev -w apps/web
+npm run verify -- 27
+```
+
+The dev command prints the local URL. The verify command prints trip state, pledge amounts, and recent Testnet events as JSON.
+
+### Configuration
+
+The web app uses the public deployment data committed in the repo. For a custom Testnet deployment, put these optional public values in a root `.env` file. [Deployment data](deployments/testnet.json) · [Environment template](.env.example)
+
+| Variable | Purpose |
+| --- | --- |
+| `PUBLIC_RPC_URL` | Stellar Testnet RPC endpoint used by the web app. |
+| `PUBLIC_NETWORK_PASSPHRASE` | Expected network passphrase. The app checks that the value and RPC are both Stellar Testnet. |
+| `PUBLIC_JITNEY_CONTRACT_ID` | Jitney escrow contract ID. |
+| `PUBLIC_TOKEN_CONTRACT_ID` | JNY faucet and token contract ID. |
+
+### Checks and deployment
+
+```sh
+npm test
+npm run typecheck
+npm run build
+cargo test --locked
+```
+
+GitHub Actions also checks Rust formatting and Clippy, compiles the contracts to WebAssembly with Stellar CLI, installs the locked JavaScript dependencies, and builds the web app. Vercel builds the React app from `main`. Browser receipts and the command-line demo read the same committed Testnet deployment by default. [CI workflow](.github/workflows/ci.yml) · [Vercel configuration](apps/web/vercel.json) · [Build and deployment commands](AGENTS.md)
 
 ## Testnet evidence
 
@@ -188,7 +262,15 @@ Testnet simulation rejected the second Trip A claim with error 15. The operator 
 | `scripts`, `deployments`, and `evidence` | Demo commands, committed Testnet addresses, and public transaction records |
 | `.github/workflows/ci.yml` | GitHub Actions for the Rust and JavaScript checks and the web build |
 
-Vercel builds production from `main` in `ELLA0VICTOR/jitney`. The app defaults to the committed Testnet deployment. [CI workflow](.github/workflows/ci.yml) · [Vercel configuration](apps/web/vercel.json)
+## Documentation
+
+| Document | What to find |
+| --- | --- |
+| [Build spec](JITNEY-SPEC.md) | Hackathon rules, contract and web behavior, and acceptance checks. |
+| [Limits](docs/LIMITS.md) | Testnet scope, rounding, public keys and receipts, and storage lifetime. |
+| [Market evidence](docs/MARKET.md) | Dated sources and the first-user hypothesis. |
+| [Submission](docs/SUBMISSION.md) | DoraHacks copy, contract IDs, and five proof transactions. |
+| [Changelog](CHANGELOG.md) | Judge runs, fixes, and release verification. |
 
 ## License
 
