@@ -188,7 +188,7 @@ Testnet simulation rejected the second Trip A claim with error 15. The operator 
 | `scripts`, `deployments`, and `evidence` | Demo commands, committed Testnet addresses, and public transaction records |
 | `.github/workflows/ci.yml` | GitHub Actions for the Rust and JavaScript checks and the web build |
 
-Vercel builds production from `main` in `ELLA0VICTOR/jitney`. The app defaults to the committed Testnet deployment. [CI workflow](.github/workflows/ci.yml) · [Vercel configuration](vercel.json)
+Vercel builds production from `main` in `ELLA0VICTOR/jitney`. The app defaults to the committed Testnet deployment. [CI workflow](.github/workflows/ci.yml) · [Vercel configuration](apps/web/vercel.json)
 
 ## License
 
