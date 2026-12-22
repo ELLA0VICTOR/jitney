@@ -34,13 +34,17 @@ export async function openRound(world, creator, { closes, decide, answers, name,
   const nonce = randomBytes(32);
   const secret = roundKeyFromSignature(creator.signMessage(
     roundKeyMessage({ networkPassphrase: world.network, factory: world.desk.id, nonce })));
-  const now = await chainTime();
+  const behind = await chainTime() - Date.now() / 1_000;
   const terms = {
     ...texts, grant, nonce, key: Buffer.from(publicKey(secret)),
     answers: answers.map(({ title, why = "", payee }) => ({ title, why, payee })),
-    closes: closes.map((seconds) => BigInt(now + seconds)), decide_by: BigInt(now + decide),
   };
-  const id = await world.desk.send(creator, "open", { creator: creator.publicKey(), terms }, `${name}: open the question`, log);
+  // Questions opened at the same moment get in each other's way. The times count from the attempt that works.
+  const timed = () => {
+    const now = Math.floor(Date.now() / 1_000 + behind);
+    return Object.assign(terms, { closes: closes.map((seconds) => BigInt(now + seconds)), decide_by: BigInt(now + decide) });
+  };
+  const id = await world.desk.send(creator, "open", () => ({ creator: creator.publicKey(), terms: timed() }), `${name}: open the question`, log);
   return { name, id, creator, secret, terms, log, contract: caller(MarketClient, id) };
 }
 

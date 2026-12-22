@@ -19,7 +19,7 @@
 ## What depends on Testnet
 
 - **Speed.** A step usually takes 5 to 10 seconds. Opening, paying and settling are separate transactions, sent by whoever presses the button. If they stop halfway, anyone can press Continue.
-- **Price.** Storage on Testnet is expensive now. Opening a question with four answers costs about 130 free test XLM, one ticket about 17, and a question that runs for a month about 1,000. Actions above the ordinary limit of 429 XLM are sent as a fee-bump transaction, and a connected wallet is asked first.
+- **Price.** Storage on Testnet is expensive now. Opening a question with four answers costs about 130 free test XLM, one ticket about 17, and a question that runs for a month about 1,000. A whole practice round costs about 240, and friendbot gives 10,000. Actions above the ordinary limit of 429 XLM are sent as a fee-bump transaction, and a connected wallet is asked first.
 - **Memory.** Testnet forgets stored data after a while. A question stays until 7 days after its decision date. An account's test dollars stay for 7 days after they were last used. After that they come back when they are used again, but until then the app shows them as zero. We pay to keep our own contracts and sample questions until late January 2027.
 - **Receipts.** Testnet's servers list about a week of transactions. Older ones are on stellar.expert.
 - **Resets.** Testnet is wiped from time to time, and every question goes with it. `npm run deploy` and `npm run seed` put everything back.

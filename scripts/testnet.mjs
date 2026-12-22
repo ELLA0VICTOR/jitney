@@ -175,8 +175,9 @@ export function caller(Client, contractId) {
       const { result } = await simulate(null, operation(method, args), method);
       return plain(method, result.retval);
     },
+    /** `args` can be a function, which is asked again for every attempt. */
     async send(key, method, args, label, evidence) {
-      const { value } = await submit(key, operation(method, args), label, evidence);
+      const { value } = await submit(key, typeof args === "function" ? () => operation(method, args()) : operation(method, args), label, evidence);
       return plain(method, value);
     },
     async refused(address, method, args, label) {
