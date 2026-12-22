@@ -1,6 +1,40 @@
-# Jitney
+<p align="center">
+  <a href="https://jitney-opal.vercel.app/"><img src="docs/jitney.svg" width="88" height="88" alt="Jitney shuttle logo" /></a>
+</p>
 
-**[Open the live demo](https://jitney-opal.vercel.app/)**
+<h1 align="center">Jitney</h1>
+
+<p align="center">
+  <a href="https://stellar.org/"><img src="https://img.shields.io/badge/Stellar-Testnet-F5C400?style=for-the-badge&logo=stellar&logoColor=F5C400&labelColor=20232A" alt="Stellar Testnet" /></a>
+  <a href="https://developers.stellar.org/docs/build/smart-contracts"><img src="https://img.shields.io/badge/Soroban-SDK_30-F5C400?style=for-the-badge&logo=stellar&logoColor=F5C400&labelColor=20232A" alt="Soroban SDK 30" /></a>
+  <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/Rust-Contracts-DE5B32?style=for-the-badge&logo=rust&logoColor=DE5B32&labelColor=20232A" alt="Rust contracts" /></a>
+  <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-22.12%2B-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=5FA04E&labelColor=20232A" alt="Node.js 22.12 or later" /></a>
+</p>
+<p align="center">
+  <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=61DAFB&labelColor=20232A" alt="React 19" /></a>
+  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=3178C6&labelColor=20232A" alt="TypeScript 5.9" /></a>
+  <a href="https://vite.dev/"><img src="https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=646CFF&labelColor=20232A" alt="Vite 8" /></a>
+  <a href="https://jitney-opal.vercel.app/"><img src="https://img.shields.io/badge/Vercel-Live-000000?style=for-the-badge&logo=vercel&logoColor=white&labelColor=20232A" alt="Vercel live deployment" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-18764B?style=for-the-badge&labelColor=20232A" alt="MIT license" /></a>
+</p>
+
+<p align="center"><strong>Share the fare.</strong></p>
+<p align="center">
+  Share a shuttle quote without asking one rider to cover the whole bill.<br />
+  Pledge your maximum, see the price per seat, and claim your change on Stellar Testnet.
+</p>
+
+<p align="center">
+  <a href="https://jitney-opal.vercel.app/"><strong>Open the live demo</strong></a> ·
+  <a href="#try-it-in-3-minutes">Judge walkthrough</a> ·
+  <a href="#how-jitney-works">How it works</a> ·
+  <a href="#run-it-locally">Run it locally</a> ·
+  <a href="#testnet-evidence">Testnet receipts</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ELLA0VICTOR/jitney/actions/workflows/ci.yml"><img src="https://github.com/ELLA0VICTOR/jitney/actions/workflows/ci.yml/badge.svg?branch=main" alt="GitHub Actions CI" /></a>
+</p>
 
 ## Try it in 3 minutes
 
@@ -19,21 +53,7 @@ You can reload the trip or open its link in another tab in the same browser. You
 
 [Open sample trip](https://jitney-opal.vercel.app/t/26) · [Settled sample](https://jitney-opal.vercel.app/t/27) · [Shared unfunded example](https://jitney-opal.vercel.app/t/29)
 
-[Browser screenshots](docs/screens) · [Testnet evidence](#testnet-evidence) · [Run it locally](#run-it-locally) · [License](#license)
-
-<p>
-  <a href="https://stellar.org/"><img src="https://img.shields.io/badge/Stellar-Testnet-111111?style=for-the-badge&logo=stellar&logoColor=white" alt="Stellar Testnet" /></a>
-  <a href="https://developers.stellar.org/docs/build/smart-contracts"><img src="https://img.shields.io/badge/Soroban-SDK_30-F5C400?style=for-the-badge&logo=stellar&logoColor=black" alt="Soroban SDK 30" /></a>
-  <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/Rust-Contracts-000000?style=for-the-badge&logo=rust&logoColor=white" alt="Rust contracts" /></a>
-  <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React 19" /></a>
-  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-Strict-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="Strict TypeScript" /></a>
-  <a href="https://vite.dev/"><img src="https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 8" /></a>
-  <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-LTS-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js LTS" /></a>
-  <a href="https://jitney-opal.vercel.app/"><img src="https://img.shields.io/badge/Vercel-Production-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel production" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-18764B?style=for-the-badge" alt="MIT license" /></a>
-</p>
-
-[![GitHub Actions CI](https://github.com/ELLA0VICTOR/jitney/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ELLA0VICTOR/jitney/actions/workflows/ci.yml)
+[Browser screenshots](docs/screens)
 
 ## How Jitney works
 
@@ -168,7 +188,7 @@ Testnet simulation rejected the second Trip A claim with error 15. The operator 
 | `scripts`, `deployments`, and `evidence` | Demo commands, committed Testnet addresses, and public transaction records |
 | `.github/workflows/ci.yml` | GitHub Actions for the Rust and JavaScript checks and the web build |
 
-Vercel builds production from `main` in `ELLA0VICTOR/jitney`. The app defaults to the committed Testnet deployment. [CI workflow](.github/workflows/ci.yml) · [Vercel project](https://vercel.com/victor-ellas-projects/jitney)
+Vercel builds production from `main` in `ELLA0VICTOR/jitney`. The app defaults to the committed Testnet deployment. [CI workflow](.github/workflows/ci.yml) · [Vercel configuration](vercel.json)
 
 ## License
 
