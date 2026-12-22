@@ -80,6 +80,7 @@ function WalletMenu() {
   const [confirm, setConfirm] = useState(false);
   const [connecting, setConnecting] = useState(false);
   const [feedback, setFeedback] = useState("");
+  const [walletError, setWalletError] = useState("");
 
   useEffect(() => {
     if (!open) return;
@@ -118,11 +119,12 @@ function WalletMenu() {
 
   async function connect() {
     setConnecting(true);
+    setWalletError("");
     try {
       await wallets.connect();
       setOpen(false);
     } catch (error) {
-      setFeedback(displayError(error));
+      setWalletError(displayError(error));
     } finally {
       setConnecting(false);
       trigger.current?.focus();
@@ -143,7 +145,16 @@ function WalletMenu() {
         <Icon name="wallet" /><b>Connected wallet</b>
       </button>}
       <div className="menu-f">
-        <button type="button" className="mi" disabled={connecting} onClick={() => void connect()}><Icon name="wallet" />{connecting ? "Connecting…" : "Connect a real wallet"}</button>
+        {wallets.connected ? <button type="button" className="mi" onClick={() => {
+          setWalletError("");
+          void wallets.disconnect().then(() => {
+            setOpen(false);
+            setFeedback("Wallet disconnected from Jitney.");
+            trigger.current?.focus();
+          }).catch(() => setWalletError("Jitney cleared the connection. To remove site access, disconnect Jitney in your wallet."));
+        }}><Icon name="wallet" />Disconnect wallet</button>
+          : <button type="button" className="mi" disabled={connecting} onClick={() => void connect()}><Icon name="wallet" />{connecting ? "Connecting…" : "Connect a real wallet"}</button>}
+        {walletError && <ErrorLine error={walletError} />}
         {confirm ? <ResetWallets reset={() => {
           wallets.reset();
           setConfirm(false);

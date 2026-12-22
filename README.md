@@ -6,6 +6,8 @@
 
 **No signup, wallet extension, or setup.** Everything runs on Stellar Testnet. Demo JNY and Testnet XLM have **no real value**. JNY's public faucet gives each address 100 JNY once. Friendbot provides Testnet XLM for fees.
 
+Allow about three minutes for the fifth-rider replay and another minute for the full refund.
+
 1. On the [landing page](https://jitney-opal.vercel.app/), press **Replay the fifth rider**. You can also open [Trips](https://jitney-opal.vercel.app/app) and press **Try it** in **Try the fifth rider**. Jitney funds the demo wallets and adds four pledges while you watch the progress.
 2. Jitney opens **The fifth rider** as **Rider 5**. Press **Lock 12 JNY**. The price falls from 20 to 12 JNY and all five seats fill. Under **Riders**, the first three show **8 JNY back if settled now**.
 3. Press **Take my money back**, then **Lock 12 JNY** again. Watch **Settlement opens in**. When the countdown finishes, press **Settle the trip**.
@@ -144,9 +146,17 @@ Testnet simulation rejected the second Trip A claim with error 15. The operator 
 
 ## Optional wallet and demo limits
 
-- **Connect a real wallet** is optional. Browser demo wallets need no extension. To use Freighter, switch it to **Testnet** and have Testnet XLM for fees and demo JNY for pledges.
+- **Connect a real wallet** is optional. Freighter is now called **Varial**. The official extension loaded in a separate Chromium profile. Signing with Varial on Testnet is untested. [Official browser extension](https://chromewebstore.google.com/detail/freighter/bcacfldlkkdogcmkkibnjlakofdplcbk)
 - The driver is a Testnet account. Jitney shows the payment flow without delivering a ride.
 - Trip names and pledges are public. A rider must be able to cover the share rounded up to the smallest unit. Transfer tokens through **Lock** so the contract knows the refund address. The RPC has a limited receipt history. [Full limits](docs/LIMITS.md)
+
+### Optional Varial check in Edge
+
+1. In a separate Edge profile, open the [official Varial listing](https://chromewebstore.google.com/detail/freighter/bcacfldlkkdogcmkkibnjlakofdplcbk). Press **Get extension**, **Allow** if prompted, and **Add extension**. Create a throwaway wallet and keep its recovery phrase private.
+2. In Varial, choose **Settings → Network → Current Network → Test Net**, then choose **Fund with Friendbot** from the wallet home screen. Open [Trips](https://jitney-opal.vercel.app/app), choose **Connect a real wallet → Varial** from the top-right wallet menu, and press **Get test JNY**. Approve the Testnet request.
+3. Open the [sample trip](https://jitney-opal.vercel.app/t/26), or use **Start a trip** to create an open Testnet trip with time to test. Lock a small amount of JNY and approve, then press **Take my money back** and approve again. Compare the two Testnet receipts.
+4. Try locking a pledge again and decline the signature. Check that no new pledge appears. Choose **Disconnect wallet**, switch Varial to a different network, and try connecting. Jitney should ask you to switch to Stellar Testnet. Return Varial to **Test Net**. Keep the test on Stellar Testnet.
+5. Reconnect on Testnet and choose **Disconnect wallet**. Jitney should return to a demo wallet. In Varial, **Connected Apps** lets you remove Jitney's site permission.
 
 ## Project map
 

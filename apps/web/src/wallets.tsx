@@ -87,7 +87,18 @@ function demoSigner(key: Keypair): Signer {
   };
 }
 
-async function loadExternalSigner(): Promise<Signer> {
+type ExternalSigner = Signer & { disconnect: () => Promise<void> };
+
+function walletError(cause: unknown, fallback: string) {
+  const message = typeof cause === "object" && cause && "message" in cause ? String(cause.message) : String(cause);
+  if (/declin|reject|denied|cancel|clos(?:ed|ing)/i.test(message)) return new Error(fallback);
+  if (/lock|unavailable|not connected/i.test(message)) {
+    return new Error("Open and unlock your wallet, then reconnect on Stellar Testnet.");
+  }
+  return new Error(`${fallback} Open your wallet on Stellar Testnet and try again.`);
+}
+
+async function loadExternalSigner(): Promise<ExternalSigner> {
   const [{ StellarWalletsKit }, { defaultModules }] = await Promise.all([
     import("@creit.tech/stellar-wallets-kit/sdk"),
     import("@creit.tech/stellar-wallets-kit/modules/utils"),
@@ -115,10 +126,16 @@ async function loadExternalSigner(): Promise<Signer> {
       "font-family": "'IBM Plex Sans', sans-serif",
     },
   });
-  const { address } = await StellarWalletsKit.authModal();
+  const { address } = await StellarWalletsKit.authModal().catch((cause: unknown) => {
+    throw walletError(cause, "Wallet connection was not completed. Select Connect a real wallet to try again.");
+  });
   if (!StrKey.isValidEd25519PublicKey(address)) throw new Error("Connect a Stellar account address.");
+  let connected = true;
   const requireTestnet = async () => {
-    const network = await StellarWalletsKit.getNetwork();
+    if (!connected) throw new Error("Reconnect your Testnet wallet.");
+    const network = await StellarWalletsKit.getNetwork().catch((cause: unknown) => {
+      throw walletError(cause, "Jitney could not read your wallet network.");
+    });
     if (network.networkPassphrase !== passphrase) {
       throw new Error("Switch your wallet to Stellar Testnet, then reconnect.");
     }
@@ -126,11 +143,18 @@ async function loadExternalSigner(): Promise<Signer> {
   await requireTestnet();
   return {
     address,
+    async disconnect() {
+      connected = false;
+      await StellarWalletsKit.disconnect();
+    },
     async sign(tx) {
       await requireTestnet();
       const { signedTxXdr } = await StellarWalletsKit.signTransaction(tx.toXDR(), {
         address, networkPassphrase: passphrase,
+      }).catch((cause: unknown) => {
+        throw walletError(cause, "Signature not approved. Nothing was sent. Try again when you are ready.");
       });
+      if (!connected) throw new Error("Your wallet was disconnected. Reconnect on Testnet to try again.");
       const signed = TransactionBuilder.fromXDR(signedTxXdr, passphrase);
       if (!("source" in signed) || signed.source !== address) {
         throw new Error("Wallet returned a transaction for a different account.");
@@ -153,6 +177,7 @@ type WalletContextValue = {
   ensure: (name: DemoName, notice?: TransactionNotice) => Promise<Signer>;
   activeSigner: (notice?: TransactionNotice) => Promise<Signer>;
   connect: () => Promise<void>;
+  disconnect: () => Promise<void>;
   reset: () => void;
 };
 
@@ -161,7 +186,7 @@ const WalletContext = createContext<WalletContextValue | null>(null);
 export function WalletProvider({ children }: { children: ReactNode }) {
   const [keys, setKeys] = useState(loadKeys);
   const [active, setActive] = useState<Active>(loadActive);
-  const [external, setExternal] = useState<Signer>();
+  const [external, setExternal] = useState<ExternalSigner>();
   const funding = useRef(new Map<string, Promise<Signer>>());
   const demoAddress = (name: DemoName) => keys[name].publicKey();
 
@@ -204,6 +229,12 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     activeSigner: async (notice) => {
       if (active !== "Connected wallet") return ensure(active, notice);
       if (!external) throw new Error("Reconnect your Testnet wallet.");
+      await server.getAccount(external.address).catch((cause: unknown) => {
+        if (cause instanceof Error && /account not found/i.test(cause.message)) {
+          throw new Error("Fund this wallet with Testnet XLM using Friendbot, then try again.");
+        }
+        throw cause;
+      });
       return external;
     },
     connect: async () => {
@@ -211,10 +242,17 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       setExternal(signer);
       select("Connected wallet");
     },
+    disconnect: async () => {
+      if (!external) return;
+      setExternal(undefined);
+      if (active === "Connected wallet") select(loadActive());
+      await external.disconnect();
+    },
     reset: () => {
       const fresh = newKeys();
       persist(fresh);
       funding.current.clear();
+      void external?.disconnect().catch(() => {});
       setKeys(fresh);
       setExternal(undefined);
       select("Organizer");
