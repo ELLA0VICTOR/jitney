@@ -18,6 +18,7 @@ import { calm } from "../landing/motion.ts";
 import { Crowd, Face, Photo } from "../ui/bits.tsx";
 import { Icon } from "../ui/icons.tsx";
 import { AddDialog, PickDialog } from "./dialogs.tsx";
+import { Envelopes } from "./envelopes.tsx";
 import { crowdLine, factsOf, mineOn, mostPicks, titleOf, titlesOf, type Facts } from "./facts.ts";
 import { Panel, type Sealed } from "./panel.tsx";
 
@@ -75,8 +76,9 @@ function Answers({ facts, me, selected, onSelect }: { facts: Facts; me: string; 
   const canSelect = phase === "open" && !asked || phase === "choosing" && asked && canRead;
   const order = market.answers.map((_, answer) => answer).filter((answer) => !isHidden(market.id, answer) || picked.includes(answer));
   if (canRead) order.sort((a, b) => Number(picked.includes(b)) - Number(picked.includes(a)) || (counts[b] ?? 0) - (counts[a] ?? 0));
+  const most = Math.max(1, ...counts);
   return (
-    <div>
+    <div className="answers pad">
       {order.map((answer) => {
         const { title, why, by, payee, agreed } = market.answers[answer] as Market["answers"][number];
         const mine = mineOn(facts, answer);
@@ -90,7 +92,7 @@ function Answers({ facts, me, selected, onSelect }: { facts: Facts; me: string; 
         ].filter(Boolean).join(" · ");
         const hidden = isHidden(market.id, answer);
         return (
-          <div className={`ans pad ${isSelected ? "sel" : ""}`} key={answer}>
+          <div className={`ans ${isSelected ? "sel" : ""} ${canSelect ? "can" : ""} ${picked.includes(answer) ? "won" : ""}`} key={answer} style={{ "--share": canRead ? (counts[answer] ?? 0) / most : 0 }}>
             <div>
               <h3>{hidden ? titleOf(market, answer) : title}</h3>{why && !hidden && <p>{why}</p>}{notes && <em>{notes}</em>}
               {mayAgree && <Link className="tx" to={`/m/${market.id}/agree`}>This is you. Agree to be listed</Link>}
@@ -138,16 +140,16 @@ function Tickets({ facts, me }: { facts: Facts; me: string }) {
   );
 }
 
-export interface MarketViewProps { market: Market; put: (market: Market) => void; guided?: boolean }
+export interface MarketViewProps { market: Market; put: (market: Market) => void; guided?: boolean; first?: number | undefined }
 
-export function MarketView({ market, put, guided = false }: MarketViewProps) {
+export function MarketView({ market, put, guided = false, first }: MarketViewProps) {
   const { account, purse, isDemo, signMessage } = useAccounts();
   const { address } = account;
   const { id, round, state, texts } = market;
   const now = useNow();
   const job = useJob();
   const panel = useRef<HTMLDivElement>(null);
-  const [selected, setSelected] = useState<number>();
+  const [selected, setSelected] = useState(first);
   const [chosen, setChosen] = useState<number[]>([]);
   const [count, setCount] = useState(1);
   const [more, setMore] = useState(10);
@@ -218,7 +220,7 @@ export function MarketView({ market, put, guided = false }: MarketViewProps) {
   const [tone, line] = stateLine(facts);
   const live = phase === "open";
   const canAdd = live && now < Number(round.closes[1]);
-  const marked = asked ? chosen : selected === undefined ? [] : [selected];
+  const marked = asked ? chosen : selected === undefined || !live ? [] : [selected];
   const unpaid = facts.mine.filter((number) => !market.tickets[number]?.paid);
   return (
     <>
@@ -229,12 +231,13 @@ export function MarketView({ market, put, guided = false }: MarketViewProps) {
           <p className="by"><Face address={round.creator} size={28} /><Link to={`/creator/${round.creator}`}>{asked ? "Asked by you" : texts.creator_name || short(round.creator)}</Link></p>
         </div></div>
         <div className="facts pad">
-          <div><small>{state.cancelled || phase === "missed" ? "Prize, destroyed" : "Prize"}</small><b>{money(round.prize)}</b></div>
+          <div className="big"><small>{state.cancelled || phase === "missed" ? "Prize, destroyed" : "Prize"}</small><b>{money(round.prize)}</b></div>
           <div><small>Staked</small><b>{money(facts.staked)}</b></div>
           {live
             ? <><div><small>Tickets left</small><b>{facts.room}</b></div><div><small>Closes in</small><b>{longLeft(Number(round.closes[2]) - now)}</b></div></>
             : <><div><small>Tickets</small><b>{state.tickets}</b></div><div><small>One ticket</small><b>{money(round.ticket)}</b></div></>}
         </div>
+        <Envelopes facts={facts} />
         <Joined facts={facts} me={address} />
         <NewAccounts facts={facts} />
         {(texts.about || round.grant > 0n) && <div className="about pad"><p>{texts.about}{round.grant > 0n && ` The picked project is also paid ${money(round.grant)}, locked with the prize.`}</p></div>}

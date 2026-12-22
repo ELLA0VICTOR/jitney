@@ -1,89 +1,86 @@
-/* Screens the design didn't draw, in its style: thin lines, a lot of space, one yellow button. */
+/* Receipts, the practice round, the attacks, the rules and the lines that show each real step. */
 dialog.mk{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;overflow:hidden}
 dialog.mk::backdrop{background:none}
 .mk {
-main.col{min-height:calc(100vh - 124px)}
-footer.col{border-top:1px solid var(--line);margin-top:-1px;position:relative;background:var(--bg)}
-.amt output.big{font:600 20px/1 var(--num);color:var(--ink)}
+main.col{min-height:calc(100vh - 76px)}
+.amt output.big{font:600 26px/1 var(--num);color:var(--ink)}
 .small{font-size:14px}
-.menu .lone{min-height:46px;border-top:1px solid var(--line);border-radius:0;margin-top:6px}
+.menu .lone{min-height:48px}
 .menu a.tx{min-height:46px}
 .none p{margin-bottom:14px}
-.smp{font-size:13.5px;color:var(--ink3);margin-top:10px}
 a.tx{display:inline-block}
 .by a:hover{color:var(--y)}
-.see .ico{flex:none}
-a.see{border-top:1px solid var(--line)}
-.note{padding-block:18px;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--ink2)}
+.note{padding-block:16px 4px;font-size:15px;color:var(--ink2)}
 .note b{color:var(--stop);font-weight:600}
 .dlg .err{color:var(--stop)}
 
 /* each real step, as it happens */
-.log{margin-top:22px;border-top:1px solid var(--line)}
-.log li{display:grid;grid-template-columns:17px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.5;color:var(--ink2);overflow-wrap:anywhere}
+.log{margin-top:20px}
+.log li{display:grid;grid-template-columns:17px minmax(0,1fr);gap:12px;padding:8px 0;font-size:15px;line-height:1.5;color:var(--ink2);overflow-wrap:anywhere}
 .log .ico{margin-top:3px;color:var(--good);width:16px}
-.log i{width:9px;height:9px;margin:7px 4px;border:1.6px solid var(--ink3);border-radius:50%}
+.log i{width:10px;height:10px;margin:6px 3px;border:2px solid var(--ink3);border-radius:50%}
 .log [data-now=true]{color:var(--ink)}
 .log [data-now=true] i{border-color:var(--y);border-right-color:transparent;animation:turn 1s linear infinite}
-.log a,.lk{text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px;color:var(--ink3)}
+.log a,.lk{text-decoration:underline;text-decoration-color:var(--ink3);text-underline-offset:4px;color:var(--ink2)}
 .log a:hover,.lk:hover{color:var(--ink)}
 .log+.err,.fine+.err{margin-top:14px}
 
 /* reading pages */
-.read{padding-block:34px 44px;border-bottom:1px solid var(--line)}
-.read h2{margin-bottom:12px}
-.read p,.read li{max-width:68ch;color:var(--ink2);font-size:15.5px;line-height:1.65}
-.read p+p{margin-top:12px}
-.read li{padding:14px 0;border-top:1px solid var(--line)}
-.read li:last-child{border-bottom:1px solid var(--line)}
-.read li b{display:block;color:var(--ink);font-weight:600}
-.lead{padding-block:30px;border-bottom:1px solid var(--line);color:var(--ink2);font-size:15.5px;line-height:1.65}
-.lead p{max-width:68ch}.lead p+p{margin-top:12px}
-.lead .b{margin-top:22px}
+.read{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 48px;padding-block:28px 44px}
+.read h2{font-size:28px;line-height:1.15;letter-spacing:-.03em;text-wrap:balance}
+.read ul{display:grid;gap:26px}
+.read p,.read li{max-width:66ch;color:var(--ink2);font-size:16px;line-height:1.6}
+.read li b{display:block;color:var(--ink);font-weight:600;font-size:17px;letter-spacing:-.01em}
+.lead{padding-block:0 32px;color:var(--ink2);font-size:16.5px;line-height:1.6}
+.lead p{max-width:66ch}.lead p+p{margin-top:12px}
+.lead .b{margin-top:24px}
 
 /* receipts */
-.sums{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
-.sums>div{padding:26px 28px 10px;border-right:1px solid var(--line)}.sums>div:last-child{border:0}
-.tl{width:100%;border-collapse:collapse;font-size:14.5px;color:var(--ink2)}
-.tl th{font-weight:400;font-size:13.5px;color:var(--ink3);text-align:left}
-.tl th,.tl td{padding:13px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.sums{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 28px 12px}
+.sums>div{padding:26px 26px 14px;border-radius:var(--r);background:var(--bg2)}
+.tl{width:100%;border-collapse:collapse;font-size:15px;color:var(--ink2)}
+.tl th{font-weight:400;font-size:14px;color:var(--ink3);text-align:left}
+.tl th,.tl td{padding:12px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.tl tr:last-child td{border-bottom:0}
 .tl td+td,.tl th+th{padding-left:20px}
-.tl td:last-child,.tl th:last-child{text-align:right;white-space:nowrap}
+.tl td:last-child,.tl th:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .tl .pn{display:flex;align-items:center;gap:10px}
-.tl .win{color:var(--ink);font-weight:600}
-.tbl{padding-block:26px 34px;border-bottom:1px solid var(--line)}
-.tbl h2{margin-bottom:12px}
+.tl .win{color:var(--y);font-weight:600}
+.tbl{padding-block:34px 14px}
+.tbl h2{font-size:26px;margin-bottom:10px}
 
 /* the practice round */
-.guide{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:22px;align-items:center;padding-block:26px;border-bottom:1px solid var(--line);background:var(--bg2)}
-.guide h2{font-size:19px;margin-bottom:4px}
-.guide p{color:var(--ink2);font-size:15px;max-width:66ch}
+.guide{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:22px;align-items:center;margin:8px 28px 30px;padding:24px 28px;border-radius:18px;background:var(--bg3)}
+.guide .k{margin-bottom:2px}
+.guide h2{font-size:24px;line-height:1.2;margin-bottom:6px}
+.guide p{color:var(--ink2);font-size:15.5px;max-width:66ch}
 .guide code{display:block;margin-top:10px;font:400 13px/1.5 ui-monospace,Consolas,monospace;color:var(--ink3);overflow-wrap:anywhere}
 .guide .b{min-width:150px}
 .steps{overflow-x:auto;scrollbar-width:none}.steps li{flex:none;white-space:nowrap}
-.cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
-.cast>div{padding:26px 28px;border-right:1px solid var(--line);font-size:14.5px;color:var(--ink2)}.cast>div:last-child{border:0}
-.cast h2{margin:14px 0 4px}
-.run{padding:6px 28px 30px;border-bottom:1px solid var(--line)}
-.run .log{border-top:0}
-.trick{display:grid;grid-template-columns:minmax(0,1fr) 388px;border-bottom:1px solid var(--line)}
-.trick>div{padding:34px 28px}.trick>div+div{border-left:1px solid var(--line)}
-.trick p{color:var(--ink2);margin-top:8px;max-width:58ch}
-.trick .b{margin-top:20px}
-.trick .kv{margin:0 0 16px}
+.cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:12px 28px 0}
+.cast>div{padding:26px;border-radius:var(--r);background:var(--bg2);font-size:15px;color:var(--ink2)}
+.cast h2{color:var(--ink);margin:16px 0 4px}
+.run{padding:0 28px 26px}
+.run .log{margin-top:0}
+.trick{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:48px;margin:0 28px 16px;padding:32px;border-radius:18px;background:var(--bg2)}
+.trick h2{font-size:28px;line-height:1.15;letter-spacing:-.03em}
+.trick p{color:var(--ink2);margin-top:10px;max-width:56ch}
+.trick .b{margin-top:22px}
+.trick .kv{margin:0 0 14px}
 .trick .fine{margin-top:14px}
 
-@media(max-width:1040px){.trick{grid-template-columns:minmax(0,1fr)}.trick>div+div{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:1080px){.trick{grid-template-columns:minmax(0,1fr);gap:26px}}
+@media(max-width:820px){.read{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){
-  &:has(.dock.on){padding-bottom:66px}
-  .sums,.cast{grid-template-columns:minmax(0,1fr)}
-  .sums>div,.cast>div{padding:22px 18px;border-right:0;border-bottom:1px solid var(--line)}.sums>div:last-child,.cast>div:last-child{border-bottom:0}
-  .guide{grid-template-columns:minmax(0,1fr);gap:14px;padding-block:18px;position:sticky;top:0;z-index:12}.guide .face{display:none}
+  &:has(.dock.on) footer{padding-bottom:66px}
+  .sums,.cast{grid-template-columns:minmax(0,1fr);padding-inline:18px}
+  .sums>div,.cast>div{padding:20px}
+  .guide{grid-template-columns:minmax(0,1fr);gap:14px;margin:0 0 20px;padding:16px 18px;border-radius:0;position:sticky;top:0;z-index:12}.guide .face{display:none}
+  .guide h2{font-size:20px}
   .only li:not([aria-current]){display:none}
   .guide .b{grid-column:1/-1;width:100%}
-  .trick>div{padding:26px 18px}.run{padding-inline:18px}
+  .trick{margin-inline:18px;padding:22px 20px}.trick .b{width:100%}.run{padding-inline:18px}
   .tl td+td,.tl th+th{padding-left:12px}
-  .title{flex-wrap:wrap}
 }
 }
 @keyframes turn{to{transform:rotate(1turn)}}

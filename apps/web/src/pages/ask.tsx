@@ -177,7 +177,7 @@ export default function Ask() {
           {step === 3 && (job.busy || job.error) && <Steps job={job} />}
         </form>
       </div><aside><div className="side"><p className="k" style={{ marginBottom: 16 }}>How it will look in the list</p>
-        <div className="cell"><CellBody photo={fields.photo} question={fields.question || "Your question goes here"} prize={prize} right={`${plural(Number(room), "ticket")} left · ${left(fields.seconds)}`} crowd={<Crowd tickets={[]} me="" most={6} size={30} />} /></div>
+        <div className="cell"><CellBody photo={fields.photo} question={fields.question || "Your question goes here"} prize={prize} state={`${plural(Number(room), "ticket")} left`} time={`Closes in ${left(fields.seconds)}`} filled={0} crowd={<Crowd tickets={[]} me="" most={6} size={30} />} /></div>
       </div></aside></div>
       {checking && <KeyCheck fields={named} creator={account.address} onClose={() => setChecking(false)} />}
     </>

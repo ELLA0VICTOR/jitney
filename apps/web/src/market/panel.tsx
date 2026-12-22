@@ -251,10 +251,10 @@ function BackerPanel(props: PanelProps) {
           onChange={(event) => setCount(Math.max(1, Math.min(most, Number.parseInt(event.target.value, 10) || 1)))} /> {buying === 1 ? "ticket" : "tickets"} at {price}</label>
         <button onClick={() => setCount(Math.min(most, buying + 1))} aria-label="One ticket more"><Icon name="plus" /></button>
       </div>
-      <Kv rows={[
-        ["If it is picked", `you get up to ${money(mostFor(market, buying))}`],
-        ["If it is not", `${money(BigInt(buying) * (round.ticket / 2n))}, half back`],
-      ]} />
+      <div className="odds">
+        <div><small>If it is picked, up to</small><b>{money(mostFor(market, buying))}</b></div>
+        <div><small>If it is not, half back</small><b>{money(BigInt(buying) * (round.ticket / 2n))}</b></div>
+      </div>
       {poor
         ? <NoDollars purse={purse} need={round.ticket} onDollars={onDollars} busy={job.busy} />
         : <button className="b b-y b-w" onClick={onBack} disabled={job.busy || !purse}>{job.busy ? "Sealing on your device" : `Seal ${plural(buying, "ticket")} for ${money(cost)}`}</button>}

@@ -1,17 +1,16 @@
 /** The bar above and the columns below every market page. */
-import { NAME } from "@market/core";
+import { NAME, REPO } from "@market/core";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { Link, Outlet, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import "../styles/market.css";
 import "../styles/pages.css";
 import { AccountProvider, ROLES, useAccounts } from "../lib/accounts.tsx";
+import { DESK, TOKEN, accountLink } from "../lib/config.ts";
 import { money, short } from "../lib/format.ts";
 import { Face } from "./bits.tsx";
 import { ConnectDialog, HowDialog } from "./dialogs.tsx";
-import { Icon, Logo } from "./icons.tsx";
-
-const TABS = ["New", "Most backed", "Ending soon", "Places", "Business", "People", "Grants", "Finished"] as const;
-const tabLink = (tab: string) => (tab === "New" ? "/markets" : `/markets?show=${encodeURIComponent(tab)}`);
+import { Icon, Logo, Mark } from "./icons.tsx";
+import { tabLink } from "./tabs.ts";
 
 function AccountMenu({ onConnect }: { onConnect: () => void }) {
   const { account, accounts, choose, disconnect, purse } = useAccounts();
@@ -60,39 +59,36 @@ function Top({ onHow, onConnect }: { onHow: () => void; onConnect: () => void })
   const [search] = useSearchParams();
   const navigate = useNavigate();
   const list = pathname === "/markets";
-  const tab = search.get("show") ?? "New";
-  const tabs = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const current = tabs.current?.querySelector<HTMLElement>("[aria-current=true]");
-    if (current && tabs.current) tabs.current.scrollLeft = current.offsetLeft - tabs.current.offsetLeft - 60;
-  }, [list, tab]);
   const find = (text: string) => {
     const next = new URLSearchParams(list ? search : undefined);
     if (text) next.set("find", text); else next.delete("find");
     void navigate({ pathname: "/markets", search: next.toString() }, { replace: list });
   };
   return (
-    <header className="top"><div className="col">
-      <div className="t1 pad">
-        <Link className="logo" to="/" aria-label={`${NAME} home`}><Logo /></Link>
-        <label className="find"><Icon name="search" /><span className="sr">Search markets</span><input type="search" placeholder="Search markets" autoComplete="off" value={list ? search.get("find") ?? "" : ""} onChange={(event) => find(event.target.value)} /></label>
-        <div className="r">
-          <button className="howb" onClick={onHow}>How it works</button>
-          <Link to="/positions" aria-current={pathname === "/positions"}>Positions</Link>
-          <AccountMenu onConnect={onConnect} />
-        </div>
-      </div>
-      <nav className="t2 pad" aria-label="Markets" ref={tabs}>{TABS.map((name) => <Link key={name} to={tabLink(name)} aria-current={list && tab === name}>{name}</Link>)}</nav>
+    <header className="top"><div className={`col t1 pad ${list ? "list" : ""}`}>
+      <Link className="logo" to="/" aria-label={`${NAME} home`}><Logo /></Link>
+      <nav aria-label="Main">
+        <Link to="/markets" aria-current={list}>Markets</Link>
+        <Link to="/positions" aria-current={pathname === "/positions"}>Positions</Link>
+        <button className="howb" onClick={onHow}>How it works</button>
+      </nav>
+      <label className="find"><Icon name="search" /><span className="sr">Search markets</span><input type="search" placeholder="Search markets" autoComplete="off" value={list ? search.get("find") ?? "" : ""} onChange={(event) => find(event.target.value)} /></label>
+      <AccountMenu onConnect={onConnect} />
     </div></header>
   );
 }
 
+/** A yellow slab with a slanted edge, like the one behind the first words of the landing page. */
 const Foot = ({ onHow }: { onHow: () => void }) => (
-  <footer className="col"><div className="fg">
-    <div><Link className="logo" to="/"><Logo /></Link><p>Opportunity markets on Stellar Testnet. The money is test money and worth nothing.</p></div>
-    <div><h3>Markets</h3>{["New", "Ending soon", "Places", "Business", "Finished"].map((name) => <Link key={name} to={tabLink(name)}>{name}</Link>)}</div>
-    <div><h3>Learn</h3><button onClick={onHow}>How it works</button><Link to="/limits">Rules and limits</Link><Link to="/">About {NAME}</Link></div>
-    <div><h3>See it for yourself</h3><Link to="/try">Try it in a minute</Link><Link to="/cheat">Try to cheat</Link><Link to="/ask">Ask a question</Link><Link to="/positions">Your positions</Link></div>
+  <footer><div className="col pad">
+    <div className="fg">
+      <p className="say">Somebody out there knows. Ask them.</p>
+      <div><h2>Markets</h2>{["New", "Most backed", "Ending soon", "Finished"].map((name) => <Link key={name} to={tabLink(name)}>{name}</Link>)}<Link to="/ask">Ask a question</Link></div>
+      <div><h2>See it for yourself</h2><Link to="/try">Try it in a minute</Link><Link to="/cheat">Try to cheat</Link><Link to="/limits">Rules and limits</Link><button onClick={onHow}>How it works</button></div>
+      <div><h2>Check it</h2><a href={REPO} target="_blank" rel="noreferrer">Source code</a><a href={accountLink(DESK)} target="_blank" rel="noreferrer">The contract</a><a href={accountLink(TOKEN)} target="_blank" rel="noreferrer">The test dollar</a><Link to="/">About {NAME}</Link></div>
+    </div>
+    <p className="tiny">Runs on Stellar Testnet. The money is test money and worth nothing.</p>
+    <div className="wm" aria-hidden="true" style={{ "--letters": NAME.length }}><Mark /><span>{NAME}</span></div>
   </div></footer>
 );
 

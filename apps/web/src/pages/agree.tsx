@@ -29,11 +29,11 @@ function AgreeView({ market, put }: { market: Market; put: (market: Market) => v
         <p>{texts.creator_name} asks: {texts.question}</p>
         <p>The one who is picked is paid {money(round.grant)} in the same step. Nobody can be picked without saying yes first, with their own account. {open ? `You can say yes until ${when(round.closes[0])}.` : "The time to say yes has passed."}</p>
       </div>
-      {answers.map(({ title, why, payee, agreed }, answer) => {
+      <div className="answers pad">{answers.map(({ title, why, payee, agreed }, answer) => {
         const mine = payee === account.address;
         const other = accounts.find(({ address }) => address === payee);
         return (
-          <div className="ans pad" key={answer}>
+          <div className="ans" key={answer}>
             <div><h3>{title}</h3>{why && <p>{why}</p>}<p>{payee && short(payee)}</p>{agreed && <em>Agreed</em>}</div>
             <div className="ae">
               {payee && <Face address={payee} size={32} />}
@@ -43,7 +43,7 @@ function AgreeView({ market, put }: { market: Market; put: (market: Market) => v
             </div>
           </div>
         );
-      })}
+      })}</div>
       <div className="run"><Steps job={job} /></div>
     </>
   );

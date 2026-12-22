@@ -4,14 +4,31 @@ import { SAMPLES } from "../lib/config.ts";
 import { left, money, plural } from "../lib/format.ts";
 import { Crowd, Photo } from "../ui/bits.tsx";
 
-export function CellBody({ photo, question, prize, right, crowd, sample = false }: {
-  photo: string; question: string; prize: bigint; right: string; crowd: ReactNode; sample?: boolean;
+const PARTS = 28;
+
+/** How much of the prize's room is taken, in small parts. The words beside it say the same. */
+export function Meter({ filled }: { filled: number }) {
+  const on = filled > 0 ? Math.max(1, Math.floor(filled * PARTS)) : 0;
+  return <div className="meter" aria-hidden="true">{Array.from({ length: PARTS }, (_, part) => <i key={part} className={part < on ? "on" : ""} />)}</div>;
+}
+export function fillOf(market: Market): number {
+  const taken = market.tickets.length;
+  return taken ? taken / (taken + roomIn(market)) : 0;
+}
+
+export function CellBody({ photo, question, prize, state, time, filled, crowd, sample = false }: {
+  photo: string; question: string; prize: bigint; state: string; time: string; filled: number; crowd: ReactNode; sample?: boolean;
 }) {
   return (
     <>
-      <Photo name={photo} /><h2>{question}</h2>{crowd}
-      <div className="cf"><span><b>{money(prize)}</b> prize</span><span>{right}</span></div>
-      {sample && <p className="smp">Sample question, opened by us</p>}
+      <Photo name={photo} />
+      <div className="cb">
+        <h2>{question}</h2>
+        <div className="pz"><span><b>{money(prize)}</b> prize</span>{crowd}</div>
+        <Meter filled={filled} />
+        <div className="cf"><span>{state}</span><span>{time}</span></div>
+        {sample && <p className="smp">Sample question, opened by us</p>}
+      </div>
     </>
   );
 }
@@ -21,15 +38,19 @@ const WORDS = {
   missed: "Never picked", refunding: "Refunded", refunded: "Refunded",
 };
 
-/** What the list says about a market in a few words. */
-export function shortState(market: Market, now: number): string {
+/** What the list says about a market in a few words, and how long is left. */
+export function stateOf(market: Market, now: number): [string, string] {
   const phase = phaseOf(market, now);
-  if (phase !== "open") return WORDS[phase];
+  if (phase !== "open") return [WORDS[phase], ""];
   const room = roomIn(market);
-  return `${room ? `${plural(room, "ticket")} left` : "Full for now"} · ${left(Number(market.round.closes[2]) - now)}`;
+  return [room ? `${plural(room, "ticket")} left` : "Full for now", `Closes in ${left(Number(market.round.closes[2]) - now)}`];
 }
+export const shortState = (market: Market, now: number) => stateOf(market, now).filter(Boolean).join(" · ");
 
-export const CellFor = ({ market, me, now }: { market: Market; me: string; now: number }) => (
-  <CellBody photo={market.texts.photo} question={market.texts.question} prize={market.round.prize} right={shortState(market, now)}
-    crowd={<Crowd tickets={market.tickets} me={me} most={6} size={30} />} sample={SAMPLES.has(market.id)} />
-);
+export function CellFor({ market, me, now }: { market: Market; me: string; now: number }) {
+  const [state, time] = stateOf(market, now);
+  return (
+    <CellBody photo={market.texts.photo} question={market.texts.question} prize={market.round.prize} state={state} time={time} filled={fillOf(market)}
+      crowd={<Crowd tickets={market.tickets} me={me} most={3} size={26} />} sample={SAMPLES.has(market.id)} />
+  );
+}
