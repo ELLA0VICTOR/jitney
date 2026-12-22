@@ -119,7 +119,7 @@ function TripPage({ id, initialCap }: { id: bigint; initialCap?: string }) {
           <Hint className="note">{insight}</Hint>
         </section>
         <TripAction snapshot={snapshot} mine={mine} isUnfundedDemo={isUnfundedDemo} demoRefund={demoRefund} caps={caps} capStart={initialCap} phase={phase} events={history.events}
-          refresh={refresh} selectedCharge={mine ? charged.get(mine.order) ?? 0n : 0n} share={share} />
+          refresh={refresh} selectedCharge={mine ? charged.get(mine.order) ?? 0n : 0n} share={share} timestamp={timestamp} />
       </div>
       <div className="stack">
         <section className="card" aria-label="Trip details"><h3><Icon name="list" />Trip details</h3>

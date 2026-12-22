@@ -70,10 +70,10 @@ async function judge(device, viewport) {
     if (request.url().includes("friendbot.stellar.org")) friendbotEnd = Date.now();
   });
   const sample = setInterval(async () => {
-    const lines = await page.locator(".note[role=status],.act button,.app-layout .meta").allTextContents().catch(() => []);
+    const lines = await page.locator(".note[role=status],.act button,.act-status,.app-layout .meta").allTextContents().catch(() => []);
     const now = new Date().toISOString();
     for (const line of lines.map((item) => item.trim())) {
-      const plain = line.replace(/Closes in .*?, at /, "Closes in [countdown], at ");
+      const plain = line.replace(/(?:Closes|Settlement opens) in \S+/, (text) => text.slice(0, text.lastIndexOf(" ") + 1) + "[countdown]");
       if (plain && !progress.has(plain)) progress.set(plain, now);
     }
   }, 500);
@@ -102,7 +102,10 @@ async function judge(device, viewport) {
     await step("Find replay", async () => {
       await page.goto(url + "/", { waitUntil: "domcontentloaded" });
       assert.equal(await page.evaluate(() => window.jitneyAuditEmptyProfile), true);
-      await visible(page.locator(".hero").getByRole("link", { name: "Replay the fifth rider" }), 10_000);
+      const replayLink = page.locator(".hero").getByRole("link", { name: "Replay the fifth rider" });
+      await visible(replayLink, 10_000);
+      const bounds = await replayLink.boundingBox();
+      assert.ok(bounds && bounds.y >= 0 && bounds.y + bounds.height <= viewport.height, "Replay button is below the first viewport");
     });
     const started = Date.now();
     await step("Fund wallets and add four pledges", () => replay(page, click));
@@ -190,14 +193,18 @@ async function judge(device, viewport) {
         const id = tripId(page);
         assert.equal(String(id), String(config.seeded.unfunded));
         const before = await getTrip(id, "get_pledges");
+        const beneficiary = before.find((pledge) => pledge.active && !pledge.claimed && pledge.refund > 0n);
+        assert.ok(beneficiary);
+        const beforeBalance = await balance(beneficiary.rider);
         await click(button(page, "Return full pledge"));
         await visible(act(page).getByRole("heading", { name: /Returned .* JNY to the rider/ }));
         unfundedHash = await act(page).locator(".tx a.ext").getAttribute("href");
         const after = await getTrip(id, "get_pledges");
         const returned = after.filter((pledge, index) => pledge.claimed && !before[index].claimed);
         assert.equal(returned.length, 1);
+        assert.equal(returned[0].rider, beneficiary.rider);
         assert.equal(returned[0].refund, returned[0].cap);
-        assert.equal(await balance(returned[0].rider), testnet.jny(100));
+        assert.equal(await balance(beneficiary.rider) - beforeBalance, beneficiary.cap);
       });
     }
     const time = (Date.now() - total) / 1000;
@@ -258,7 +265,7 @@ try {
   if (modes.has("--friendbot")) await fundingFailure();
   else if (modes.has("--parallel")) await parallelReplay();
   else {
-    await judge("desktop", desktop);
+    if (!modes.has("--phone-only")) await judge("desktop", desktop);
     if (!modes.has("--desktop-only")) await judge("phone", phone);
   }
 } finally {

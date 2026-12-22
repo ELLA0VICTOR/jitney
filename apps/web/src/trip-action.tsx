@@ -8,7 +8,7 @@ import { Icon } from "./icon";
 import { unit } from "./landing-example";
 import { writeTrip, type TransactionNotice, type TripEvent, type TripSnapshot } from "./network";
 import { TxLink } from "./trip-events";
-import { AmountInput, ErrorLine, useAction } from "./ui";
+import { AmountInput, ErrorLine, TimeRemaining, useAction } from "./ui";
 import { useWallets } from "./wallets";
 
 export const alreadyClaimed = "Already claimed. The contract rejected the second claim and nothing moved.";
@@ -42,11 +42,11 @@ function Transaction({ hash, prefix = "Transaction" }: { hash?: string; prefix?:
   return hash ? <p className="tx">{prefix} <TxLink hash={hash} /></p> : null;
 }
 
-export function TripAction({ snapshot, mine, isUnfundedDemo, demoRefund, caps, capStart, phase, events, refresh, selectedCharge, share }: {
+export function TripAction({ snapshot, mine, isUnfundedDemo, demoRefund, caps, capStart, phase, events, refresh, selectedCharge, share, timestamp }: {
   snapshot: TripSnapshot; mine?: Pledge; caps: bigint[]; capStart?: string;
   isUnfundedDemo: boolean; demoRefund?: Pledge;
   phase: "open" | "closing" | "settled"; events?: TripEvent[]; refresh: () => Promise<void>; selectedCharge: bigint;
-  share: () => void;
+  share: () => void; timestamp: number;
 }) {
   const { trip, ledger, preview } = snapshot;
   const data = useAppData();
@@ -144,6 +144,9 @@ export function TripAction({ snapshot, mine, isUnfundedDemo, demoRefund, caps, c
         })}><Icon name="back" size={15} />{label("Take my money back", "Taking back...")}</Button>
         <Button small tone="g" onClick={share}><Icon name="copy" size={15} />Share the link</Button>
       </div>
+      <p className="fine act-status">{timestamp < closeAt
+        ? <>Settlement opens in <TimeRemaining deadline={trip.deadline} now={timestamp} />.</>
+        : "Waiting for Testnet to confirm the deadline…"}</p>
     </>;
   } else if (phase === "closing") {
     const canSettle = ledger.timestamp >= closeAt;
