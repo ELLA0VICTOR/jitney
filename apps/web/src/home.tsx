@@ -10,6 +10,7 @@ import { useWallets, type DemoName } from "./wallets";
 
 const replayRiders = ["Rider 1", "Rider 2", "Rider 3", "Rider 4", "Rider 5"] satisfies DemoName[];
 const replayCaps = [200_000_000n, 200_000_000n, 200_000_000n, 120_000_000n];
+const replayWindow = 120;
 const filters = ["All", "Open", "Finished"] as const;
 type Filter = typeof filters[number];
 
@@ -47,6 +48,7 @@ export function Home() {
   const navigate = useNavigate();
   const { search, key } = useLocation();
   const action = useAction();
+  const [message, setMessage] = useState("");
   const [filter, setFilter] = useState<Filter>("All");
   const progress = useRef<bigint>(undefined);
   const started = useRef("");
@@ -54,15 +56,23 @@ export function Home() {
 
   function replay() {
     void action.run(async (notice) => {
+      setMessage("Funding demo wallets with Testnet XLM for fees and demo JNY for pledges…");
+      const fundingNotice: typeof notice = (hash, label, status) => {
+        if (label.startsWith("The Testnet fee service")) setMessage(label);
+        notice(hash, label, status);
+      };
       const operator = wallets.demoAddress("Operator");
-      const [organizer, ...riders] = await Promise.all([
-        wallets.ensure("Organizer"), ...replayRiders.map((name) => wallets.ensure(name)),
+      const [organizer, , ...riders] = await Promise.all([
+        wallets.ensure("Organizer", fundingNotice),
+        wallets.ensure("Operator", fundingNotice),
+        ...replayRiders.map((name) => wallets.ensure(name, fundingNotice)),
       ]);
-      const [{ timestamp: now }] = await Promise.all([ledgerNow(), wallets.ensure("Operator")]);
+      setMessage("Opening your trip on Stellar Testnet…");
+      const { timestamp: now } = await ledgerNow();
       if (!progress.current) {
         progress.current = BigInt(await writeTrip(organizer, "create_trip", {
           organizer: organizer.address, operator, token: tokenId, quote: 600_000_000n, capacity: 5,
-          lock_time: BigInt(now + 180), deadline: BigInt(now + 240), title: "The fifth rider",
+          lock_time: BigInt(now + replayWindow), deadline: BigInt(now + replayWindow), title: "The fifth rider",
         }, "Creating trip", notice));
         data.remember(progress.current, "created");
       }
@@ -75,6 +85,7 @@ export function Home() {
       for (const [index, cap] of replayCaps.entries()) {
         const rider = riders[index];
         if (pledges.some((pledge) => pledge.active && pledge.rider === rider.address)) continue;
+        setMessage(`Adding demo pledge ${index + 1} of ${replayCaps.length}…`);
         await writeTrip(rider, "join", { trip_id, rider: rider.address, cap }, `Locking for Rider ${index + 1}`, notice);
       }
       progress.current = undefined;
@@ -102,6 +113,8 @@ export function Home() {
       <div><h1>Trips</h1><p className="meta">Join one, or start your own and share the link.</p></div>
       <div className="head-a"><Button to="/new"><Icon name="plus" />Start a trip</Button></div>
     </div>
+    {action.busy && <p className="note" role="status">{message}</p>}
+    {action.error && <ErrorLine error={action.error} retry={action.retry} />}
     <div className="stats">
       <Stat label="Your balance" icon="wallet" value={data.balance === undefined ? "–" : amount(data.balance)} jny />
       <Stat label="Locked in trips" icon="lock" value={stat(data.locked)} jny />
@@ -122,7 +135,6 @@ export function Home() {
       </article>}
       {cards.map((snapshot) => <TripCard key={snapshot.trip.id.toString()} snapshot={snapshot} />)}
     </div>
-    {action.error && <ErrorLine error={action.error} retry={action.retry} />}
     {data.loading ? <p className="meta" role="status">Reading trips from Testnet…</p>
       : !!data.unavailable && <ErrorLine error="Some trips could not be loaded from Testnet." retry={data.refresh} />}
     {!data.loading && filter === "Finished" && !cards.length && <p className="meta">No finished trips yet.</p>}

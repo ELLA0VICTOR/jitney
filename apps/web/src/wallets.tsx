@@ -8,6 +8,16 @@ export const demoNames = ["Organizer", "Rider 1", "Rider 2", "Rider 3", "Rider 4
 export type DemoName = typeof demoNames[number];
 type Active = DemoName | "Connected wallet";
 const storageKey = "jitney.demo.keys";
+const activeKey = "jitney.demo.active";
+
+function loadActive(): DemoName {
+  try {
+    const value = localStorage.getItem(activeKey);
+    return demoNames.find((name) => name === value) ?? "Organizer";
+  } catch {
+    return "Organizer";
+  }
+}
 
 function newKeys(): Record<DemoName, Keypair> {
   return Object.fromEntries(demoNames.map((name) => [name, Keypair.random()])) as Record<DemoName, Keypair>;
@@ -37,7 +47,7 @@ function persist(keys: Record<DemoName, Keypair>) {
   }
 }
 
-async function feeAccount(address: string) {
+async function feeAccount(address: string, notice?: TransactionNotice) {
   await checkNetwork();
   try {
     await server.getAccount(address);
@@ -47,21 +57,24 @@ async function feeAccount(address: string) {
   }
   const url = new URL("https://friendbot.stellar.org");
   url.searchParams.set("addr", address);
-  for (let attempt = 0; attempt < 5; attempt++) {
+  const attempts = 4;
+  for (let attempt = 0; attempt < attempts; attempt++) {
     let response: Response | undefined;
     try {
-      response = await fetch(url, { signal: AbortSignal.timeout(20_000) });
+      response = await fetch(url, { signal: AbortSignal.timeout(8_000) });
     } catch {
       // A timed-out response can still fund the account.
     }
     if (response?.ok) return;
     if (await server.getAccount(address).catch(() => null)) return;
     if (response && response.status !== 429 && response.status < 500) {
-      throw new Error("Friendbot could not fund this demo wallet.");
+      throw new Error("The Testnet fee service could not fund this demo wallet. Select Retry to try again.");
     }
+    if (attempt + 1 === attempts) break;
+    notice?.(null, "The Testnet fee service is busy. Retrying wallet funding…");
     await new Promise((resolve) => setTimeout(resolve, 1_000 * 2 ** attempt));
   }
-  throw new Error("Friendbot is busy. Try again in a moment.");
+  throw new Error("The Testnet fee service couldn't fund the demo wallets. Select Retry to try again.");
 }
 
 function demoSigner(key: Keypair): Signer {
@@ -147,10 +160,20 @@ const WalletContext = createContext<WalletContextValue | null>(null);
 
 export function WalletProvider({ children }: { children: ReactNode }) {
   const [keys, setKeys] = useState(loadKeys);
-  const [active, select] = useState<Active>("Organizer");
+  const [active, setActive] = useState<Active>(loadActive);
   const [external, setExternal] = useState<Signer>();
   const funding = useRef(new Map<string, Promise<Signer>>());
   const demoAddress = (name: DemoName) => keys[name].publicKey();
+
+  function select(name: Active) {
+    setActive(name);
+    if (name === "Connected wallet") return;
+    try {
+      localStorage.setItem(activeKey, name);
+    } catch {
+      // In private contexts without storage, keep the selection for this tab.
+    }
+  }
 
   function ensure(name: DemoName, notice?: TransactionNotice): Promise<Signer> {
     const signer = demoSigner(keys[name]);
@@ -158,7 +181,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     if (existing) return existing;
     const job = (async () => {
       notice?.(null, `Preparing ${name}`);
-      await feeAccount(signer.address);
+      await feeAccount(signer.address, notice);
       if (name !== "Operator" && await getTokenBalance(signer.address) === 0n) {
         await fundToken(signer, notice);
       }
