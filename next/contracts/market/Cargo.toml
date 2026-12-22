@@ -1,0 +1,18 @@
+[package]
+name = "market"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+soroban-sdk.workspace = true
+shared.workspace = true
+
+[dev-dependencies]
+demo_token = { path = "../demo_token" }
+desk = { path = "../desk" }
+soroban-sdk = { workspace = true, features = ["testutils"] }
