@@ -2,7 +2,7 @@
 import { Buffer } from "buffer";
 import { Client as ContractClient, Spec as ContractSpec } from "@stellar/stellar-sdk/contract";
 import type {
-  AssembledTransaction, ClientOptions as ContractClientOptions, MethodOptions, Option, Result, i128, u32, u64,
+  ClientOptions as ContractClientOptions, AssembledTransaction, MethodOptions, i128, u32,
 } from "@stellar/stellar-sdk/contract";
 
 if (typeof window !== "undefined") window.Buffer ??= Buffer;
