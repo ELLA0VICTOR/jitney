@@ -16,3 +16,4 @@ shared.workspace = true
 demo_token = { path = "../demo_token" }
 desk = { path = "../desk" }
 soroban-sdk = { workspace = true, features = ["testutils"] }
+ed25519-dalek = "=2.2.0"

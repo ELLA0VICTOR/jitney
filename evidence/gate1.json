@@ -1,6 +1,6 @@
 {
-  "startedAt": "2026-12-22T15:44:18.980Z",
-  "result": "FAIL",
+  "startedAt": "2026-12-22T15:46:54.499Z",
+  "result": "PASS",
   "transactions": [
     {
       "label": "friendbot funds one account",
@@ -57,109 +57,426 @@
       "explorer": "https://stellar.expert/explorer/testnet/tx/d4de8457365d206be2815b63de9b7cd8648d920da53d2e9d77c1395be8a99bda"
     },
     {
-      "label": "friendbot funds one account",
-      "hash": "629eb0d8de387a4c073ff8b2908316fbb2df128234bba69094e16891c9e5d2aa",
-      "ledger": 6386114,
-      "explorer": "https://stellar.expert/explorer/testnet/tx/629eb0d8de387a4c073ff8b2908316fbb2df128234bba69094e16891c9e5d2aa"
-    },
-    {
-      "label": "friendbot funds one account",
-      "hash": "6f115aedc00da1a9398114e0f743fa063d0a30ab47a780ce8dfa3c83757ec912",
-      "ledger": 6386117,
-      "explorer": "https://stellar.expert/explorer/testnet/tx/6f115aedc00da1a9398114e0f743fa063d0a30ab47a780ce8dfa3c83757ec912"
-    },
-    {
-      "label": "move 2 friendbot accounts into one",
-      "hash": "a6c0b5e39b2ecb4bce915d076a51772ab2e0f52a2f022691a7d41ccf86f4fc4a",
-      "ledger": 6386118,
-      "feeXlm": "0.00",
-      "explorer": "https://stellar.expert/explorer/testnet/tx/a6c0b5e39b2ecb4bce915d076a51772ab2e0f52a2f022691a7d41ccf86f4fc4a"
-    },
-    {
       "label": "create 14 accounts",
-      "hash": "a6700c4b8c3ac71584affb19f1662541b5123b6be8e39f9ffe97c899850d580a",
-      "ledger": 6386119,
+      "hash": "c4f219c9c5fbfcdd635f10d757293e70d618ae7afed1afb18193db3795ebb568",
+      "ledger": 6386145,
       "feeXlm": "0.00",
-      "explorer": "https://stellar.expert/explorer/testnet/tx/a6700c4b8c3ac71584affb19f1662541b5123b6be8e39f9ffe97c899850d580a"
+      "explorer": "https://stellar.expert/explorer/testnet/tx/c4f219c9c5fbfcdd635f10d757293e70d618ae7afed1afb18193db3795ebb568"
     },
     {
       "label": "faucet for account 1",
-      "hash": "26110538dd6b8f639fb15cfc005c0187013a652241faeb6c2e280e695b87c852",
-      "ledger": 6386120,
+      "hash": "1a76c3c58d2af85620eefd06b0cf07781bdac7b470e8e696888b4302727d02e8",
+      "ledger": 6386146,
       "feeXlm": "8.36",
-      "explorer": "https://stellar.expert/explorer/testnet/tx/26110538dd6b8f639fb15cfc005c0187013a652241faeb6c2e280e695b87c852",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/1a76c3c58d2af85620eefd06b0cf07781bdac7b470e8e696888b4302727d02e8",
       "simulatedXlm": "9.62"
     },
     {
       "label": "faucet for account 12",
-      "hash": "657022bcf58b767174497108d0b67f81eca7b07336de32524af06b395778ae19",
-      "ledger": 6386120,
+      "hash": "a9344af105f54e757f41ebca500c6173e7bae72b87a3bbc8d29d550cb6915e4a",
+      "ledger": 6386146,
       "feeXlm": "8.36",
-      "explorer": "https://stellar.expert/explorer/testnet/tx/657022bcf58b767174497108d0b67f81eca7b07336de32524af06b395778ae19",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/a9344af105f54e757f41ebca500c6173e7bae72b87a3bbc8d29d550cb6915e4a",
       "simulatedXlm": "9.62"
     },
     {
       "label": "faucet for account 14",
-      "hash": "8af85cc5a7a61a6cbe42e99c40fdcd445001d2348cc1485e14ac346f75b9417d",
-      "ledger": 6386120,
+      "hash": "66531c11e9076aee6cc8273567102f3d58e8df3eac1839367121cfc447bfd0e8",
+      "ledger": 6386146,
       "feeXlm": "8.36",
-      "explorer": "https://stellar.expert/explorer/testnet/tx/8af85cc5a7a61a6cbe42e99c40fdcd445001d2348cc1485e14ac346f75b9417d",
-      "simulatedXlm": "9.62"
-    },
-    {
-      "label": "faucet for account 7",
-      "hash": "e49966d890f825337fc1ac3ff5dd3b4282859a0613cf75f0c4caba770aae9023",
-      "ledger": 6386120,
-      "feeXlm": "8.36",
-      "explorer": "https://stellar.expert/explorer/testnet/tx/e49966d890f825337fc1ac3ff5dd3b4282859a0613cf75f0c4caba770aae9023",
-      "simulatedXlm": "9.62"
-    },
-    {
-      "label": "faucet for account 8",
-      "hash": "8170a4885934f44d66fbec23eefee594e59b040d48426926e58f5de2552fa0ef",
-      "ledger": 6386120,
-      "feeXlm": "8.36",
-      "explorer": "https://stellar.expert/explorer/testnet/tx/8170a4885934f44d66fbec23eefee594e59b040d48426926e58f5de2552fa0ef",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/66531c11e9076aee6cc8273567102f3d58e8df3eac1839367121cfc447bfd0e8",
       "simulatedXlm": "9.62"
     },
     {
       "label": "faucet for account 5",
-      "hash": "8efb287fb4de5ea10e117b29a9ccdf53a181d6afed0b6eb6e65f3cc57a776349",
-      "ledger": 6386120,
+      "hash": "59c87ecb3199e55c708e83f11b81fba6762b091cb520528e48ad36a56d8e7d4d",
+      "ledger": 6386146,
       "feeXlm": "8.36",
-      "explorer": "https://stellar.expert/explorer/testnet/tx/8efb287fb4de5ea10e117b29a9ccdf53a181d6afed0b6eb6e65f3cc57a776349",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/59c87ecb3199e55c708e83f11b81fba6762b091cb520528e48ad36a56d8e7d4d",
+      "simulatedXlm": "9.62"
+    },
+    {
+      "label": "faucet for account 4",
+      "hash": "c7066af1c0609f0bcc5cd050df76852b7e7ece520953691a822dea392d2e8de1",
+      "ledger": 6386146,
+      "feeXlm": "8.36",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/c7066af1c0609f0bcc5cd050df76852b7e7ece520953691a822dea392d2e8de1",
+      "simulatedXlm": "9.62"
+    },
+    {
+      "label": "faucet for account 7",
+      "hash": "3dd1b38cb012617eaaf293fb0efb8d0750bb3932e03beca02ac219acd5083090",
+      "ledger": 6386146,
+      "feeXlm": "8.36",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/3dd1b38cb012617eaaf293fb0efb8d0750bb3932e03beca02ac219acd5083090",
       "simulatedXlm": "9.62"
     },
     {
       "label": "faucet for account 11",
-      "hash": "a93dbcb285b8717ee3414b85278d0554ca36bb70a67b71ff870775b6df75d619",
-      "ledger": 6386120,
+      "hash": "2e83f04048db8723f06db4cc08c686a4808b2f5f0a3873b738a93995c4b4bc04",
+      "ledger": 6386146,
       "feeXlm": "8.36",
-      "explorer": "https://stellar.expert/explorer/testnet/tx/a93dbcb285b8717ee3414b85278d0554ca36bb70a67b71ff870775b6df75d619",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/2e83f04048db8723f06db4cc08c686a4808b2f5f0a3873b738a93995c4b4bc04",
       "simulatedXlm": "9.62"
     },
     {
-      "label": "faucet for account 3",
-      "hash": "3913fe66433ce1bedf249f099216eb94e3324eee8519f5904fbc65ab099cae00",
-      "ledger": 6386120,
+      "label": "faucet for account 10",
+      "hash": "1cd67c2a4b5c134cd828921ef14025b97887cc46451a5547199d3effe91fe849",
+      "ledger": 6386146,
       "feeXlm": "8.36",
-      "explorer": "https://stellar.expert/explorer/testnet/tx/3913fe66433ce1bedf249f099216eb94e3324eee8519f5904fbc65ab099cae00",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/1cd67c2a4b5c134cd828921ef14025b97887cc46451a5547199d3effe91fe849",
+      "simulatedXlm": "9.62"
+    },
+    {
+      "label": "faucet for account 8",
+      "hash": "5dd0d53d16170d8ebf8915dc4e7e9c834bfe0c0968c89aecc1aad7ca00ca0656",
+      "ledger": 6386146,
+      "feeXlm": "8.36",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/5dd0d53d16170d8ebf8915dc4e7e9c834bfe0c0968c89aecc1aad7ca00ca0656",
+      "simulatedXlm": "9.62"
+    },
+    {
+      "label": "faucet for account 6",
+      "hash": "eeeb4d9ba255f92eecf6a8326aa4531902003eeed931286bbbf85fc68d92ad7a",
+      "ledger": 6386146,
+      "feeXlm": "8.36",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/eeeb4d9ba255f92eecf6a8326aa4531902003eeed931286bbbf85fc68d92ad7a",
+      "simulatedXlm": "9.62"
+    },
+    {
+      "label": "faucet for account 2",
+      "hash": "f424f26e52f5d31d3c83021e700b365930428bf6f779795d80292fd18ba7ef1f",
+      "ledger": 6386146,
+      "feeXlm": "8.36",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/f424f26e52f5d31d3c83021e700b365930428bf6f779795d80292fd18ba7ef1f",
       "simulatedXlm": "9.62"
     },
     {
       "label": "faucet for account 13",
-      "hash": "33592dc3b19186b2d13eb22a85ad42bf4db7dccf6db6fcf1c36dc57fb5c1e43d",
-      "ledger": 6386120,
+      "hash": "63fb01cd11cb42beb04b7040f765676a8c0e6f018571bd376591fcfb14414409",
+      "ledger": 6386146,
       "feeXlm": "8.36",
-      "explorer": "https://stellar.expert/explorer/testnet/tx/33592dc3b19186b2d13eb22a85ad42bf4db7dccf6db6fcf1c36dc57fb5c1e43d",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/63fb01cd11cb42beb04b7040f765676a8c0e6f018571bd376591fcfb14414409",
       "simulatedXlm": "9.62"
     },
     {
-      "label": "move 14 friendbot accounts into one",
-      "hash": "b89b3cec18f7e43f3177f65b555fecd7509d99452d00fd08228577d35090303a",
-      "ledger": 6386125,
+      "label": "faucet for account 3",
+      "hash": "576c4197d238526b55d8949e631d65b9ed804f9b15abd9d5f855a50cad1fdccd",
+      "ledger": 6386148,
+      "feeXlm": "8.36",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/576c4197d238526b55d8949e631d65b9ed804f9b15abd9d5f855a50cad1fdccd",
+      "simulatedXlm": "9.62"
+    },
+    {
+      "label": "faucet for account 9",
+      "hash": "b50aaff6eb42df6c3a9fbde1a821750c82922efbee664b968731bbada1119dd9",
+      "ledger": 6386151,
+      "feeXlm": "8.36",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/b50aaff6eb42df6c3a9fbde1a821750c82922efbee664b968731bbada1119dd9",
+      "simulatedXlm": "9.62"
+    },
+    {
+      "label": "Round 1: open",
+      "hash": "1b701e4ab0f5f11be89db6fa8b1fce68d95afaf3edf14223d2872924686649d5",
+      "ledger": 6386157,
       "feeXlm": "0.00",
-      "explorer": "https://stellar.expert/explorer/testnet/tx/b89b3cec18f7e43f3177f65b555fecd7509d99452d00fd08228577d35090303a"
+      "explorer": "https://stellar.expert/explorer/testnet/tx/1b701e4ab0f5f11be89db6fa8b1fce68d95afaf3edf14223d2872924686649d5",
+      "status": "FAILED"
+    },
+    {
+      "label": "Round 2: open",
+      "hash": "0ed102216952952820f73c8bc8ebd08ad51fe8593ac20bc46bcb87a03db7f024",
+      "ledger": 6386157,
+      "feeXlm": "82.71",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/0ed102216952952820f73c8bc8ebd08ad51fe8593ac20bc46bcb87a03db7f024",
+      "simulatedXlm": "95.11"
+    },
+    {
+      "label": "Round 3: open",
+      "hash": "ded87d6efd6171a5d2f46843a6fcf230fa6b3d9fa8b61dea1057b9e32ad95d06",
+      "ledger": 6386157,
+      "feeXlm": "0.01",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/ded87d6efd6171a5d2f46843a6fcf230fa6b3d9fa8b61dea1057b9e32ad95d06",
+      "status": "FAILED"
+    },
+    {
+      "label": "Round 1: open",
+      "hash": "fb1176065bd8ae83431c554c28020102ea599ed58d8d152f4cbe2e13b0eeb311",
+      "ledger": 6386158,
+      "feeXlm": "155.85",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/fb1176065bd8ae83431c554c28020102ea599ed58d8d152f4cbe2e13b0eeb311",
+      "simulatedXlm": "179.23"
+    },
+    {
+      "label": "Round 2: 6 tickets",
+      "hash": "37a7d08bad4d7afec1bf8f71b0234856ca53fb0bb614a854c34bdb45f82cc3b2",
+      "ledger": 6386158,
+      "feeXlm": "89.77",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/37a7d08bad4d7afec1bf8f71b0234856ca53fb0bb614a854c34bdb45f82cc3b2",
+      "simulatedXlm": "103.24"
+    },
+    {
+      "label": "Round 3: open",
+      "hash": "2df6ac6c54fbb6ad4100e2c99e0abb534fa78048b5246b3d1c0f93250bb0fac3",
+      "ledger": 6386158,
+      "feeXlm": "0.01",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/2df6ac6c54fbb6ad4100e2c99e0abb534fa78048b5246b3d1c0f93250bb0fac3",
+      "status": "FAILED"
+    },
+    {
+      "label": "Round 3: open",
+      "hash": "728b4325137a200f43bf858a297266caebeb0708b794064a2566c5509bb21536",
+      "ledger": 6386159,
+      "feeXlm": "253.72",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/728b4325137a200f43bf858a297266caebeb0708b794064a2566c5509bb21536",
+      "simulatedXlm": "291.78"
+    },
+    {
+      "label": "Round 2: 4 tickets",
+      "hash": "853ba35fc95cb7c736e8d47a7d28b4a7f2c5ddb791159fccc2f746767fc5e621",
+      "ledger": 6386159,
+      "feeXlm": "59.85",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/853ba35fc95cb7c736e8d47a7d28b4a7f2c5ddb791159fccc2f746767fc5e621",
+      "simulatedXlm": "68.83"
+    },
+    {
+      "label": "Round 3: the creator's second account adds an answer",
+      "hash": "662bf8548dcf0df64d282e8740167f9759cc536f01573c23867cdd5b347b24dd",
+      "ledger": 6386160,
+      "feeXlm": "21.35",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/662bf8548dcf0df64d282e8740167f9759cc536f01573c23867cdd5b347b24dd",
+      "simulatedXlm": "24.55"
+    },
+    {
+      "label": "Round 1: a stranger adds an answer",
+      "hash": "6c3332cadaa916f2b064a12883523bda3d989fbad4d8e190beb5c7c1f5895c63",
+      "ledger": 6386160,
+      "feeXlm": "21.84",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/6c3332cadaa916f2b064a12883523bda3d989fbad4d8e190beb5c7c1f5895c63",
+      "simulatedXlm": "25.12"
+    },
+    {
+      "label": "Round 1: 20 tickets, one sealed in a browser",
+      "hash": "8885bce8d4a28eac831427eda009a52206b404199ae726e70480fdc7f8d4f574",
+      "ledger": 6386161,
+      "feeXlm": "299.90",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/8885bce8d4a28eac831427eda009a52206b404199ae726e70480fdc7f8d4f574",
+      "simulatedXlm": "344.88"
+    },
+    {
+      "label": "Round 3: the creator's second account buys 5 tickets",
+      "hash": "8bd66f40dfd12b9d4f234a0c29cf869e8f58c2ca228d84e8dd6648c1a97b99f1",
+      "ledger": 6386161,
+      "feeXlm": "74.90",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/8bd66f40dfd12b9d4f234a0c29cf869e8f58c2ca228d84e8dd6648c1a97b99f1",
+      "simulatedXlm": "86.14"
+    },
+    {
+      "label": "Round 1: a copied ticket is bought",
+      "hash": "c7a3fc304d65db520f8946a62bfbc2c359f001d6d4a4ffd5cbf22021af5a3887",
+      "ledger": 6386162,
+      "feeXlm": "15.00",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/c7a3fc304d65db520f8946a62bfbc2c359f001d6d4a4ffd5cbf22021af5a3887",
+      "simulatedXlm": "17.25"
+    },
+    {
+      "label": "Round 3: 3 honest tickets",
+      "hash": "5362db61a591c185a1524e19b40c888337901e5042e29e0eaa807b43f2ff31c6",
+      "ledger": 6386162,
+      "feeXlm": "44.94",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/5362db61a591c185a1524e19b40c888337901e5042e29e0eaa807b43f2ff31c6",
+      "simulatedXlm": "51.68"
+    },
+    {
+      "label": "Round 1: 20 tickets",
+      "hash": "55b433bf594fb961902e78fc2e73fd0fa845335bffed7e7e5be577758d2e3e39",
+      "ledger": 6386163,
+      "feeXlm": "299.89",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/55b433bf594fb961902e78fc2e73fd0fa845335bffed7e7e5be577758d2e3e39",
+      "simulatedXlm": "344.88"
+    },
+    {
+      "label": "Round 3: 3 honest tickets",
+      "hash": "61e6c3d8f79194a9edeb19c5395c86e434ca2b84a8cdd55822b0996fec451da4",
+      "ledger": 6386163,
+      "feeXlm": "44.94",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/61e6c3d8f79194a9edeb19c5395c86e434ca2b84a8cdd55822b0996fec451da4",
+      "simulatedXlm": "51.68"
+    },
+    {
+      "label": "Round 3: 3 honest tickets",
+      "hash": "8f7b0dd70600482beb29050ac3cc1f2ba9e23dbbf37fb342cf20aa950d0724a4",
+      "ledger": 6386164,
+      "feeXlm": "44.94",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/8f7b0dd70600482beb29050ac3cc1f2ba9e23dbbf37fb342cf20aa950d0724a4",
+      "simulatedXlm": "51.68"
+    },
+    {
+      "label": "Round 1: 20 tickets",
+      "hash": "1f8c8343c6b9c46fbd0dd4d6db445dfb51eee05ecdad390b90dd284ef7089a39",
+      "ledger": 6386164,
+      "feeXlm": "299.89",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/1f8c8343c6b9c46fbd0dd4d6db445dfb51eee05ecdad390b90dd284ef7089a39",
+      "simulatedXlm": "344.87"
+    },
+    {
+      "label": "Round 1: 20 more tickets",
+      "hash": "cc255a948a9e6c272b3c1bd7815f217832874a389c6513ecdfb5e76a540e79a8",
+      "ledger": 6386165,
+      "feeXlm": "299.89",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/cc255a948a9e6c272b3c1bd7815f217832874a389c6513ecdfb5e76a540e79a8",
+      "simulatedXlm": "344.87"
+    },
+    {
+      "label": "Round 1: 20 tickets in the second period",
+      "hash": "56982cf9b2f6aa038af742f9fbe22cba4c7894185c4e3d8512f22436ab92f2a6",
+      "ledger": 6386187,
+      "feeXlm": "303.42",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/56982cf9b2f6aa038af742f9fbe22cba4c7894185c4e3d8512f22436ab92f2a6",
+      "simulatedXlm": "348.94"
+    },
+    {
+      "label": "Round 3: the creator picks its own answer",
+      "hash": "19f7a8fcbb8c01ed7d6847e2888b19d424c90fd5cfff9d9a7213d80bad6c8dc7",
+      "ledger": 6386187,
+      "feeXlm": "1.31",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/19f7a8fcbb8c01ed7d6847e2888b19d424c90fd5cfff9d9a7213d80bad6c8dc7",
+      "simulatedXlm": "1.51"
+    },
+    {
+      "label": "Round 3: open",
+      "hash": "2468787cc85f253f7674a5885b0766cbca3fe67d378a0939cee68aeb892fd699",
+      "ledger": 6386188,
+      "feeXlm": "18.86",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/2468787cc85f253f7674a5885b0766cbca3fe67d378a0939cee68aeb892fd699",
+      "simulatedXlm": "21.69"
+    },
+    {
+      "label": "Round 3: pay 15 tickets",
+      "hash": "efa8206028e76382b177ffe7d8ce0227fe9c76614cb06b732190507fb9f74789",
+      "ledger": 6386189,
+      "feeXlm": "0.01",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/efa8206028e76382b177ffe7d8ce0227fe9c76614cb06b732190507fb9f74789",
+      "simulatedXlm": "0.01"
+    },
+    {
+      "label": "Round 2: cancel",
+      "hash": "76a08ae75073bf298b7728294d24f8cdb845bc21c4a0b592741556074b3d9356",
+      "ledger": 6386191,
+      "feeXlm": "0.00",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/76a08ae75073bf298b7728294d24f8cdb845bc21c4a0b592741556074b3d9356",
+      "simulatedXlm": "0.00"
+    },
+    {
+      "label": "Round 3: settle",
+      "hash": "ac944f8be80937a7fa79d3e29daa5753216a3cf3526e8b6795c6938496e83aff",
+      "ledger": 6386190,
+      "feeXlm": "0.00",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/ac944f8be80937a7fa79d3e29daa5753216a3cf3526e8b6795c6938496e83aff",
+      "simulatedXlm": "0.00"
+    },
+    {
+      "label": "Round 2: pay 10 tickets",
+      "hash": "5e428c5b53314e1f86c4bfabb6c00e2bb84573f600f0c251a7d2edfe94af82a4",
+      "ledger": 6386192,
+      "feeXlm": "0.01",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/5e428c5b53314e1f86c4bfabb6c00e2bb84573f600f0c251a7d2edfe94af82a4",
+      "simulatedXlm": "0.01"
+    },
+    {
+      "label": "Round 2: settle",
+      "hash": "43d5fe09f3afea6c4e7dc191f998714bcccd3be186f4d6d38b08d31dc43edcaf",
+      "ledger": 6386193,
+      "feeXlm": "0.00",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/43d5fe09f3afea6c4e7dc191f998714bcccd3be186f4d6d38b08d31dc43edcaf",
+      "simulatedXlm": "0.00"
+    },
+    {
+      "label": "Round 1: pick",
+      "hash": "c8c8f8f5da0490180fe4a9f37e181a51fe9a4ffe7a30cca48e2dfe8f3266b58f",
+      "ledger": 6386204,
+      "feeXlm": "1.31",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/c8c8f8f5da0490180fe4a9f37e181a51fe9a4ffe7a30cca48e2dfe8f3266b58f",
+      "simulatedXlm": "1.51"
+    },
+    {
+      "label": "Round 1: open 80 tickets at once",
+      "hash": "110c64e652c02b3f7d4ff666721343ea067bd228fcb864046fd7b392d7ea42db",
+      "ledger": 6386206,
+      "feeXlm": "35.14",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/110c64e652c02b3f7d4ff666721343ea067bd228fcb864046fd7b392d7ea42db",
+      "simulatedXlm": "40.41"
+    },
+    {
+      "label": "Round 1: open the rest",
+      "hash": "5d1ac61ec9436d7565c52453379f9772008291a5e818923e58f4d086ed690e41",
+      "ledger": 6386207,
+      "feeXlm": "2.64",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/5d1ac61ec9436d7565c52453379f9772008291a5e818923e58f4d086ed690e41",
+      "simulatedXlm": "3.03"
+    },
+    {
+      "label": "Round 1: pay 20 tickets",
+      "hash": "19be51173c4ef958f30466b8fece0184840c739ef00409a6faac61ef95172aed",
+      "ledger": 6386208,
+      "feeXlm": "0.01",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/19be51173c4ef958f30466b8fece0184840c739ef00409a6faac61ef95172aed",
+      "simulatedXlm": "0.01"
+    },
+    {
+      "label": "Round 1: pay 20 tickets",
+      "hash": "62195b0ed3becd49373e188b103b44b34dc6b2481927645fac3ee913fa528ef1",
+      "ledger": 6386209,
+      "feeXlm": "0.01",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/62195b0ed3becd49373e188b103b44b34dc6b2481927645fac3ee913fa528ef1",
+      "simulatedXlm": "0.01"
+    },
+    {
+      "label": "Round 1: pay 20 tickets",
+      "hash": "19280375dc17dbb81937ecb3e07012fe344c3c7991842c31bd74e41c3c2a070e",
+      "ledger": 6386210,
+      "feeXlm": "0.01",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/19280375dc17dbb81937ecb3e07012fe344c3c7991842c31bd74e41c3c2a070e",
+      "simulatedXlm": "0.01"
+    },
+    {
+      "label": "Round 1: pay 20 tickets",
+      "hash": "cb0bc2b7b5ee437b1b382b7ddad64f581b1caab3d88ffc57c2edce472a9dc9c5",
+      "ledger": 6386211,
+      "feeXlm": "0.01",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/cb0bc2b7b5ee437b1b382b7ddad64f581b1caab3d88ffc57c2edce472a9dc9c5",
+      "simulatedXlm": "0.01"
+    },
+    {
+      "label": "Round 1: pay 20 tickets",
+      "hash": "86e0621b3a01f9a6a6dfc909200026017407aeb67f9027e14893bf07f5c6deba",
+      "ledger": 6386212,
+      "feeXlm": "0.01",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/86e0621b3a01f9a6a6dfc909200026017407aeb67f9027e14893bf07f5c6deba",
+      "simulatedXlm": "0.01"
+    },
+    {
+      "label": "Round 1: pay 2 tickets",
+      "hash": "358c4fbf014331b3b8e5baac980425f732113763e6e6178bc0892d852a2614f1",
+      "ledger": 6386213,
+      "feeXlm": "0.00",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/358c4fbf014331b3b8e5baac980425f732113763e6e6178bc0892d852a2614f1",
+      "simulatedXlm": "0.00"
+    },
+    {
+      "label": "Round 1: settle",
+      "hash": "fa20dea57ee6d1fbc1de97b2cce9a0b4a2d5d3037b5397fdef2d004fb17972b1",
+      "ledger": 6386214,
+      "feeXlm": "0.00",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/fa20dea57ee6d1fbc1de97b2cce9a0b4a2d5d3037b5397fdef2d004fb17972b1",
+      "simulatedXlm": "0.00"
+    },
+    {
+      "label": "move 14 friendbot accounts into one",
+      "hash": "4a5e3b630009dc79a0f8d7dd59c3c7de9515fc710725b589459da0c0e8ed6087",
+      "ledger": 6386215,
+      "feeXlm": "0.00",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/4a5e3b630009dc79a0f8d7dd59c3c7de9515fc710725b589459da0c0e8ed6087"
     }
   ],
   "checks": [
@@ -167,6 +484,122 @@
       "name": "token, market code and factory deployed",
       "token": "CDUJHT5UIPEMS45Z653FKBVR65OUYJZKSSPKQL5HHU67SFC3OAOSDLJP",
       "factory": "CC2Q6LQ546XFJJH5RXGOIX54GHNFRXZKVFUY7AQEBE26LSA3SUJGAEQ3"
+    },
+    {
+      "name": "a question with 8 opening answers opened through the factory",
+      "market": "CD23OW636GPWJPNUGJAFAQORCBMCC52G6RFE74R4PNNGRRKWUQKO2XQG"
+    },
+    {
+      "name": "a ticket past the room left is refused",
+      "error": 11
+    },
+    {
+      "name": "a stranger added an answer",
+      "answer": 8
+    },
+    {
+      "name": "a real browser page sealed a ticket",
+      "browser": "Chromium 161.0.8219.4",
+      "milliseconds": 57
+    },
+    {
+      "name": "a repeated answer with other capitals, spaces and dots is refused",
+      "error": 9
+    },
+    {
+      "name": "a used round key is refused",
+      "error": 101
+    },
+    {
+      "name": "stored tickets show no answer before the pick, and the creator can read them",
+      "sealedTickets": 101
+    },
+    {
+      "name": "a creator who backs and picks its own answer loses at least as much as honest backers together",
+      "cheatLost": "225000000",
+      "honestLost": "225000000"
+    },
+    {
+      "name": "no pick: every ticket went back in full and the creator lost the prize",
+      "market": "CBILQ5WGQD7IXR7ZB7BT4HXA73O5DH4R22ZMSNLHCTF7H4RROMF4I6EJ"
+    },
+    {
+      "name": "a pick with the wrong key is refused",
+      "error": 8
+    },
+    {
+      "name": "a second pick is refused",
+      "error": 6
+    },
+    {
+      "name": "the contract opened 80 tickets in one real transaction",
+      "measured": [
+        {
+          "count": 10,
+          "instructions": 40858833,
+          "writeEntries": 16,
+          "writeBytes": 6228
+        },
+        {
+          "count": 25,
+          "instructions": 107730002,
+          "writeEntries": 34,
+          "writeBytes": 14192
+        },
+        {
+          "count": 50,
+          "instructions": 220088001,
+          "writeEntries": 59,
+          "writeBytes": 26992
+        },
+        {
+          "count": 60,
+          "instructions": 265431639,
+          "writeEntries": 69,
+          "writeBytes": 32112
+        },
+        {
+          "count": 70,
+          "instructions": 310952468,
+          "writeEntries": 79,
+          "writeBytes": 37232
+        },
+        {
+          "count": 80,
+          "instructions": 356657571,
+          "writeEntries": 89,
+          "writeBytes": 42352
+        },
+        {
+          "count": 90,
+          "instructions": 402521999,
+          "writeEntries": 99,
+          "writeBytes": 47472
+        },
+        {
+          "count": 100,
+          "refused": "measure: HostError: Error(Budget, ExceededLimit)"
+        }
+      ]
+    },
+    {
+      "name": "a copied ticket was bought and lost",
+      "original": "185000000",
+      "copy": "25000000"
+    },
+    {
+      "name": "every payout equals the formula and the market holds exactly zero",
+      "settlement": {
+        "extra": [
+          "135000000",
+          "135000000",
+          "71818181"
+        ],
+        "extras": "2700000000",
+        "halves": "2050000000",
+        "returned": "1250000000",
+        "destroyed": "4100000000"
+      }
     }
   ],
   "contracts": {
@@ -182,6 +615,57 @@
       "wasmHash": "be97c7c6e1476db40ea5ab431fc17de6209762c366e1e713cc07d7ff94f37e78"
     }
   },
-  "failure": "Account not found: GDJMTESK5Q3SQWWNNV7FKTZGRADH5SXIYJWG7HRIFCQ653N3VYUAMLOU",
-  "finishedAt": "2026-12-22T15:45:19.480Z"
+  "opening": {
+    "rows": [
+      {
+        "count": 10,
+        "instructions": 40858833,
+        "writeEntries": 16,
+        "writeBytes": 6228
+      },
+      {
+        "count": 25,
+        "instructions": 107730002,
+        "writeEntries": 34,
+        "writeBytes": 14192
+      },
+      {
+        "count": 50,
+        "instructions": 220088001,
+        "writeEntries": 59,
+        "writeBytes": 26992
+      },
+      {
+        "count": 60,
+        "instructions": 265431639,
+        "writeEntries": 69,
+        "writeBytes": 32112
+      },
+      {
+        "count": 70,
+        "instructions": 310952468,
+        "writeEntries": 79,
+        "writeBytes": 37232
+      },
+      {
+        "count": 80,
+        "instructions": 356657571,
+        "writeEntries": 89,
+        "writeBytes": 42352
+      },
+      {
+        "count": 90,
+        "instructions": 402521999,
+        "writeEntries": 99,
+        "writeBytes": 47472
+      },
+      {
+        "count": 100,
+        "refused": "measure: HostError: Error(Budget, ExceededLimit)"
+      }
+    ],
+    "largest": 80
+  },
+  "spentXlm": "10333.83",
+  "finishedAt": "2026-12-22T15:52:49.593Z"
 }

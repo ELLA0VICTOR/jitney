@@ -1185,6 +1185,7 @@ version = "0.1.0"
 dependencies = [
  "demo_token",
  "desk",
+ "ed25519-dalek",
  "shared",
  "soroban-sdk",
 ]

@@ -7,6 +7,10 @@ use demo_token::DemoTokenClient;
 use desk::DeskClient;
 use market::{Answer, Key, MarketClient, Round, Seal, State, Ticket};
 use shared::{Opening, Terms};
+
+use soroban_sdk::testutils::cost_estimate::{
+    InvocationResourceLimits, NetworkInvocationResourceLimits,
+};
 use soroban_sdk::{
     crypto::bls12_381::{Bls12381Fr, Bls12381G1Affine},
     testutils::{Address as _, EnvTestConfig, Ledger},
@@ -277,6 +281,15 @@ impl World {
 
     pub fn money_of(&self, people: &[Address]) -> i128 {
         people.iter().map(|who| self.money(who)).sum()
+    }
+
+    /// Holds every following call to the network's own limits, starting from an empty budget.
+    pub fn with_network_limits(&self) {
+        let cost = self.env.cost_estimate();
+        let limits = InvocationResourceLimits::mainnet();
+        cost.budget()
+            .reset_limits(limits.instructions as u64, limits.mem_bytes as u64);
+        cost.enforce_resource_limits(limits);
     }
 
     /// Reads the ledger the way the app does. The market has no view functions.
