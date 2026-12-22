@@ -27,7 +27,9 @@
 <a href="https://maven-on-stellar.vercel.app/try">Try it in a minute</a> · <a href="https://maven-on-stellar.vercel.app/cheat">Try to cheat</a> · <a href="https://maven-on-stellar.vercel.app/markets">Every market</a> · <a href="https://maven-on-stellar.vercel.app/limits">Rules and limits</a></p>
 <!-- /live -->
 
-<p align="center">Proof: <a href="https://stellar.expert/explorer/testnet/tx/110c64e652c02b3f7d4ff666721343ea067bd228fcb864046fd7b392d7ea42db">one transaction in which the contract opened 80 sealed tickets</a></p>
+<p align="center">Proof: <a href="https://stellar.expert/explorer/testnet/tx/110c64e652c02b3f7d4ff666721343ea067bd228fcb864046fd7b392d7ea42db">one transaction in which the contract opened 80 tickets</a></p>
+
+<p align="center"><a href="https://youtu.be/udjwaVbIirg"><img src="docs/two-views.png" width="800" alt="The same ticket seen twice. Your rival sees that GCE7...4WXD sealed a ticket, and scrambled bytes. You see that GCE7...4WXD backed Inside the night market." /></a><br /><a href="https://youtu.be/udjwaVbIirg">Watch the demo (1 min 51 s)</a></p>
 
 ## Contents
 
@@ -40,7 +42,7 @@ You need no wallet, no sign-up and no money. The app makes demo accounts in your
 <!-- steps -->
 1. **Play a round.** Open [Try it in a minute](https://maven-on-stellar.vercel.app/try) and follow the yellow button. You back an answer, look at it as a passer-by who sees only scrambled bytes, then become the creator and pick. The contract opens every ticket, pays everyone and ends on zero.
 2. **Try to cheat.** Open [Try to cheat](https://maven-on-stellar.vercel.app/cheat) and press **Run this attack** on any of the three: a creator who picks its own answer, fake accounts that push one answer, and a copied ticket. Each one loses money.
-3. **Look at the proof.** Open [the transaction](https://stellar.expert/explorer/testnet/tx/110c64e652c02b3f7d4ff666721343ea067bd228fcb864046fd7b392d7ea42db) that opened 80 sealed tickets at once.
+3. **Look at the proof.** Open [the transaction](https://stellar.expert/explorer/testnet/tx/110c64e652c02b3f7d4ff666721343ea067bd228fcb864046fd7b392d7ea42db) that opened 80 tickets at once.
 <!-- /steps -->
 
 Every line the app prints links to its transaction. A practice round and each attack take about two minutes, because the contract refuses a pick while backing is open.
@@ -52,7 +54,7 @@ Every line the app prints links to its transaction. A practice round and each at
 | Claim | Check it |
 |---|---|
 | Whole rounds run on Testnet, and every balance is right to the last unit | `npm run demo` plays five and exits with an error if one is off. Last run: [evidence/demo.json](evidence/demo.json) |
-| One transaction opens 80 sealed tickets | [The transaction](https://stellar.expert/explorer/testnet/tx/110c64e652c02b3f7d4ff666721343ea067bd228fcb864046fd7b392d7ea42db), with the 60 around it in [evidence/gate1.json](evidence/gate1.json) |
+| One transaction opens 80 tickets | [The transaction](https://stellar.expert/explorer/testnet/tx/110c64e652c02b3f7d4ff666721343ea067bd228fcb864046fd7b392d7ea42db), with the 60 around it in [evidence/gate1.json](evidence/gate1.json) |
 | Nothing in the app is mocked. There is no server and no database | The app reads the chain directly: [packages/core/src/ledger.ts](packages/core/src/ledger.ts) |
 | A finished question holds exactly zero | [The market of a finished sample](https://stellar.expert/explorer/testnet/contract/CBZRHLE456LV2MJX2OMW23H77UBEQLVPZDN5G7PAE5JPH5SQPVPYSLE4). `npm run demo` checks it for each of its rounds |
 

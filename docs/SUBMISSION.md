@@ -42,8 +42,8 @@ A judge needs no wallet. "Try it in a minute" plays a whole round on Testnet in 
 - Try it in a minute: https://maven-on-stellar.vercel.app/try
 - Try to cheat: https://maven-on-stellar.vercel.app/cheat
 - Source code: https://github.com/ELLA0VICTOR/maven
-- 80 sealed tickets opened in one transaction: https://stellar.expert/explorer/testnet/tx/110c64e652c02b3f7d4ff666721343ea067bd228fcb864046fd7b392d7ea42db
-- Demo video: not made yet
+- 80 tickets opened in one transaction: https://stellar.expert/explorer/testnet/tx/110c64e652c02b3f7d4ff666721343ea067bd228fcb864046fd7b392d7ea42db
+- Demo video: https://youtu.be/udjwaVbIirg
 
 ## Contract addresses, Stellar Testnet
 
