@@ -42,8 +42,9 @@ function Transaction({ hash, prefix = "Transaction" }: { hash?: string; prefix?:
   return hash ? <p className="tx">{prefix} <TxLink hash={hash} /></p> : null;
 }
 
-export function TripAction({ snapshot, mine, caps, capStart, phase, events, refresh, selectedCharge, share }: {
+export function TripAction({ snapshot, mine, isUnfundedDemo, demoRefund, caps, capStart, phase, events, refresh, selectedCharge, share }: {
   snapshot: TripSnapshot; mine?: Pledge; caps: bigint[]; capStart?: string;
+  isUnfundedDemo: boolean; demoRefund?: Pledge;
   phase: "open" | "closing" | "settled"; events?: TripEvent[]; refresh: () => Promise<void>; selectedCharge: bigint;
   share: () => void;
 }) {
@@ -54,6 +55,7 @@ export function TripAction({ snapshot, mine, caps, capStart, phase, events, refr
   const [capInput, setCapInput] = useState(() => capStart ?? amount(ceilShare(trip.quote, trip.capacity)));
   const [receipts, setReceipts] = useState<Partial<Record<Kind, { hash: string; rider: string }>>>({});
   const [at, setAt] = useState<{ kind: Kind; address: string }>();
+  const [demoClaimed, setDemoClaimed] = useState<bigint>();
   const lockAt = Number(trip.lock_time);
   const closeAt = Number(trip.deadline);
   const cap = parseJny(capInput);
@@ -85,11 +87,11 @@ export function TripAction({ snapshot, mine, caps, capStart, phase, events, refr
     return events?.slice().reverse().find((event) => event.name === kind && event.data.rider === wallets.address)?.hash;
   }
 
-  function claim() {
+  function claim(pledge: Pledge) {
     tx("claimed", async (notice) => {
-      if (!mine) return;
       const signer = await wallets.activeSigner(notice);
-      await writeTrip(signer, "claim", { trip_id: trip.id, rider: mine.rider }, "Claiming", notice);
+      await writeTrip(signer, "claim", { trip_id: trip.id, rider: pledge.rider }, "Claiming", notice);
+      if (pledge.rider !== wallets.address) setDemoClaimed(pledge.refund);
     });
   }
 
@@ -154,6 +156,17 @@ export function TripAction({ snapshot, mine, caps, capStart, phase, events, refr
         await writeTrip(signer, "close", { trip_id: trip.id }, "Settling", notice);
       })}>{label("Settle the trip", "Settling...")}</Button>
     </>;
+  } else if (isUnfundedDemo && !mine) {
+    content = <>
+      <h2>{demoClaimed === undefined ? "Full refunds" : `Returned ${jny(demoClaimed)} to the rider`}</h2>
+      {demoClaimed !== undefined && <Transaction hash={receipts.claimed?.hash} />}
+      {demoRefund ? <>
+        <p className="lead">The trip did not fill. You can return the full {jny(demoRefund.refund)} pledge to its original rider.</p>
+        <Button wide disabled={action.busy} onClick={() => claim(demoRefund)}>
+          {label("Return full pledge", "Returning pledge…")}
+        </Button>
+      </> : <p className="lead compact">All pledges have been returned. Open Receipts to see the transfers.</p>}
+    </>;
   } else if (!mine) {
     content = <><h2>{trip.seated ? "Settled" : "Not funded"}</h2><p className="lead compact">{wallets.active} didn't pledge on this trip.</p></>;
   } else if (!mine.refund) {
@@ -165,14 +178,14 @@ export function TripAction({ snapshot, mine, caps, capStart, phase, events, refr
         <h2>{jny(mine.refund)} is back in your wallet</h2><Transaction hash={hashFor("claimed")} />
       </div></div>
       <div className="row-a"><button className="link" type="button" disabled={action.busy}
-        onClick={() => void claim()}>{label("Try claiming again", "Checking...")}</button></div>
+        onClick={() => claim(mine)}>{label("Try claiming again", "Checking...")}</button></div>
     </>;
   } else {
     content = <>
       <h2>You get {jny(mine.refund)} back</h2>
       <p className="lead">{mine.seated ? `You locked ${jny(mine.cap)} and your seat cost ${jny(mine.charge)}.`
         : `Your full ${jny(mine.cap)} pledge comes back.`}</p>
-      <Button wide disabled={action.busy} onClick={() => void claim()}>{label(`Claim ${jny(mine.refund)}`, "Claiming...")}</Button>
+      <Button wide disabled={action.busy} onClick={() => claim(mine)}>{label(`Claim ${jny(mine.refund)}`, "Claiming...")}</Button>
     </>;
   }
 

@@ -3,6 +3,7 @@ import type { Pledge } from "@jitney/bindings/jitney";
 import { useMemo, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { Button, Hint, Identicon, Toast, amount, useCopy } from "./components";
+import { exampleUnfunded } from "./demo-trips";
 import { clockTime, jny, short } from "./format";
 import { Icon } from "./icon";
 import { getPledgePage, type TripSnapshot } from "./network";
@@ -57,8 +58,12 @@ function TripPage({ id, initialCap }: { id: bigint; initialCap?: string }) {
   const locked = settled ? active.reduce((sum, pledge) => sum + (pledge.claimed ? 0n : pledge.refund), 0n) : total;
   const waiting = active.length - seated.length;
   const mine = active.find((pledge) => pledge.rider === wallets.address);
+  const isUnfundedDemo = settled && !trip.seated && trip.id.toString() === exampleUnfunded;
+  const demoRefund = isUnfundedDemo && !mine
+    ? active.find((pledge) => !pledge.claimed && pledge.refund > 0n)
+    : undefined;
   const closeAt = Number(trip.deadline);
-  const actionAvailable = !settled || (!!mine && mine.refund > 0n && !mine.claimed);
+  const actionAvailable = !settled || !!demoRefund || (!!mine && mine.refund > 0n && !mine.claimed);
   const share = () => void copy(new URL(`/t/${id}`, location.origin).href, "Trip link copied");
   const names = new Map<string, string>(demoNames.map((name) => [wallets.demoAddress(name), name]));
   for (const pledge of rows) {
@@ -113,7 +118,7 @@ function TripPage({ id, initialCap }: { id: bigint; initialCap?: string }) {
           </div>
           <Hint className="note">{insight}</Hint>
         </section>
-        <TripAction snapshot={snapshot} mine={mine} caps={caps} capStart={initialCap} phase={phase} events={history.events}
+        <TripAction snapshot={snapshot} mine={mine} isUnfundedDemo={isUnfundedDemo} demoRefund={demoRefund} caps={caps} capStart={initialCap} phase={phase} events={history.events}
           refresh={refresh} selectedCharge={mine ? charged.get(mine.order) ?? 0n : 0n} share={share} />
       </div>
       <div className="stack">
@@ -138,7 +143,9 @@ function TripPage({ id, initialCap }: { id: bigint; initialCap?: string }) {
             return <div className="rl" key={pledge.order}>
               <Identicon seed={pledge.rider} /><div className="who"><span title={pledge.rider}>{nameOf(pledge.rider)}</span>
                 {pledge.rider === wallets.address && <span className="you">you</span>}<small>max {amount(pledge.cap)}</small></div>
-              <div className="r"><b className={pledge.claimed ? "g" : undefined}>{money}</b>{status}</div>
+              <div className="r"><b className={pledge.claimed ? "g" : undefined}>{money}</b>{status}
+                {!settled && charge > 0n && pledge.cap > charge && <><br /><span className="g">{jny(pledge.cap - charge)} back if settled now</span></>}
+              </div>
             </div>;
           })}
           {!rows.length && <p className="meta">Nobody has pledged yet.</p>}
