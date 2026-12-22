@@ -48,16 +48,18 @@ export async function openMarket(tools: Tools, creator: string, sign: SignMessag
   const key = await newRoundKey(nonce, sign, () => tools.say("First signature done. Now the second one, to compare."));
   tools.say("Both signatures give the same key, so it can always be recovered.");
   await clockReady();
-  const now = Math.floor(chainNow());
-  const { value } = await tools.call("Locking the prize and opening the question", openCall({
-    creator,
-    terms: {
-      question: draft.question, about: draft.about, creator_name: draft.creatorName, kind: draft.kind, photo: draft.photo,
-      key: publicKey(key), nonce, prize: draft.prize, ticket: draft.ticket, grant: draft.grant,
-      answers: draft.answers.map(({ title, why, payee }) => ({ title, why, payee })),
-      closes: draft.closes.map((seconds) => BigInt(now + seconds)), decide_by: BigInt(now + draft.decide),
-    },
-  }), as);
+  const { value } = await tools.call("Locking the prize and opening the question", () => {
+    const now = Math.floor(chainNow());
+    return openCall({
+      creator,
+      terms: {
+        question: draft.question, about: draft.about, creator_name: draft.creatorName, kind: draft.kind, photo: draft.photo,
+        key: publicKey(key), nonce, prize: draft.prize, ticket: draft.ticket, grant: draft.grant,
+        answers: draft.answers.map(({ title, why, payee }) => ({ title, why, payee })),
+        closes: draft.closes.map((seconds) => BigInt(now + seconds)), decide_by: BigInt(now + draft.decide),
+      },
+    });
+  }, as);
   const id = value && scValToNative(value) as string;
   if (!id) throw new Error("The question opened, but Testnet didn't return its address. Look for it on the Positions page.");
   keepKey(id, key);

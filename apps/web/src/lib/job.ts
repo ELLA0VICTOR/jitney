@@ -14,7 +14,7 @@ export type Who = Account["id"] | Signer;
 export interface Tools {
   say: Say;
   /** Sends one call and waits until it is confirmed. */
-  call: (text: string, operation: xdr.Operation, as?: Who) => Promise<Sent>;
+  call: (text: string, operation: xdr.Operation | (() => xdr.Operation), as?: Who) => Promise<Sent>;
   /** Waits until Testnet's clock is past `time`. */
   until: (time: number, why: string) => Promise<void>;
 }

@@ -151,7 +151,7 @@ a.cell:hover .photo{filter:none}
 .ans.won::before{background:#4A3D08}
 .ans.can:hover{background:var(--bg3)}
 .ans.can .b::after{content:"";position:absolute;inset:0}
-.ans.sel{box-shadow:inset 0 0 0 2px var(--y)}
+.ans.sel{outline:2px solid var(--y);outline-offset:-2px}
 .ans h3{font-size:17px;font-weight:600;line-height:1.4;letter-spacing:-.01em;overflow-wrap:anywhere}
 .ans p{color:var(--ink2);font-size:14.5px;line-height:1.5;margin-top:2px;overflow-wrap:anywhere}
 .ans em{font-style:normal;color:var(--y);font-size:14.5px;display:block;margin-top:5px}

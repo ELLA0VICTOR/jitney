@@ -26,7 +26,8 @@ export interface CallOptions {
   server: SteadyServer;
   passphrase: string;
   signer: Signer;
-  operation: xdr.Operation;
+  /** A function is asked again for every attempt, for calls with times in them that would be late by then. */
+  operation: xdr.Operation | (() => xdr.Operation);
   /** Called with the transaction's hash as soon as there is one, before it is confirmed. */
   onHash?: ((hash: string) => void) | undefined;
   /** Gets the most the network can take, in stroops. Resolves to false to stop. */
@@ -41,7 +42,7 @@ export class Declined extends Error {
 class Failed extends Error {}
 
 export async function simulateCall(
-  { server, passphrase, operation }: Pick<CallOptions, "server" | "passphrase" | "operation">, address: string,
+  { server, passphrase, operation }: Pick<CallOptions, "server" | "passphrase"> & { operation: xdr.Operation }, address: string,
 ): Promise<{ tx: Transaction; simulation: rpc.Api.SimulateTransactionSuccessResponse }> {
   const tx = new TransactionBuilder(await server.getAccount(address), { fee: BASE_FEE, networkPassphrase: passphrase })
     .addOperation(operation).setTimeout(SECONDS_TO_SEND).build();
@@ -78,7 +79,8 @@ async function confirm(server: SteadyServer, hash: string): Promise<Sent> {
 
 async function sendOnce(options: CallOptions): Promise<Sent> {
   const { server, passphrase, signer, onHash, approveFee } = options;
-  const { tx, simulation } = await simulateCall(options, signer.address);
+  const operation = typeof options.operation === "function" ? options.operation() : options.operation;
+  const { tx, simulation } = await simulateCall({ server, passphrase, operation }, signer.address);
   const { call, mostFee, wrap } = prepareCall(tx, simulation, passphrase);
   if (approveFee && !(await approveFee(mostFee))) throw new Declined();
   const signed = await signer.sign(call);
