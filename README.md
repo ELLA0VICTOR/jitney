@@ -43,6 +43,14 @@ Jitney splits a fixed price between riders who each name the most they would pay
 | 20, 20, 20, 12 | 3 | 20 JNY |
 | 20, 20, 20, 12, 12 | 5 | 12 JNY |
 
+## Who it could help
+
+- We did not interview users. This is desk research.
+- Two public posts describe groups covering booking costs after people dropped out.
+- Kickstarter uses a funding target, and WeTravel helps collect trip payments. Jitney calculates what each rider in the affordable group pays.
+- Our first user hypothesis is a Stellar meetup organizer booking a shuttle for a group that already uses Stellar wallets. Familiar local payments are the biggest adoption risk.
+- Conference groups have used on-chain dollars for stipends and bounties. [Read the dated sources](docs/MARKET.md)
+
 ## Run it locally
 
 Install [Git](https://git-scm.com/downloads), a [Node.js LTS release](https://nodejs.org/en/download) (22.12 or newer), and [stable Rust](https://www.rust-lang.org/tools/install) for the contract tests. On Windows, use the native Rust installer and follow its linker setup. With the MSVC toolchain, select **Desktop development with C++** in Visual Studio Build Tools. Open a new terminal after installing.

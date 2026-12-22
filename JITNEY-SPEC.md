@@ -349,9 +349,9 @@ Victor's rules: no on-screen "sped up" labels, word-matched subtitles; video is 
 
 ---
 
-## 14. Market evidence (`docs/MARKET.md`, Victor's part)
+## 14. Market evidence (`docs/MARKET.md`)
 
-Codex creates the file with the questions and an empty answers section. Victor asks two meetup/event organizers and up to five riders (his messages, his choice). Questions: how they collected money for their last shared booking; who fronted it and how many dropped out; whether a locked maximum with automatic refund would help; what would stop them. Only quotes they agree to share go in, with first name or role. **If none are collected, the file says so; never invent quotes.**
+We did not interview users. This is desk research. [Market evidence](docs/MARKET.md) gives dated public sources for shared booking dropouts, existing threshold and payment products, and event groups using on-chain dollars. The first-user hypothesis is a Stellar meetup or hackathon organizer booking a fixed-price shuttle for a small group that already uses Stellar wallets. The wallet and local payment preferences of riders and drivers are an adoption risk. The research does not establish demand.
 
 ---
 
