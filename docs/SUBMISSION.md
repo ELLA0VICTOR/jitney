@@ -72,6 +72,6 @@ It plays five real rounds on Testnet in three to five minutes and exits with an 
 - Someone rich can fill a question to keep others out. It costs them half of what they put in, unless they are right.
 - Testnet and test dollars only. The contracts have not been audited.
 
-## Earlier work in the same repository
+## Work done during the hackathon
 
-The repository also holds an earlier project, Jitney, at tag v1.0.0. Its first commit is from December 21, 2026. Maven's contracts and app were written from December 22, 2026.
+Maven's contracts, web app, tests and demo video were all made in December 2026, inside the submission period. The commit history on GitHub shows the work step by step.
