@@ -35,8 +35,8 @@ You need [Node](https://nodejs.org) 22.18 or newer, and nothing else.
 
 <!-- clone -->
 ```sh
-git clone https://github.com/ELLA0VICTOR/jitney.git
-cd jitney
+git clone https://github.com/ELLA0VICTOR/maven.git
+cd maven
 npm install
 npm run demo
 ```

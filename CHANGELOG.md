@@ -11,6 +11,13 @@ A new product: opportunity markets with sealed tickets on Stellar Testnet. New c
 - `npm run demo` passed from this repository: five rounds, 58 transactions, every balance exact and every contract left with zero.
 - On the live site, Try it in a minute took 1 min 56 s on a phone screen and 1 min 57 s on a desktop screen. It cost about 242 of the 10,000 free test XLM. The three attacks cost between 228 and 273 each where it was measured.
 - Asking, adding an answer, backing, filling a question, adding to the prize, picking, collecting and a full refund were all played through the app's own buttons. A stand-in for the Varial wallet (formerly Freighter) was used to test the wrong network, a refused signature and a purchase.
+- All three attacks were run again on the live site on a phone and a desktop screen, six runs at once, and every attack failed as it should.
+- All 55 markets finished by then hold exactly zero.
+
+### Known and left alone
+
+- `npm audit` lists 29 advisories in outside packages, 8 of them high. The suggested fix forces version changes that could break connecting a wallet, so it was not applied.
+- The open questions on the live site were opened by us and are labelled as samples.
 
 ### Contract size and cost
 
@@ -31,4 +38,4 @@ The first column is a simulation, the second is what Testnet charged. The whole 
 
 ## 1.0.0
 
-The earlier project in this repository, Jitney, is at tag v1.0.0.
+The earlier project in this repository, Jitney, is at tag v1.0.0. Its last version is on the branch jitney-latest.
