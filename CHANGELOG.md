@@ -112,3 +112,74 @@ Fixes merged from `judge-audit`
 - `77bc3d7` exposed the root build command. `00913c4` rebuilt the README around the judge instructions. `39471d4` removed the manual-signing prompt for automatic demo wallet signing.
 - `b80a420` added the settlement countdown beside the rider action. `8837118` stopped an in-progress replay from starting again on reload.
 - `71d2bfb` added the timed browser audit. `466f7ca` added the HTTP 429 recovery scenario. [Audit script](apps/web/scripts/judge-audit.mjs)
+
+## 2026-12-22 · Final submission check
+
+Production and `main` both reported `058a557837985c1c641aaa579e1c799c543b8b5c` while the browser checks ran. Vercel received the commit through the GitHub link and served `/assets/index-0nJSE_Se.js`. The `v1.0.0` tag identifies the release with this report and the completed README. [Tagged release tree](https://github.com/ELLA0VICTOR/jitney/tree/v1.0.0) · [Tested commit CI](https://github.com/ELLA0VICTOR/jitney/actions/runs/51002895609)
+
+### Signed-out production walkthrough
+
+Fresh Chromium desktop at 1440 × 900 and phone emulation at 390 × 844 started at 08:44:47 WAT. Desktop replay was trip 66 and refund trip 71. Phone replay was trip 67 and refund trip 70. Each cell shows elapsed seconds and clicks. Both profiles started with empty browser storage.
+
+| Check | Result | Desktop | Phone |
+| --- | --- | ---: | ---: |
+| Find the replay button | Pass | 2.8 s / 0 | 3.1 s / 0 |
+| Fund demo wallets and add four pledges | Pass | 39.7 s / 1 | 43.7 s / 1 |
+| Seat Rider 5 at 12 JNY | Pass | 5.5 s / 1 | 5.5 s / 1 |
+| Reload and open the replay in a second tab | Pass | 3.5 s / 0 | 3.8 s / 0 |
+| Withdraw the pledge | Pass | 6.5 s / 1 | 6.1 s / 1 |
+| Rejoin | Pass | 3.9 s / 1 | 5.5 s / 1 |
+| Wait for the real Testnet deadline | Pass | 79.7 s / 0 | 70.4 s / 0 |
+| Settle | Pass | 5.6 s / 1 | 3.5 s / 1 |
+| Switch rider and claim 8 JNY | Pass | 4.7 s / 3 | 5.8 s / 3 |
+| Reject a second claim with unchanged balance | Pass | 3.0 s / 1 | 2.3 s / 1 |
+| Verify the replay receipt link from the app | Pass | 3.1 s / 2 | 2.7 s / 2 |
+| Create a personal refund trip from Trips | Pass | 24.5 s / 2 | 19.7 s / 2 |
+| Reload and reopen the same refund in a second tab | Pass | 4.9 s / 1 | 5.4 s / 1 |
+| Wait for and settle the refund trip | Pass | 16.1 s / 1 | 25.8 s / 1 |
+| Claim the full 8 JNY and reconcile the balance | Pass | 9.7 s / 1 | 9.7 s / 1 |
+| Open refund Receipts | Pass | 1.0 s / 1 | 1.0 s / 1 |
+| Check all displayed hashes against Stellar Expert Testnet | Pass | 0.9 s / 0 | 1.1 s / 0 |
+
+The full runs took 214.1 s on desktop and 213.9 s on phone, with 17 clicks each. From replay click to a seat at 12 JNY took 45.2 s and 49.2 s. The personal refund took 55.1 s and 60.6 s from Trips through the confirmed claim, with five clicks including the second-tab check. Waiting for the replay deadline was slowest because settlement requires a confirmed ledger at or after the deadline. Funding, pledge setup, transaction confirmations and the countdown all showed status in the app.
+
+All 30 production receipt hashes resolved. Two concurrent fresh profiles got their own refund trip and each recovered 8 JNY. A separate production test reloaded immediately after sending the create transaction and resumed the same refund trip, 69. On production, the refund demo retried 12 simulated Friendbot HTTP 429 responses, showed a Retry action after 10.9 s and recovered in 32.1 s after Retry. Shared trip 29 stayed available as an example. Seed 26 closes January 19 at 07:32 WAT. [Desktop refund](https://stellar.expert/explorer/testnet/tx/6da3cb2bcf7b73172fe65770ee7f35b79a69f334dd50ad7f5baa7e1feba791c3) · [Phone refund](https://stellar.expert/explorer/testnet/tx/99ee4a3472e694e1f990d2ce48d83db2d2bb67ba8e241429e059ed6dba37abc7)
+
+### Optional Varial wallet
+
+| Check | Result |
+| --- | --- |
+| Official extension loads in isolated Chromium | Pass. Loaded Chrome Web Store Varial 5.54.0. |
+| Create throwaway wallet, switch networks, and fund | Untested. Onboarding reached the Terms of Use checkbox and setup was left for the user. |
+| Connect, lock, withdraw, and decline a signature | Untested. No wallet was created or funded in that profile. |
+| Wrong-network message and disconnect | Untested with the extension. The signed-out app exposes the disconnect action after connecting and checks the wallet network before signing. |
+
+The isolated browser profile was moved to the Recycle Bin. The [five-step Edge check](README.md#optional-varial-check-in-edge) uses the official extension and a separate Testnet profile.
+
+### Market sources
+
+- [Group Airbnb organizer](https://www.reddit.com/r/AmItheAsshole/comments/1daoq26/aita_for_asking_for_contribution/) described paying up front and then facing dropouts.
+- [Annual group trip participant](https://www.reddit.com/r/AITAH/comments/1iw2u03/friend_cancelled_day_before_annual_girls_trip_and/) described splitting the cost of a last-minute cancellation.
+- [Kickstarter](https://updates.kickstarter.com/why-is-funding-all-or-nothing/) explained when it releases pledges after a funding threshold.
+- [WeTravel payment plans](https://help.wetravel.com/en/articles/1270486-payment-plans-how-they-work-setup) covered installment collection and [WeTravel refund requests](https://help.wetravel.com/en/articles/7053111-how-do-i-cancel-my-booking-and-or-request-a-refund) directed refunds to the organizer.
+- [Decaf's IAS case study](https://www.decaf.so/blog/stablecoin-disbursements-ngos) described conference attendees receiving USDC on Stellar.
+- [Rise In's Builder Day recap](https://www.risein.com/blog/stellar-builder-day-izmir-bringing-stellar-to-local-developers) documented a USDC bounty held and paid on Stellar.
+
+All were read December 22. We did not interview users. This is desk research. The signed-out link check included the 48 existing README transaction hashes and the five submission links, all drawn from those same verified transactions. A GitHub rate limit on the judge anchor cleared when opened through the signed-out README navigation.
+
+### SPEC section 16
+
+| Acceptance check | Result |
+| --- | --- |
+| Fresh Windows clone and `npm run demo` | Pass. Clone 3.7 s, npm install 1m 40s, demo 5m 35s. Trips 63, 64 and 65 asserted payments/refunds of 60/24, 0/52 and 30/12 JNY. |
+| Cargo exhaustive checks and CI | Pass. Cold clone `cargo test` took 5m 06s and passed 16 tests. GitHub CI was green on the tested production commit. |
+| Live demo wallets, join, close, claim and duplicate rejection | Pass on desktop and phone. |
+| README hashes resolve | Pass. All 48 histories resolved on Stellar Expert Testnet. |
+| No secret seed or populated environment file in Git history or public build | Pass. No matching values in the tracked Git objects or built bundle. |
+| Mocked parts and limitations disclosed | Pass. The README describes the Testnet driver, manual steps, rounding and receipt limits. |
+| Escrow amounts reconcile to the base unit | Pass. The seeded and fresh settled examples reconcile pledge caps to charges and refunds. |
+| UI copy and status styling | Pass. Reviewed the app copy for em dashes and emoji and the status CSS for pill badges. |
+
+`npm test` passed 92 tests and skipped the opt-in integration case. The fresh clone script exercised real Testnet independently. Typecheck and production build passed. npm reported 29 dependency advisories at install. Vite reported chunk size and directive warnings. [Submission text](docs/SUBMISSION.md)
+
+Fixes are in `fcf9ddf` (per-browser refunds and browser audit), `de0919f` (market sources), `5c1862a` (wallet errors and disconnect), `bbebd75` (submission), `313af72` (README branding), and `058a557` (public deployment link). The release also includes the expanded README workflow and architecture. The remaining submission action is to paste the prepared text into DoraHacks. Varial remains optional for judges.
