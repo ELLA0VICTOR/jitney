@@ -1,3 +1,4 @@
 target/
-evidence/
+evidence/*
+!evidence/testnet-run-2026-12-21T20-04-33-705Z.json
 docs/screens/
