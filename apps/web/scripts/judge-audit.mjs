@@ -226,9 +226,11 @@ async function fundingFailure() {
   const { context, page } = await profile();
   const start = Date.now();
   let blocked = 0;
+  let rateLimited = true;
   await page.route("https://friendbot.stellar.org/**", (request) => {
+    if (!rateLimited) return request.continue();
     blocked++;
-    return request.abort();
+    return request.fulfill({ status: 429, headers: { "Access-Control-Allow-Origin": "*" }, body: "Audit simulated rate limit" });
   });
   try {
     await page.goto(url);
@@ -237,7 +239,7 @@ async function fundingFailure() {
     await visible(page.getByRole("alert").filter({ hasText: "Select Retry" }));
     assert.ok(blocked > 7, `Expected actual automatic retries, saw ${blocked} requests`);
     const failureAt = Date.now();
-    await context.unroute("https://friendbot.stellar.org/**");
+    rateLimited = false;
     await button(page, "Retry").click();
     try {
       await page.waitForURL(/\/t\/\d+\?cap=12$/, { timeout: 120_000 });
