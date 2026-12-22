@@ -7,6 +7,9 @@
   "workspaces": ["packages/core", "packages/bindings"],
   "scripts": {
     "bindings": "node scripts/bindings.mjs",
+    "build:contracts": "stellar contract build --locked",
+    "costs": "node scripts/upload-cost.mjs",
+    "deploy": "npm run build:contracts && npm run bindings && node scripts/deploy.mjs",
     "gate1": "node scripts/gate1.mjs"
   },
   "dependencies": { "@stellar/stellar-sdk": "17.4.0" },

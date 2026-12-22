@@ -23,10 +23,7 @@ fn picking_a_person_pays_them_in_the_same_step() {
     }
     let me = world.person(1);
     let number = world.add(&me, "me");
-    assert_eq!(
-        world.market.answer(&number).unwrap().payee,
-        Some(me.clone())
-    );
+    assert_eq!(world.answer(number).unwrap().payee, Some(me.clone()));
     let backer = world.backer(number);
     world.at(310);
     let key = world.secret();
@@ -60,12 +57,12 @@ fn agreeing_works_once_and_only_in_the_first_period() {
 #[test]
 fn the_limit_counts_opening_people_who_agreed() {
     let world = grant_round();
-    assert_eq!(world.market.overview().state.base, 0);
+    assert_eq!(world.state().base, 0);
     world.market.agree(&0);
     world.market.agree(&1);
     let me = world.person(1);
     world.add(&me, "me");
-    assert_eq!(world.market.overview().state.base, 2);
+    assert_eq!(world.state().base, 2);
     let backer = world.backer(0);
     world.finish(&[0]);
     // Two opening answers: 100 * 2 * 9 / 10 - 50 - 100 = 30.
@@ -89,10 +86,10 @@ fn ordinary_answers_have_no_payee() {
     let world = World::round(4);
     let me = world.person(1);
     let number = world.add(&me, "an idea");
-    assert_eq!(world.market.answer(&number).unwrap().payee, None);
-    assert_eq!(world.market.answer(&number).unwrap().by, me);
+    assert_eq!(world.answer(number).unwrap().payee, None);
+    assert_eq!(world.answer(number).unwrap().by, me);
     assert_eq!(
-        world.market.answer(&0).unwrap().title,
+        world.answer(0).unwrap().title,
         text(&world.env, "opening answer 0")
     );
 }

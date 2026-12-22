@@ -5,13 +5,13 @@ use soroban_sdk::{
     Address, Bytes, BytesN, Env,
 };
 
-/// A pick only the creator can read while the question is open.
+// A pick only the creator can read while the question is open.
 #[contracttype]
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct Seal {
-    /// `r * G`, for a random `r` that never leaves the buyer's device.
+    // `r * G`, for a random `r` that never leaves the buyer's device.
     pub point: BytesN<96>,
-    /// The answer number and 28 zero bytes, hidden by the pad.
+    // The answer number and 28 zero bytes, hidden by the pad.
     pub hidden: BytesN<32>,
 }
 

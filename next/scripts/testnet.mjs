@@ -3,12 +3,14 @@ import { dirname } from "node:path";
 import {
   Account, BASE_FEE, Contract, Keypair, Networks, Operation, TransactionBuilder, contract, rpc, scValToNative,
 } from "@stellar/stellar-sdk";
+import { prepareCall } from "../packages/core/src/index.ts";
 
 export const RPC_URL = "https://soroban-testnet.stellar.org";
 export const FRIENDBOT_URL = "https://friendbot.stellar.org";
 export const EXPLORER = "https://stellar.expert/explorer/testnet/tx/";
 export const UNIT = 10_000_000n;
 export const server = new rpc.Server(RPC_URL, { timeout: 25_000 });
+export const xlm = (stroops) => (Number(stroops) / 1e7).toFixed(2);
 export const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** A refusal by one of our contracts, with its error number. */
@@ -49,9 +51,18 @@ export async function writeJson(file, data) {
   await rename(temporary, file);
 }
 
-/** One friendbot account that pays for all the others, so friendbot is asked only once. */
-export async function friendbotAccount(evidence) {
-  const key = Keypair.random();
+/** What an account holds, in stroops. Zero if it doesn't exist. */
+export async function balanceOf(address) {
+  try {
+    return BigInt((await server.getAccountEntry(address)).balance);
+  } catch (error) {
+    if (/not found/i.test(error.message)) return 0n;
+    throw error;
+  }
+}
+
+/** Gets a new account 10,000 XLM from friendbot. */
+export async function friendbotAccount(evidence, key = Keypair.random()) {
   const url = new URL(FRIENDBOT_URL);
   url.searchParams.set("addr", key.publicKey());
   let problem = "";
@@ -75,6 +86,19 @@ export async function friendbotAccount(evidence) {
   throw new Error(`Friendbot could not fund an account: ${problem}`);
 }
 
+/** Moves everything these accounts hold into one account and closes them. */
+export async function mergeAccounts(keys, target, evidence) {
+  const builder = new TransactionBuilder(await server.getAccount(target.publicKey()), {
+    fee: (Number(BASE_FEE) * 10).toString(), networkPassphrase: Networks.TESTNET,
+  });
+  for (const key of keys) {
+    builder.addOperation(Operation.accountMerge({ source: key.publicKey(), destination: target.publicKey() }));
+  }
+  const tx = builder.setTimeout(90).build();
+  tx.sign(target, ...keys);
+  await send(tx, `move ${keys.length} friendbot accounts into one`, evidence);
+}
+
 /** Creates accounts in one transaction. Each new account signs nothing and gets `lumens` XLM. */
 export async function createAccounts(source, count, evidence, lumens = "100") {
   const keys = Array.from({ length: count }, () => Keypair.random());
@@ -90,8 +114,8 @@ export async function createAccounts(source, count, evidence, lumens = "100") {
   return keys;
 }
 
-function record(label, hash, ledger) {
-  return { label, hash, ledger, explorer: `${EXPLORER}${hash}` };
+function record(label, hash, ledger, fee) {
+  return { label, hash, ledger, ...(fee && { feeXlm: xlm(fee) }), explorer: `${EXPLORER}${hash}` };
 }
 
 async function send(tx, label, evidence) {
@@ -101,10 +125,10 @@ async function send(tx, label, evidence) {
     throw new Error(`${label}: ${sent.status} (${hash}) ${sent.errorResult?.toXdr("base64") ?? ""}`);
   }
   const result = await server.pollTransaction(hash, { attempts: 45, sleepStrategy: () => 1_000 });
-  const entry = record(label, hash, result.ledger ?? 0);
+  const entry = record(label, hash, result.ledger ?? 0, result.resultXdr?.feeCharged);
   if (result.status !== "SUCCESS") {
     evidence.push({ ...entry, status: result.status });
-    const failure = new Error(`${label}: ${result.status} (${hash})`);
+    const failure = new Error(`${label}: ${result.status} (${hash}) ${result.resultXdr?.toXdr("base64") ?? ""}`);
     failure.retry = result.status === "FAILED";
     throw failure;
   }
@@ -132,14 +156,15 @@ export async function simulate(address, operation, label) {
 /**
  * Two tickets bought in the same ledger want the same place in the list, and one of them fails.
  * Trying again with fresh data is the right answer, so failed transactions get two more tries.
+ * A call that costs more than an ordinary transaction can pay goes out inside a fee bump.
  */
 export async function submit(key, operation, label, evidence) {
   for (let attempt = 0; ; attempt += 1) {
     const { tx, result } = await simulate(key.publicKey(), operation, label);
-    const fee = result.transactionData.build().resourceFee;
-    result.transactionData.setResourceFee(fee + fee / 5n + 100_000n);
-    const ready = rpc.assembleTransaction(tx, result).build();
-    ready.sign(key);
+    const { call, wrap } = prepareCall(tx, result, Networks.TESTNET);
+    call.sign(key);
+    const ready = wrap ? wrap(key.publicKey()) : call;
+    if (wrap) ready.sign(key);
     try {
       return { value: (await send(ready, label, evidence)).returnValue, result };
     } catch (error) {

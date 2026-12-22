@@ -171,7 +171,7 @@ fn steps_are_refused_at_the_wrong_time() {
     world.back(&who, 0);
     world.at(100);
     world.back(&who, 0);
-    let periods = |number: u32| world.market.ticket(&number).unwrap().period;
+    let periods = |number: u32| world.ticket(number).unwrap().period;
     assert_eq!((periods(0), periods(1)), (0, 1));
     world.at(199);
     world.add(&who, "just in time");
@@ -341,7 +341,7 @@ fn paying_skips_what_is_already_paid() {
     world.open_all();
     assert_eq!(world.market.pay(&1), 50);
     let first = world.market.pay_many(&world.picks(&[0, 1, 1, 0]));
-    assert_eq!(world.money(&who), 50 + first);
+    assert_eq!(world.money(&who), 50 + i128::from(first));
     assert_eq!(
         world.market.try_pay_many(&world.picks(&[0, 1])),
         Err(Ok(Error::Used))
@@ -361,13 +361,21 @@ fn a_token_that_cannot_burn_is_refused() {
     let world = World::round(4);
     let token = world.env.register(no_burn::NoBurn, ());
     let creator = Address::generate(&world.env);
-    let code = world.desk.code();
+    let code: BytesN<32> = world.desk_entry(desk::Key::Code);
     let desk = world
         .env
         .register(common::wasm("desk").as_slice(), (code, token));
     let desk = desk::DeskClient::new(&world.env, &desk);
     assert!(desk.try_open(&creator, &world.terms).is_err());
-    assert_eq!(desk.total(), 0);
+    let total: u32 = world.env.as_contract(&desk.address, || {
+        world
+            .env
+            .storage()
+            .instance()
+            .get(&desk::Key::Total)
+            .unwrap()
+    });
+    assert_eq!(total, 0);
 }
 
 mod no_burn {
@@ -379,5 +387,52 @@ mod no_burn {
     #[contractimpl]
     impl NoBurn {
         pub fn transfer(_env: Env, _from: Address, _to: MuxedAddress, _amount: i128) {}
+    }
+}
+
+#[test]
+fn money_stays_far_below_what_64_bits_can_hold() {
+    let world = World::round(8);
+    // No account holds this much, so a token that never says no stands in for ours.
+    let token = world.env.register(yes_token::YesToken, ());
+    let code: BytesN<32> = world.desk_entry(desk::Key::Code);
+    let desk = world
+        .env
+        .register(common::wasm("desk").as_slice(), (code, token));
+    let desk = desk::DeskClient::new(&world.env, &desk);
+    let opens = |prize: i64, grant: i64, key: u32| {
+        let mut terms = world.terms.clone();
+        terms.key = multiply(&world.env, &common::generator(&world.env), key);
+        terms.nonce = common::scalar(&world.env, key);
+        (terms.prize, terms.grant) = (prize, grant);
+        if grant > 0 {
+            for number in 0..terms.answers.len() {
+                let mut answer = terms.answers.get_unchecked(number);
+                answer.payee = Some(world.creator.clone());
+                terms.answers.set(number, answer);
+            }
+        }
+        desk.try_open(&world.creator, &terms).is_ok()
+    };
+    assert!(opens(market::MAX_MONEY, market::MAX_MONEY, 5));
+    assert!(!opens(market::MAX_MONEY + 1, 0, 6));
+    assert!(!opens(market::MAX_MONEY, market::MAX_MONEY + 1, 7));
+    let room = market::MAX_MONEY - world.terms.prize;
+    assert_eq!(
+        world.market.try_raise(&(room + 1)),
+        Err(Ok(Error::BadTerms))
+    );
+}
+
+mod yes_token {
+    use soroban_sdk::{contract, contractimpl, Address, Env, MuxedAddress};
+
+    #[contract]
+    pub struct YesToken;
+
+    #[contractimpl]
+    impl YesToken {
+        pub fn transfer(_env: Env, _from: Address, _to: MuxedAddress, _amount: i128) {}
+        pub fn burn(_env: Env, _from: Address, _amount: i128) {}
     }
 }

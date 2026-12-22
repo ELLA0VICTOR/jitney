@@ -192,7 +192,7 @@ fn random_rounds_with_a_dishonest_creator() {
         for period in 0..3 {
             world.at(period * 100 + 1);
             for _ in 0..random(8) {
-                let state = world.market.overview().state;
+                let state = world.state();
                 if i128::from(state.tickets + 1) * 100 > prize {
                     break;
                 }

@@ -5,14 +5,14 @@ use std::cell::Cell;
 
 use demo_token::DemoTokenClient;
 use desk::DeskClient;
-use market::{MarketClient, Seal};
+use market::{Answer, Key, MarketClient, Round, Seal, State, Ticket};
 use shared::{Opening, Terms};
 use soroban_sdk::{
     crypto::bls12_381::{Bls12381Fr, Bls12381G1Affine},
     testutils::{Address as _, EnvTestConfig, Ledger},
     vec,
     xdr::ToXdr,
-    Address, Bytes, BytesN, Env, String, Vec,
+    Address, Bytes, BytesN, Env, String, TryFromVal, Val, Vec,
 };
 
 pub const TICKET: i128 = 100;
@@ -30,6 +30,8 @@ pub struct Setup {
     pub prize: i128,
     pub grant: i128,
     pub ticket: i128,
+    /// The whole round in days, or 0 for the usual 400 seconds.
+    pub days: u64,
 }
 
 impl Default for Setup {
@@ -39,6 +41,7 @@ impl Default for Setup {
             prize: PRIZE,
             grant: 0,
             ticket: TICKET,
+            days: 0,
         }
     }
 }
@@ -121,6 +124,10 @@ impl World {
                 payee,
             });
         }
+        let (closes, decide_by) = match setup.days * 86_400 {
+            0 => (CLOSES, DECIDE_BY),
+            all => ([1, 2, 3].map(|part| START + all * part / 4), START + all),
+        };
         let terms = Terms {
             question: text(&env, "What should we build next?"),
             about: text(&env, "Anything goes."),
@@ -130,11 +137,11 @@ impl World {
             key: multiply(&env, &generator(&env), SECRET),
             nonce: BytesN::from_array(&env, &[7; 32]),
             answers,
-            ticket: setup.ticket,
-            prize: setup.prize,
-            grant: setup.grant,
-            closes: Vec::from_array(&env, CLOSES),
-            decide_by: DECIDE_BY,
+            ticket: setup.ticket as i64,
+            prize: setup.prize as i64,
+            grant: setup.grant as i64,
+            closes: Vec::from_array(&env, closes),
+            decide_by,
         };
         let token = DemoTokenClient::new(&env, &token);
         let desk = DeskClient::new(&env, &desk);
@@ -174,7 +181,7 @@ impl World {
     /// A new account with money for `tickets` tickets.
     pub fn person(&self, tickets: i128) -> Address {
         let who = Address::generate(&self.env);
-        self.give(&who, tickets * self.terms.ticket);
+        self.give(&who, tickets * i128::from(self.terms.ticket));
         who
     }
 
@@ -245,16 +252,16 @@ impl World {
 
     /// Pays every ticket and settles. The market must end on zero with every unit accounted for.
     pub fn pay_all(&self) -> i128 {
-        let tickets = self.market.overview().state.tickets;
+        let tickets = self.state().tickets;
         for start in (0..tickets).step_by(20) {
             let batch: std::vec::Vec<u32> = (start..tickets.min(start + 20)).collect();
             self.market.pay_many(&self.picks(&batch));
             self.fresh_budget();
         }
-        let destroyed = self.market.settle();
+        let destroyed = i128::from(self.market.settle());
         self.supply.set(self.supply.get() - destroyed);
         assert_eq!(self.token.balance(&self.market.address), 0);
-        assert_eq!(self.market.overview().state.paid, tickets);
+        assert_eq!(self.state().paid, tickets);
         destroyed
     }
 
@@ -270,6 +277,42 @@ impl World {
 
     pub fn money_of(&self, people: &[Address]) -> i128 {
         people.iter().map(|who| self.money(who)).sum()
+    }
+
+    /// Reads the ledger the way the app does. The market has no view functions.
+    fn stored<V: TryFromVal<Env, Val>>(&self, key: Key) -> Option<V> {
+        let env = &self.env;
+        env.as_contract(&self.market.address, || match key {
+            Key::Round | Key::State => env.storage().instance().get(&key),
+            _ => env.storage().persistent().get(&key),
+        })
+    }
+
+    pub fn desk_entry<V: TryFromVal<Env, Val>>(&self, key: desk::Key) -> V {
+        let env = &self.env;
+        env.as_contract(&self.desk.address, || {
+            env.storage().instance().get(&key).unwrap()
+        })
+    }
+
+    pub fn state(&self) -> State {
+        self.stored(Key::State).unwrap()
+    }
+
+    pub fn round_data(&self) -> Round {
+        self.stored(Key::Round).unwrap()
+    }
+
+    pub fn answer(&self, number: u32) -> Option<Answer> {
+        self.stored(Key::Answer(number))
+    }
+
+    pub fn ticket(&self, number: u32) -> Option<Ticket> {
+        self.stored(Key::Ticket(number))
+    }
+
+    pub fn heat(&self, answer: u32) -> u32 {
+        self.stored(Key::Heat(answer)).unwrap_or(0)
     }
 
     pub fn one(&self, seal: Seal) -> Vec<Seal> {

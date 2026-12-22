@@ -6,9 +6,11 @@ use crate::{seal, Error};
 const MIN_PERIOD: u64 = 15;
 const MIN_DECISION: u64 = 60;
 const MAX_ROUND: u64 = 60 * 86_400;
-const MIN_TICKET: i128 = 10;
+const MIN_TICKET: i64 = 10;
+/// 100 million test dollars. Every sum of the money rule then fits in 64 bits.
+pub const MAX_MONEY: i64 = 1_000_000_000_000_000;
 /// The prize must be worth at least this many tickets.
-const MIN_ROOM: i128 = 10;
+const MIN_ROOM: i64 = 10;
 
 /// Text limits in bytes, with room for accents.
 const QUESTION: u32 = 300;
@@ -26,8 +28,10 @@ pub fn check(env: &Env, terms: &Terms) -> Result<(), Error> {
         && fits(&terms.creator_name, CREATOR_NAME)
         && fits(&terms.kind, KIND)
         && fits(&terms.photo, PHOTO);
-    let money =
-        terms.ticket >= MIN_TICKET && terms.prize / MIN_ROOM >= terms.ticket && terms.grant >= 0;
+    let money = terms.ticket >= MIN_TICKET
+        && terms.prize / MIN_ROOM >= terms.ticket
+        && terms.prize <= MAX_MONEY
+        && (0..=MAX_MONEY).contains(&terms.grant);
     let answers = (2..=50).contains(&terms.answers.len());
     if texts && money && answers && times(env, terms) && seal::is_valid_point(env, &terms.key) {
         Ok(())

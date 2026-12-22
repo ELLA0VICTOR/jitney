@@ -9,7 +9,7 @@ use crate::{
 };
 
 /// Pays one ticket straight to its buyer. Anyone can press it.
-pub fn pay(env: &Env, number: u32) -> Result<i128, Error> {
+pub fn pay(env: &Env, number: u32) -> Result<i64, Error> {
     let (round, mut state) = load(env);
     state.check_payable()?;
     let amount = pay_ticket(env, &round, &mut state, number)?.ok_or(Error::Used)?;
@@ -18,7 +18,7 @@ pub fn pay(env: &Env, number: u32) -> Result<i128, Error> {
 }
 
 /// Pays several tickets and skips the ones somebody already paid.
-pub fn pay_many(env: &Env, numbers: Vec<u32>) -> Result<i128, Error> {
+pub fn pay_many(env: &Env, numbers: Vec<u32>) -> Result<i64, Error> {
     let (round, mut state) = load(env);
     state.check_payable()?;
     let mut total = 0;
@@ -39,7 +39,7 @@ fn pay_ticket(
     round: &Round,
     state: &mut State,
     number: u32,
-) -> Result<Option<i128>, Error> {
+) -> Result<Option<i64>, Error> {
     let key = Key::Ticket(number);
     let mut ticket: Ticket = read(env, &key).ok_or(Error::Nobody)?;
     if ticket.paid {
@@ -59,7 +59,7 @@ fn pay_ticket(
     Ok(Some(amount))
 }
 
-fn amount_due(round: &Round, state: &State, ticket: &Ticket) -> i128 {
+fn amount_due(round: &Round, state: &State, ticket: &Ticket) -> i64 {
     if state.cancelled {
         return round.ticket;
     }
@@ -73,7 +73,7 @@ fn amount_due(round: &Round, state: &State, ticket: &Ticket) -> i128 {
 }
 
 /// Destroys what nobody may receive and returns the rest of the prize. Once only.
-pub fn settle(env: &Env) -> Result<i128, Error> {
+pub fn settle(env: &Env) -> Result<i64, Error> {
     let (round, mut state) = load(env);
     state.check_payable()?;
     if state.settled {
@@ -93,7 +93,7 @@ pub fn settle(env: &Env) -> Result<i128, Error> {
     if destroyed > 0 {
         round
             .token(env)
-            .burn(&env.current_contract_address(), &destroyed);
+            .burn(&env.current_contract_address(), &destroyed.into());
     }
     Settled {
         returned,
@@ -104,14 +104,14 @@ pub fn settle(env: &Env) -> Result<i128, Error> {
 }
 
 fn sums(round: &Round, state: &State) -> Sums {
-    let won = |period| state.won.get_unchecked(period) as i128;
+    let won = |period| state.won.get_unchecked(period) as i64;
     Sums {
         ticket: round.ticket,
         prize: round.prize,
-        base: state.base as i128,
-        picked: state.picked.len() as i128,
-        tickets: state.tickets as i128,
-        favourite: state.favourite as i128,
+        base: state.base as i64,
+        picked: state.picked.len() as i64,
+        tickets: state.tickets as i64,
+        favourite: state.favourite as i64,
         won: [won(0), won(1), won(2)],
     }
 }

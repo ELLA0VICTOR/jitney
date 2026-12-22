@@ -4,9 +4,9 @@ use soroban_sdk::{contractevent, Address, BytesN, Vec};
 pub struct Opened {
     #[topic]
     pub creator: Address,
-    pub prize: i128,
-    pub grant: i128,
-    pub ticket: i128,
+    pub prize: i64,
+    pub grant: i64,
+    pub ticket: i64,
     pub answers: u32,
 }
 
@@ -34,8 +34,8 @@ pub struct Backed {
 
 #[contractevent]
 pub struct Raised {
-    pub more: i128,
-    pub prize: i128,
+    pub more: i64,
+    pub prize: i64,
 }
 
 #[contractevent]
@@ -55,7 +55,7 @@ pub struct Paid {
     #[topic]
     pub who: Address,
     pub ticket: u32,
-    pub amount: i128,
+    pub amount: i64,
 }
 
 #[contractevent]
@@ -63,6 +63,6 @@ pub struct Cancelled {}
 
 #[contractevent]
 pub struct Settled {
-    pub returned: i128,
-    pub destroyed: i128,
+    pub returned: i64,
+    pub destroyed: i64,
 }

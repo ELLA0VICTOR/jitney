@@ -4,6 +4,10 @@
 //! While the question is open only the creator can read who backs what. The pick hands over the
 //! round's key. Then this contract unseals every ticket itself, pays the buyers and ends on zero.
 //! There is no admin, no upgrade and no way for the owner to take money out.
+//!
+//! There are no view functions. Everything is stored under the public `Key`s, and apps read it
+//! from the ledger directly. That keeps the code small, and storing code costs rent by size.
+//! Anyone can extend how long any entry is kept, with the network's own extend operation.
 
 mod answers;
 mod errors;
@@ -17,31 +21,21 @@ mod terms;
 mod tickets;
 
 use shared::Terms;
-use soroban_sdk::{contract, contractimpl, contracttype, Address, BytesN, Env, String, Vec};
+use soroban_sdk::{contract, contractimpl, Address, BytesN, Env, String, Vec};
 
 pub use answers::Answer;
 pub use errors::Error;
 pub use seal::Seal;
-pub use state::{Round, State, Texts};
+pub use state::{Key, Round, State, Texts};
+pub use terms::MAX_MONEY;
 pub use tickets::{Cover, Ticket};
-
-use state::{load, read, Key};
-
-/// Everything about a market except its answers and tickets.
-#[contracttype]
-#[derive(Clone, Debug, Eq, PartialEq)]
-pub struct Overview {
-    pub round: Round,
-    pub state: State,
-    pub texts: Texts,
-}
 
 #[contract]
 pub struct Market;
 
 #[contractimpl]
 impl Market {
-    /// Called by the factory, which has the creator's signature. Taking the prize needs it too.
+    // Called by the factory, which has the creator's signature. Taking the prize needs it too.
     pub fn __constructor(
         env: Env,
         creator: Address,
@@ -89,7 +83,7 @@ impl Market {
         tickets::back(&env, who, seals)
     }
 
-    pub fn raise(env: Env, more: i128) -> Result<(), Error> {
+    pub fn raise(env: Env, more: i64) -> Result<(), Error> {
         tickets::raise(&env, more)
     }
 
@@ -105,37 +99,15 @@ impl Market {
         opening::cancel(&env)
     }
 
-    pub fn pay(env: Env, ticket: u32) -> Result<i128, Error> {
+    pub fn pay(env: Env, ticket: u32) -> Result<i64, Error> {
         payouts::pay(&env, ticket)
     }
 
-    pub fn pay_many(env: Env, tickets: Vec<u32>) -> Result<i128, Error> {
+    pub fn pay_many(env: Env, tickets: Vec<u32>) -> Result<i64, Error> {
         payouts::pay_many(&env, tickets)
     }
 
-    pub fn settle(env: Env) -> Result<i128, Error> {
+    pub fn settle(env: Env) -> Result<i64, Error> {
         payouts::settle(&env)
-    }
-
-    pub fn overview(env: Env) -> Overview {
-        let (round, state) = load(&env);
-        Overview {
-            round,
-            state,
-            texts: read(&env, &Key::Texts).unwrap(),
-        }
-    }
-
-    pub fn answer(env: Env, number: u32) -> Option<Answer> {
-        read(&env, &Key::Answer(number))
-    }
-
-    pub fn ticket(env: Env, number: u32) -> Option<Ticket> {
-        read(&env, &Key::Ticket(number))
-    }
-
-    /// How many tickets backed an answer. Zero until they are unsealed.
-    pub fn heat(env: Env, answer: u32) -> u32 {
-        read(&env, &Key::Heat(answer)).unwrap_or(0)
     }
 }

@@ -31,15 +31,8 @@ export interface Client {
 
   /**
    * Construct and simulate a faucet transaction. Returns an `AssembledTransaction` object which will have a `result` field containing the result of the simulation. If this transaction changes contract state, you will need to call `signAndSend()` on the returned object.
-   * Gives an account 1,000 test dollars, once.
    */
   faucet: ({to}: {to: string}, options?: MethodOptions) => Promise<AssembledTransaction<null>>
-
-  /**
-   * Construct and simulate a funded transaction. Returns an `AssembledTransaction` object which will have a `result` field containing the result of the simulation. If this transaction changes contract state, you will need to call `signAndSend()` on the returned object.
-   * Whether an account has already used the faucet.
-   */
-  funded: ({id}: {id: string}, options?: MethodOptions) => Promise<AssembledTransaction<boolean>>
 
   /**
    * Construct and simulate a symbol transaction. Returns an `AssembledTransaction` object which will have a `result` field containing the result of the simulation. If this transaction changes contract state, you will need to call `signAndSend()` on the returned object.
@@ -107,8 +100,7 @@ export class Client extends ContractClient {
         "AAAABQAAAAAAAAAAAAAADFRyYW5zZmVyRnJvbQAAAAEAAAAIdHJhbnNmZXIAAAADAAAAAAAAAARmcm9tAAAAEwAAAAEAAAAAAAAAAnRvAAAAAAATAAAAAQAAAAAAAAAGYW1vdW50AAAAAAALAAAAAAAAAAA=",
         "AAAAAAAAAAAAAAAEYnVybgAAAAIAAAAAAAAABGZyb20AAAATAAAAAAAAAAZhbW91bnQAAAAAAAsAAAAA",
         "AAAAAAAAAAAAAAAEbmFtZQAAAAAAAAABAAAAEA==",
-        "AAAAAAAAACpHaXZlcyBhbiBhY2NvdW50IDEsMDAwIHRlc3QgZG9sbGFycywgb25jZS4AAAAAAAZmYXVjZXQAAAAAAAEAAAAAAAAAAnRvAAAAAAATAAAAAA==",
-        "AAAAAAAAAC9XaGV0aGVyIGFuIGFjY291bnQgaGFzIGFscmVhZHkgdXNlZCB0aGUgZmF1Y2V0LgAAAAAGZnVuZGVkAAAAAAABAAAAAAAAAAJpZAAAAAAAEwAAAAEAAAAB",
+        "AAAAAAAAAAAAAAAGZmF1Y2V0AAAAAAABAAAAAAAAAAJ0bwAAAAAAEwAAAAA=",
         "AAAAAAAAAAAAAAAGc3ltYm9sAAAAAAAAAAAAAQAAABA=",
         "AAAAAAAAAAAAAAAHYXBwcm92ZQAAAAAEAAAAAAAAAARmcm9tAAAAEwAAAAAAAAAHc3BlbmRlcgAAAAATAAAAAAAAAAZhbW91bnQAAAAAAAsAAAAAAAAAEWxpdmVfdW50aWxfbGVkZ2VyAAAAAAAABAAAAAA=",
         "AAAAAAAAAAAAAAAHYmFsYW5jZQAAAAABAAAAAAAAAAJpZAAAAAAAEwAAAAEAAAAL",
@@ -124,7 +116,6 @@ export class Client extends ContractClient {
     burn: this.txFromJSON<null>,
         name: this.txFromJSON<string>,
         faucet: this.txFromJSON<null>,
-        funded: this.txFromJSON<boolean>,
         symbol: this.txFromJSON<string>,
         approve: this.txFromJSON<null>,
         balance: this.txFromJSON<i128>,

@@ -14,9 +14,9 @@ pub struct Answer {
     pub title: String,
     pub why: String,
     pub by: Address,
-    /// Who the grant goes to. Grant rounds only.
+    // Who the grant goes to. Grant rounds only.
     pub payee: Option<Address>,
-    /// Whether the payee signed to be listed.
+    // Whether the payee signed to be listed.
     pub agreed: bool,
 }
 

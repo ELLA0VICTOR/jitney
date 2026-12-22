@@ -7,6 +7,9 @@ use soroban_sdk::{
 };
 
 const DECIMALS: u32 = 7;
+/// Seven days of ledgers, the shortest time the network keeps an entry. Using an account's money
+/// starts the week again, and an expired entry comes back by itself when it is next used.
+const WEEK: u32 = 120_960;
 const FAUCET_AMOUNT: i128 = 1_000 * 10_000_000;
 
 #[contracterror]
@@ -21,7 +24,7 @@ pub enum Error {
 }
 
 #[contracttype]
-enum Key {
+pub enum Key {
     Funded(Address),
     Balance(Address),
     Allowance(Address, Address),
@@ -81,7 +84,7 @@ pub struct DemoToken;
 
 #[contractimpl]
 impl DemoToken {
-    /// Gives an account 1,000 test dollars, once.
+    // Gives an account 1,000 test dollars, once.
     pub fn faucet(env: Env, to: Address) {
         to.require_auth();
         let key = Key::Funded(to.clone());
@@ -95,11 +98,6 @@ impl DemoToken {
             amount: FAUCET_AMOUNT,
         }
         .publish(&env);
-    }
-
-    /// Whether an account has already used the faucet.
-    pub fn funded(env: Env, id: Address) -> bool {
-        env.storage().persistent().has(&Key::Funded(id))
     }
 
     pub fn balance(env: Env, id: Address) -> i128 {
@@ -251,9 +249,7 @@ fn spend_allowance(env: &Env, from: &Address, spender: Address, amount: i128) {
 }
 
 fn put<V: IntoVal<Env, Val>>(env: &Env, key: &Key, value: &V) {
-    let ttl = env.storage().max_ttl();
     let storage = env.storage().persistent();
     storage.set(key, value);
-    storage.extend_ttl(key, ttl / 2, ttl);
-    env.storage().instance().extend_ttl(ttl / 2, ttl);
+    storage.extend_ttl(key, WEEK, WEEK);
 }

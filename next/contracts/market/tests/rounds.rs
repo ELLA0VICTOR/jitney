@@ -14,15 +14,15 @@ fn a_full_round_pays_the_buyers_and_ends_on_zero() {
         world.at(index as u64 / 4 * 100 + 1);
         people.push(world.backer(answer));
     }
-    assert_eq!(world.market.ticket(&0).unwrap().pick, None);
-    assert_eq!(world.market.heat(&5), 0);
+    assert_eq!(world.ticket(0).unwrap().pick, None);
+    assert_eq!(world.heat(5), 0);
     world.pick(&[5]);
     assert_eq!(world.market.try_pay(&0), Err(Ok(Error::NotYet)));
     assert_eq!(world.market.try_settle(), Err(Ok(Error::NotYet)));
     assert_eq!(world.market.open(&5), 7);
     assert_eq!(world.market.open(&50), 0);
-    assert_eq!(world.market.heat(&5), 5);
-    assert_eq!(world.market.pay(&0), world.money(&people[0]));
+    assert_eq!(world.heat(5), 5);
+    assert_eq!(i128::from(world.market.pay(&0)), world.money(&people[0]));
     assert_eq!(world.market.try_pay(&0), Err(Ok(Error::Used)));
     assert_eq!(
         world.market.try_pay_many(&world.picks(&[0])),
@@ -47,7 +47,7 @@ fn a_strangers_answer_can_win() {
     world.at(120);
     let author = world.person(1);
     assert_eq!(world.add(&author, "Offline payments by SMS"), 8);
-    assert_eq!(world.market.ticket(&1).unwrap().pick, Some(8));
+    assert_eq!(world.ticket(1).unwrap().pick, Some(8));
     let backer = world.backer(8);
     world.finish(&[8]);
     assert_eq!(world.money(&author), world.money(&backer));
@@ -90,6 +90,7 @@ fn the_sample_round_matches_the_rules() {
         prize: 25_500,
         ticket: 500,
         grant: 0,
+        ..Setup::default()
     });
     world.at(1);
     let people: std::vec::Vec<_> = (0..28)
@@ -149,5 +150,5 @@ fn a_copied_ticket_loses() {
     world.finish(&[5]);
     assert_eq!(world.money(&original), 690);
     assert_eq!(world.money(&copier), 50);
-    assert_eq!(world.market.ticket(&1).unwrap().pick, None);
+    assert_eq!(world.ticket(1).unwrap().pick, None);
 }
