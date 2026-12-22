@@ -70,6 +70,7 @@ function Top({ onHow, onConnect }: { onHow: () => void; onConnect: () => void })
       <nav aria-label="Main">
         <Link to="/markets" aria-current={list}>Markets</Link>
         <Link to="/positions" aria-current={pathname === "/positions"}>Positions</Link>
+        <Link to="/try" aria-current={pathname === "/try"}>Try it</Link>
         <button className="howb" onClick={onHow}>How it works</button>
       </nav>
       <label className="find"><Icon name="search" /><span className="sr">Search markets</span><input type="search" placeholder="Search markets" autoComplete="off" value={list ? search.get("find") ?? "" : ""} onChange={(event) => find(event.target.value)} /></label>

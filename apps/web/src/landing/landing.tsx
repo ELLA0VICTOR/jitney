@@ -15,7 +15,7 @@ function Nav() {
   return (
     <header className={`nav ${solid ? "solid" : ""}`}><div className="wrap">
       <a className="logo" href="#home" aria-label={`${NAME} home`}><Logo /></a>
-      <nav className="nav-links" aria-label="Sections"><a href="#views">Who sees what</a><a href="#how">How it works</a><a href="#try">Try the payout</a><a href="#limits">Rules and limits</a></nav>
+      <nav className="nav-links" aria-label="Sections"><a href="#views">Who sees what</a><a href="#how">How it works</a><a href="#try">Payout calculator</a><a href="#limits">Rules and limits</a></nav>
       <div className="nav-r">
         <a className="gh" href={REPO} aria-label="Source on GitHub"><Icon name="gh" /></a>
         <Link className="btn btn-y btn-sm" to="/markets">Open the market<Icon name="arrow" /></Link>

@@ -131,8 +131,8 @@ export function Hero() {
         <p className="lede" data-r style={{ "--i": 3 }}>Lock a prize behind any question. People back the answer they believe in with a sealed ticket. You read every ticket. Your rivals read none.</p>
         <p className="facts-line" data-r style={{ "--i": 4 }}><span>Stellar Testnet</span><span>Open source</span><span>No wallet needed to try</span></p>
         <div className="cta-row" data-r style={{ "--i": 5 }}>
-          <Link className="btn btn-y" to="/markets">See the open questions<Icon name="arrow" /></Link>
-          <Link className="btn btn-g" to="/ask">Ask your own</Link>
+          <Link className="btn btn-y" to="/try">Try it in a minute<Icon name="arrow" /></Link>
+          <Link className="btn btn-g" to="/markets">See the open questions</Link>
         </div>
       </div>
       <span className="scroll-cue" aria-hidden="true" />

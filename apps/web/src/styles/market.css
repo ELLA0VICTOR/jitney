@@ -279,7 +279,7 @@ footer :focus-visible{outline-color:var(--yink)}
   .top{position:static}
   .pad{padding-inline:18px}
   .t1{height:auto;flex-wrap:wrap;gap:14px;padding-block:14px}
-  .t1 nav{display:none}.acct{margin-left:auto}
+  .t1 nav>:not([href="/try"]){display:none}.t1 nav a{display:flex;align-items:center;min-height:44px;color:var(--ink)}.acct{margin-left:auto}
   .t1 .find{display:none}.t1.list .find{display:block;order:9;flex-basis:100%;max-width:none;margin:0}.find input{height:48px;font-size:16px}
   .ab .nm{display:none}
   .t2{gap:24px;margin-bottom:10px}
