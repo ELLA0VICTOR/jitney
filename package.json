@@ -17,6 +17,7 @@
     "demo": "node scripts/demo.mjs",
     "seed": "node scripts/seed.mjs",
     "verify": "node scripts/verify.mjs",
+    "build": "npm run build -w apps/web",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "vitest run"
   },
