@@ -27,7 +27,7 @@ async function pledge(id, caps) {
   }
 }
 
-const deadline = await chainTime() + 7 * 86_400;
+const deadline = await chainTime() + 28 * 86_400;
 const open = await makeTrip(organizer, operator, config, {
   title: "Meetup shuttle", quote, capacity, deadline, lockTime: deadline - 5,
 }, transactions);
@@ -36,13 +36,29 @@ const preview = await read(null, config.jitney.id, "preview", tripId(open));
 assert.equal(preview.seated_if_closed_now, 3);
 assert.equal(preview.max_share_if_closed_now, jny(20));
 
-const lockTime = await chainTime() + 60;
+const lockTime = await chainTime() + 175;
 const settled = await makeTrip(organizer, operator, config, {
   title: "Conference shuttle", quote, capacity, lockTime, deadline: lockTime + 5,
 }, transactions);
 await pledge(settled, [20, 20, 20, 12, 12]);
+const unfunded = await makeTrip(organizer, operator, config, {
+  title: "Unfunded demo", quote, capacity, lockTime, deadline: lockTime + 5,
+}, transactions);
+await pledge(unfunded, [12, 12, 12, 12, 11]);
+const extraRiders = await Promise.all(
+  Array.from({ length: 5 }, (_, index) => fundedAccount(`Unfunded rider ${index + 6}`, transactions)),
+);
+await Promise.all(extraRiders.map((rider, index) => submit(
+  rider, invoke(config.token.id, "faucet", address(rider)),
+  `Seed faucet: Unfunded rider ${index + 6}`, transactions,
+)));
+for (const [index, rider] of extraRiders.entries()) {
+  await submit(rider, call("join", tripId(unfunded), address(rider), amount(jny(11))),
+    `Seed trip ${unfunded}: Rider ${index + 6} join`, transactions);
+}
 await waitUntil(lockTime + 5);
 await submit(organizer, call("close", tripId(settled)), `Seed trip ${settled}: close`, transactions);
+await submit(organizer, call("close", tripId(unfunded)), `Seed trip ${unfunded}: close`, transactions);
 const result = await read(null, config.jitney.id, "get_trip", tripId(settled));
 assert.equal(result.seated, 5);
 assert.equal(await read(null, config.token.id, "balance", address(operator)), jny(60));
@@ -50,6 +66,9 @@ for (const [index, rider] of riders.slice(0, 3).entries()) {
   await submit(organizer, call("claim", tripId(settled), address(rider)),
     `Seed trip ${settled}: Rider ${index + 1} claim`, transactions);
 }
-config.seeded = { open, settled, deadline, transactions };
+const refunds = await read(null, config.jitney.id, "get_pledges", tripId(unfunded));
+assert.equal(refunds.length, 10);
+assert.ok(refunds.every((rider) => !rider.seated && !rider.claimed && rider.refund === rider.cap));
+config.seeded = { open, settled, unfunded, deadline, transactions };
 await writeJson(fileURLToPath(deploymentFile), config);
-console.log(`Seeded open trip #${open} and settled trip #${settled}.`);
+console.log(`Seeded open trip #${open}, settled trip #${settled} and unfunded trip #${unfunded}.`);
