@@ -70,3 +70,45 @@ The screenshots show live balances, trip IDs, timestamps and receipts. UI differ
 Implementation and screenshots verified at `d0bdf9e`. [Screenshots](docs/screens)
 
 Fast-forwarded `app-shell` into `main` at `ae0fb1b` after the pass checks.
+
+## Judge audit (2026-12-22)
+
+GitHub `main` and the public Vercel deployment both reported `88371183a55b4bf4d6ea69690f6e979c30984cef` when the browser tests ran. Vercel reports GitHub `main` as the deployment source. The merge deployed automatically. [Public demo](https://jitney-opal.vercel.app/) [Production build](https://vercel.com/victor-ellas-projects/jitney/7UgX6xqKcLaQtXpn3gNLi393JZgb)
+
+The signed-out desktop run used trip 48 and the signed-out phone run used trip 53. The first stage measured from public page load. The columns list each start in UTC, duration, and clicks. Reloads and opening a second tab count as browser commands.
+
+| Step | Result | Desktop 1440 x 900 | Phone 390 x 844 |
+| --- | --- | --- | --- |
+| Find replay | Pass | 06:54:30.227 / 2.3 s / 0 | 06:57:12.155 / 2.0 s / 0 |
+| Fund wallets and add four pledges | Pass | 06:54:32.548 / 37.6 s / 1 | 06:57:14.115 / 37.0 s / 1 |
+| Rider 5 locks 12 JNY | Pass | 06:55:10.143 / 5.4 s / 1 | 06:57:51.146 / 3.9 s / 1 |
+| Reload and open the same trip in a second tab | Pass | 06:55:15.586 / 3.1 s / 0 | 06:57:55.072 / 2.9 s / 0 |
+| Withdraw | Pass | 06:55:18.694 / 6.0 s / 1 | 06:57:58.015 / 6.1 s / 1 |
+| Join again | Pass | 06:55:24.653 / 5.5 s / 1 | 06:58:04.072 / 5.4 s / 1 |
+| Wait for the deadline | Pass | 06:55:30.134 / 79.5 s / 0 | 06:58:09.500 / 78.7 s / 0 |
+| Settle | Pass | 06:56:49.610 / 5.5 s / 1 | 06:59:28.204 / 7.5 s / 1 |
+| Switch to Rider 1 and claim 8 JNY | Pass | 06:56:55.088 / 4.7 s / 3 | 06:59:35.676 / 4.0 s / 3 |
+| Reject the second claim without a transfer | Pass | 06:56:59.739 / 2.3 s / 1 | 06:59:39.714 / 2.1 s / 1 |
+| Open Receipts and follow the join hash | Pass | 06:57:02.005 / 2.3 s / 2 | 06:59:41.810 / 2.4 s / 2 |
+| Open the unfunded seed and return the full pledge | Pass | 06:57:04.301 / 6.8 s / 3 | 06:59:44.169 / 6.6 s / 3 |
+| Verify every displayed receipt hash independently | Pass | 06:57:11.076 / 0.8 s / 0 | 06:59:50.806 / 0.6 s / 0 |
+
+Desktop took **160.8 seconds** and phone took **158.7 seconds**, with 14 clicks each before the independent API check. Rider 5 was seated at 12 JNY in **43.0 s** on desktop and **41.0 s** on phone after pressing replay. Funding both types of test tokens took about 12.1 s and 10.6 s, respectively. Friendbot requests covered 6.3 s and 5.0 s of that time. The four pledges took about 19.7 s and 21.9 s, including the transition into the trip.
+
+The longest step was waiting for the real Testnet deadline. The action card shows the settlement countdown and then a ledger confirmation message. During other waits, the page showed wallet funding, trip opening, pledge 1 through 4, Locking, Taking back, Settling, Claiming, or Returning pledge as applicable. Reloading and opening a second tab kept the selected wallet and seat. A separate test reloaded during setup and confirmed that the landing link does not start another trip.
+
+All 22 checked hashes resolved on Stellar Expert Testnet. Both second claims were rejected with contract error 15 and the rider balance stayed at 88 JNY. Both seeded full refunds went back to the original rider. [Desktop join](https://stellar.expert/explorer/testnet/tx/1e27da0bda4bdc24ea4ce9dd9f97bce3300e3d64563c712c598de214b756bfe3) [Phone join](https://stellar.expert/explorer/testnet/tx/de1dba11aadd7d369bb96427876d052078183d1a01aef3b3838b2531c321690f) [Desktop full refund](https://stellar.expert/explorer/testnet/tx/de156a31117961e63cb991d969a4c330b221e37a2d6ee2dc05c62b35bbf78ea2) [Phone full refund](https://stellar.expert/explorer/testnet/tx/dcce1bf6b992b72298bd3223e8601a365294765ba6c65a44916da4c84e62a4e3)
+
+- **Pass.** The signed-out public board displayed trips 26, 27, and 29. The open seed closes January 19, 2027 at 07:32 WAT. Eight contract instance and seed storage entries each had over 1.29 million ledgers left, above the approximately 1.07 million required through January 15 at two seconds per ledger.
+- **Pass.** Two concurrent fresh profiles got separate wallets and trips 50 and 51. The rate-limit test simulated 28 Friendbot HTTP 429 responses. The app showed automatic retry progress and a clear Retry action after 11.8 s. After lifting the simulated limit, Retry opened a real trip in 38.7 s.
+- **Pass.** A fresh Windows GitHub clone of `71d2bfb` took 4.7 s. `npm.cmd install` added 495 packages in 3m 03s. `npm.cmd run demo` finished in 5m 32s. Driver payments and rider refunds were 60/24 JNY on trip 38, 0/52 JNY on trip 40, and 30/12 JNY on trip 42. `cargo test` took 6m 04s with a cold build and passed all 16 tests.
+- **Pass.** `npm test` reported 92 passed and the opt-in Testnet test skipped. The same Testnet demo ran directly in the clean clone. `npm run typecheck`, `npm run build`, and `cargo test` passed. No secret patterns matched in Git history, tracked source, or the web bundle. CI passed. [GitHub Actions](https://github.com/ELLA0VICTOR/jitney/actions/runs/50994284756)
+- **Pass.** The README opens with the live URL and exact button names, identifies both tokens as Testnet-only with no real value, and links the MIT license and the actual build and deployment tooling. Freighter signing and its wrong-network prompt were not verified because the isolated browser had no installed extension. The README marks it optional.
+
+Fixes merged from `judge-audit`
+
+- `555ea68` made wallet funding and the four pledges visible, shortened the demo window, and preserved the selected demo wallet. `0028b54` let all fee-funding requests finish before offering Retry.
+- `15a8b1a` showed projected rider change and restored the original-rider refund action on the seeded unfunded trip. `66c3141` refreshed the three seeds and extended the open seed through January 15.
+- `77bc3d7` exposed the root build command. `00913c4` rebuilt the README around the judge instructions. `39471d4` removed the manual-signing prompt for automatic demo wallet signing.
+- `b80a420` added the settlement countdown beside the rider action. `8837118` stopped an in-progress replay from starting again on reload.
+- `71d2bfb` added the timed browser audit. `466f7ca` added the HTTP 429 recovery scenario. [Audit script](apps/web/scripts/judge-audit.mjs)
