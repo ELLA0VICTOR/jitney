@@ -5,6 +5,7 @@ import { Button, amount } from "./components";
 import { countdown } from "./format";
 import { Icon, type IconName } from "./icon";
 import { getTrip, ledgerNow, tokenId, writeTrip, type TripSnapshot } from "./network";
+import { RefundDemo } from "./refund-demo";
 import { ErrorLine, useAction } from "./ui";
 import { useWallets, type DemoName } from "./wallets";
 
@@ -139,6 +140,10 @@ export function Home() {
         <button className="btn btn-sm" type="button" onClick={replay} disabled={action.busy}>
           {action.busy ? "Setting up..." : "Try it"}<Icon name="arrow" size={15} />
         </button>
+      </article>}
+      {filter !== "Finished" && <article className="tcard try">
+        <div className="tt"><div><b>Try a full refund</b><small>Your own Testnet trip</small></div></div>
+        <RefundDemo />
       </article>}
       {cards.map((snapshot) => <TripCard key={snapshot.trip.id.toString()} snapshot={snapshot} />)}
     </div>

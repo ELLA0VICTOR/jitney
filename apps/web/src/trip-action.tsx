@@ -7,6 +7,7 @@ import { clockTime, jny, parseJny } from "./format";
 import { Icon } from "./icon";
 import { unit } from "./landing-example";
 import { writeTrip, type TransactionNotice, type TripEvent, type TripSnapshot } from "./network";
+import { RefundDemo } from "./refund-demo";
 import { TxLink } from "./trip-events";
 import { AmountInput, ErrorLine, TimeRemaining, useAction } from "./ui";
 import { useWallets } from "./wallets";
@@ -42,9 +43,9 @@ function Transaction({ hash, prefix = "Transaction" }: { hash?: string; prefix?:
   return hash ? <p className="tx">{prefix} <TxLink hash={hash} /></p> : null;
 }
 
-export function TripAction({ snapshot, mine, isUnfundedDemo, demoRefund, caps, capStart, phase, events, refresh, selectedCharge, share, timestamp }: {
+export function TripAction({ snapshot, mine, isUnfundedDemo, caps, capStart, phase, events, refresh, selectedCharge, share, timestamp }: {
   snapshot: TripSnapshot; mine?: Pledge; caps: bigint[]; capStart?: string;
-  isUnfundedDemo: boolean; demoRefund?: Pledge;
+  isUnfundedDemo: boolean;
   phase: "open" | "closing" | "settled"; events?: TripEvent[]; refresh: () => Promise<void>; selectedCharge: bigint;
   share: () => void; timestamp: number;
 }) {
@@ -55,7 +56,6 @@ export function TripAction({ snapshot, mine, isUnfundedDemo, demoRefund, caps, c
   const [capInput, setCapInput] = useState(() => capStart ?? amount(ceilShare(trip.quote, trip.capacity)));
   const [receipts, setReceipts] = useState<Partial<Record<Kind, { hash: string; rider: string }>>>({});
   const [at, setAt] = useState<{ kind: Kind; address: string }>();
-  const [demoClaimed, setDemoClaimed] = useState<bigint>();
   const lockAt = Number(trip.lock_time);
   const closeAt = Number(trip.deadline);
   const cap = parseJny(capInput);
@@ -93,7 +93,6 @@ export function TripAction({ snapshot, mine, isUnfundedDemo, demoRefund, caps, c
     tx("claimed", async (notice) => {
       const signer = await wallets.activeSigner(notice);
       await writeTrip(signer, "claim", { trip_id: trip.id, rider: pledge.rider }, "Claiming", notice);
-      if (pledge.rider !== wallets.address) setDemoClaimed(pledge.refund);
     });
   }
 
@@ -162,16 +161,7 @@ export function TripAction({ snapshot, mine, isUnfundedDemo, demoRefund, caps, c
       })}>{label("Settle the trip", "Settling...")}</Button>
     </>;
   } else if (isUnfundedDemo && !mine) {
-    content = <>
-      <h2>{demoClaimed === undefined ? "Full refunds" : `Returned ${jny(demoClaimed)} to the rider`}</h2>
-      {demoClaimed !== undefined && <Transaction hash={receipts.claimed?.hash} />}
-      {demoRefund ? <>
-        <p className="lead">The trip did not fill. You can return the full {jny(demoRefund.refund)} pledge to its original rider.</p>
-        <Button wide disabled={action.busy} onClick={() => claim(demoRefund)}>
-          {label("Return full pledge", "Returning pledge…")}
-        </Button>
-      </> : <p className="lead compact">All pledges have been returned. Open Receipts to see the transfers.</p>}
-    </>;
+    content = <><h2>Full refunds</h2><p className="lead">This example did not fill. Try the refund with your own demo wallet.</p><RefundDemo /></>;
   } else if (!mine) {
     content = <><h2>{trip.seated ? "Settled" : "Not funded"}</h2><p className="lead compact">{wallets.active} didn't pledge on this trip.</p></>;
   } else if (!mine.refund) {

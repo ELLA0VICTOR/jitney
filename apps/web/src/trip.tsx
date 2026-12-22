@@ -59,11 +59,8 @@ function TripPage({ id, initialCap }: { id: bigint; initialCap?: string }) {
   const waiting = active.length - seated.length;
   const mine = active.find((pledge) => pledge.rider === wallets.address);
   const isUnfundedDemo = settled && !trip.seated && trip.id.toString() === exampleUnfunded;
-  const demoRefund = isUnfundedDemo && !mine
-    ? active.find((pledge) => !pledge.claimed && pledge.refund > 0n)
-    : undefined;
   const closeAt = Number(trip.deadline);
-  const actionAvailable = !settled || !!demoRefund || (!!mine && mine.refund > 0n && !mine.claimed);
+  const actionAvailable = !settled || isUnfundedDemo || (!!mine && mine.refund > 0n && !mine.claimed);
   const share = () => void copy(new URL(`/t/${id}`, location.origin).href, "Trip link copied");
   const names = new Map<string, string>(demoNames.map((name) => [wallets.demoAddress(name), name]));
   for (const pledge of rows) {
@@ -118,7 +115,7 @@ function TripPage({ id, initialCap }: { id: bigint; initialCap?: string }) {
           </div>
           <Hint className="note">{insight}</Hint>
         </section>
-        <TripAction snapshot={snapshot} mine={mine} isUnfundedDemo={isUnfundedDemo} demoRefund={demoRefund} caps={caps} capStart={initialCap} phase={phase} events={history.events}
+        <TripAction snapshot={snapshot} mine={mine} isUnfundedDemo={isUnfundedDemo} caps={caps} capStart={initialCap} phase={phase} events={history.events}
           refresh={refresh} selectedCharge={mine ? charged.get(mine.order) ?? 0n : 0n} share={share} timestamp={timestamp} />
       </div>
       <div className="stack">

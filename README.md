@@ -11,11 +11,11 @@
 3. Press **Take my money back**, then **Lock 12 JNY** again. Watch **Settlement opens in**. When the countdown finishes, press **Settle the trip**.
 4. Open the **Rider 5** wallet menu in the top right and select **Rider 1**. Press **Claim 8 JNY**, then **Try claiming again**. The first claim returns 8 JNY. The second shows **Already claimed** and the balance stays the same.
 5. Open **Receipts** and select any transaction link to see it on Stellar Expert Testnet.
-6. Go back to **Trips**, open **[Unfunded demo](https://jitney-opal.vercel.app/t/29)**, and press **Return full pledge**. The original rider gets their full pledge back. This is a shared example. Once all seed refunds have been returned, **Receipts** shows the original transfers.
+6. Go back to **Trips** and press **Try a full refund**. Jitney opens **Your refund trip** as **Rider 1** and locks 8 JNY for you. When **Settlement opens in** reaches zero, press **Settle the trip**, then **Claim 8 JNY**. All 8 JNY come back. Open **Receipts** to verify the transfer.
 
 You can reload the trip or open its link in another tab in the same browser. Your demo wallets and confirmed pledges are still there.
 
-[Open sample trip](https://jitney-opal.vercel.app/t/26) · [Settled sample](https://jitney-opal.vercel.app/t/27)
+[Open sample trip](https://jitney-opal.vercel.app/t/26) · [Settled sample](https://jitney-opal.vercel.app/t/27) · [Shared unfunded example](https://jitney-opal.vercel.app/t/29)
 
 [Browser screenshots](docs/screens) · [Testnet evidence](#testnet-evidence) · [Run it locally](#run-it-locally) · [License](#license)
 

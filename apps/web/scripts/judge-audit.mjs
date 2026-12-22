@@ -20,6 +20,7 @@ const state = (page, value) => page.locator(`[data-action-state="${value}"]`);
 const visible = (locator, timeout = 45_000) => locator.first().waitFor({ timeout });
 const getTrip = (id, method) => testnet.read(null, config.jitney.id, method, testnet.tripId(id));
 const balance = (address) => testnet.read(null, config.token.id, "balance", testnet.address(address));
+const refundButton = (page) => button(page, "Try a full refund");
 
 async function profile(viewport = desktop) {
   const context = await browser.newContext({ viewport, reducedMotion: "reduce" });
@@ -184,36 +185,71 @@ async function judge(device, viewport) {
       await page.bringToFront();
       return links;
     });
-    let unfundedHash;
+    let refundLinks = [];
+    let refundId;
+    let refundTime;
     if (!modes.has("--replay-only")) {
-      await step("Open the unfunded seed and return the full pledge", async () => {
+      const refundStart = Date.now();
+      await step("Open Trips and set up your refund trip", async () => {
         const nav = page.locator(viewport.width < 900 ? ".tabbar" : ".nav");
         await click(nav.getByRole("link", { name: /^Trips/ }));
-        await click(page.locator(".tgrid").getByRole("link", { name: /Unfunded demo/ }));
-        const id = tripId(page);
-        assert.equal(String(id), String(config.seeded.unfunded));
-        const before = await getTrip(id, "get_pledges");
-        const beneficiary = before.find((pledge) => pledge.active && !pledge.claimed && pledge.refund > 0n);
-        assert.ok(beneficiary);
+        await click(refundButton(page));
+        await visible(page.getByRole("heading", { name: "Your refund trip", exact: true }), 120_000);
+        assert.equal(await page.locator(".wal-btn b").textContent(), "Rider 1");
+        refundId = tripId(page);
+        assert.notEqual(String(refundId), String(config.seeded.unfunded));
+        assert.equal(await page.locator(".filled b").textContent(), "0 of 5");
+      });
+      await step("Reload your refund trip and reopen it in a second tab", async () => {
+        const second = await context.newPage();
+        await second.goto(url + "/app");
+        await click(refundButton(second));
+        await visible(second.getByRole("heading", { name: "Your refund trip", exact: true }));
+        assert.equal(tripId(second), refundId);
+        await second.close();
+        await page.bringToFront();
+        await page.reload({ waitUntil: "domcontentloaded" });
+        await visible(page.getByRole("heading", { name: "Your refund trip", exact: true }));
+        assert.equal(tripId(page), refundId);
+        assert.equal(await page.locator(".wal-btn b").textContent(), "Rider 1");
+      });
+      await step("Wait for and settle your refund trip", async () => {
+        await visible(state(page, "closing").locator("button:not(:disabled)"), 90_000);
+        await click(button(page, "Settle the trip"));
+        await visible(state(page, "claim"));
+      });
+      await step("Claim the full 8 JNY and check the refund receipt", async () => {
+        const before = await getTrip(refundId, "get_pledges");
+        assert.equal(before.length, 2);
+        const [beneficiary] = before;
+        assert.equal(beneficiary.cap, testnet.jny(8));
+        assert.equal(beneficiary.refund, beneficiary.cap);
         const beforeBalance = await balance(beneficiary.rider);
-        await click(button(page, "Return full pledge"));
-        await visible(act(page).getByRole("heading", { name: /Returned .* JNY to the rider/ }));
-        unfundedHash = await act(page).locator(".tx a.ext").getAttribute("href");
-        const after = await getTrip(id, "get_pledges");
+        await click(button(page, "Claim 8 JNY"));
+        await visible(state(page, "claimed").locator(".tx a.ext"));
+        const after = await getTrip(refundId, "get_pledges");
         const returned = after.filter((pledge, index) => pledge.claimed && !before[index].claimed);
         assert.equal(returned.length, 1);
         assert.equal(returned[0].rider, beneficiary.rider);
         assert.equal(returned[0].refund, returned[0].cap);
         assert.equal(await balance(beneficiary.rider) - beforeBalance, beneficiary.cap);
       });
+      refundTime = (Date.now() - refundStart) / 1000;
+      refundLinks = await step("Open Receipts for your refund trip", async () => {
+        await click(page.locator(".head-a").getByRole("link", { name: "Receipts", exact: true }));
+        await visible(page.locator(".receipt-table tbody tr"));
+        const links = await page.locator(".receipt-table a.ext").evaluateAll((items) => items.map((item) => item.href));
+        assert.equal(links.length, 5);
+        return links;
+      });
     }
     const time = (Date.now() - total) / 1000;
     const explorer = await step("Verify every displayed receipt hash independently", () => Promise.all(
-      [...new Set([...receiptLinks, unfundedHash].filter(Boolean))].map(requireExplorer),
+      [...new Set([...receiptLinks, ...refundLinks])].map(requireExplorer),
     ));
     assert.deepEqual(errors, []);
     console.log("RESULT", JSON.stringify({
-      device, id: String(id), time, toSeat, clicks, friendbotSeconds: (friendbotEnd - friendbotStart) / 1000,
+      device, id: String(id), refundId: refundId?.toString(), refundTime, time, toSeat, clicks, friendbotSeconds: (friendbotEnd - friendbotStart) / 1000,
       log, progress: Object.fromEntries(progress), explorer,
     }));
   } finally {
@@ -222,7 +258,7 @@ async function judge(device, viewport) {
   }
 }
 
-async function fundingFailure() {
+async function fundingFailure(refund = false) {
   const { context, page } = await profile();
   const start = Date.now();
   let blocked = 0;
@@ -233,8 +269,8 @@ async function fundingFailure() {
     return request.fulfill({ status: 429, headers: { "Access-Control-Allow-Origin": "*" }, body: "Audit simulated rate limit" });
   });
   try {
-    await page.goto(url);
-    await page.locator(".hero").getByRole("link", { name: "Replay the fifth rider", exact: true }).click();
+    await page.goto(url + (refund ? "/app" : ""));
+    await (refund ? refundButton(page) : page.locator(".hero").getByRole("link", { name: "Replay the fifth rider", exact: true })).click();
     await visible(page.getByRole("status").filter({ hasText: "Retrying wallet funding" }));
     await visible(page.getByRole("alert").filter({ hasText: "Select Retry" }));
     assert.ok(blocked > 7, `Expected actual automatic retries, saw ${blocked} requests`);
@@ -242,12 +278,12 @@ async function fundingFailure() {
     rateLimited = false;
     await button(page, "Retry").click();
     try {
-      await page.waitForURL(/\/t\/\d+\?cap=12$/, { timeout: 120_000 });
+      await page.waitForURL(refund ? /\/t\/\d+$/ : /\/t\/\d+\?cap=12$/, { timeout: 120_000 });
     } catch (error) {
       const diagnostic = await page.locator("[role=alert], .note[role=status]").allTextContents();
       throw new Error(`Retry did not open a trip. ${diagnostic.join(" ")}`, { cause: error });
     }
-    await visible(state(page, "join"));
+    await visible(state(page, refund ? "joined" : "join"));
     console.log("FRIENDBOT", new Date().toISOString(), "PASS", JSON.stringify({
       blocked, failureSeconds: (failureAt - start) / 1000, recoverySeconds: (Date.now() - failureAt) / 1000,
     }));
@@ -256,12 +292,15 @@ async function fundingFailure() {
   }
 }
 
-async function parallelReplay() {
+async function parallelReplay(refund = false) {
   const profiles = await Promise.all([profile(), profile(phone)]);
   try {
     const outcomes = await Promise.all(profiles.map(async ({ page }) => {
-      await page.goto(url);
-      await replay(page, (locator) => locator.click());
+      await page.goto(url + (refund ? "/app" : ""));
+      if (refund) {
+        await refundButton(page).click();
+        await visible(page.getByRole("heading", { name: "Your refund trip", exact: true }), 120_000);
+      } else await replay(page, (locator) => locator.click());
       return { id: tripId(page).toString(), wallet: await page.locator(".wal-btn .mono").textContent() };
     }));
     assert.notEqual(outcomes[0].id, outcomes[1].id);
@@ -294,7 +333,9 @@ async function reloadDuringSetup() {
 
 try {
   if (modes.has("--friendbot")) await fundingFailure();
+  else if (modes.has("--refund-friendbot")) await fundingFailure(true);
   else if (modes.has("--parallel")) await parallelReplay();
+  else if (modes.has("--parallel-refund")) await parallelReplay(true);
   else if (modes.has("--reload-setup")) await reloadDuringSetup();
   else {
     if (!modes.has("--phone-only")) await judge("desktop", desktop);
