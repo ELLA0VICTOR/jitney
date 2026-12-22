@@ -3,7 +3,10 @@
  * companies are invented, and the app marks each one "Sample question, opened by us".
  */
 
-/** `buyers` is what each person backs, by answer number. `added` answers come from the first buyers. */
+/**
+ * `buyers` is what each person backs, by answer number. `added` answers come from the first buyers,
+ * and each one buys a ticket. `raise` is what the creator adds to the prize at the end.
+ */
 export const SAMPLES = [
   {
     id: "cart", state: "open", creator: "Kettle & Kerb", kind: "Places", photo: "cart",
@@ -89,7 +92,7 @@ export const SAMPLES = [
   },
   {
     id: "port", state: "open", creator: "Loom & Ladder", kind: "Business", photo: "port",
-    prize: 100, ticket: 10,
+    prize: 100, ticket: 10, raise: 30,
     question: "Which port should we ship through next year?",
     about: "We import furniture, about forty containers a year. Our contract ends in March, and delays cost us more than the fees do.",
     answers: [

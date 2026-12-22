@@ -379,6 +379,20 @@
       "ledger": 6387013,
       "feeXlm": "0.00",
       "explorer": "https://stellar.expert/explorer/testnet/tx/9532c8c537335c228f42b2239c8c71864906cb5862047944178a9fb1b6781c34"
+    },
+    {
+      "label": "give a sample account test XLM",
+      "hash": "6d70fda23324db507e87d27c9d9d8be1fe38c8594cc4f7bd1f678732da52b8bc",
+      "ledger": 6387229,
+      "feeXlm": "0.00",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/6d70fda23324db507e87d27c9d9d8be1fe38c8594cc4f7bd1f678732da52b8bc"
+    },
+    {
+      "label": "port: add to the prize",
+      "hash": "4b9d910f23cd4eb4a1bfdab636b3b7e5a42390ab882f785d0b8facb02c8325a9",
+      "ledger": 6387230,
+      "feeXlm": "0.02",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/4b9d910f23cd4eb4a1bfdab636b3b7e5a42390ab882f785d0b8facb02c8325a9"
     }
   ]
 }

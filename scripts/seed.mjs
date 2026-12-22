@@ -104,6 +104,7 @@ async function play(world, question) {
     await round.contract.send(team, "agree", { answer: index }, `${id}: a team agrees to be listed`, evidence);
   }
   for (const [index, buyer] of people.entries()) await back(round, buyer, buyers[index]);
+  if (rest.raise) await round.contract.send(creator, "raise", { more: BigInt(rest.raise) * UNIT }, `${id}: add to the prize`, evidence);
   if (state === "picked") await pick(round, picks);
   if (state === "refunded") await cancel(round, creator);
   if (state === "picked" || state === "refunded") await finish(round, creator);
