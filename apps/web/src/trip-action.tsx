@@ -64,8 +64,10 @@ export function TripAction({ snapshot, mine, isUnfundedDemo, demoRefund, caps, c
   const error = activeAction && action.error
     ? action.errorCode === 15 && activeAction === "claimed" ? alreadyClaimed : action.error
     : "";
-  const label = (name: string, busy: string) => !action.busy ? name
-    : action.phase === "signing" ? "Confirm in your wallet..." : busy;
+  const label = (name: string, busy: string) => {
+    if (!action.busy) return name;
+    return action.phase === "signing" && wallets.active === "Connected wallet" ? "Confirm in your wallet..." : busy;
+  };
 
   function tx(kind: Kind, work: (notice: TransactionNotice) => Promise<unknown>) {
     setAt({ kind, address: wallets.address });

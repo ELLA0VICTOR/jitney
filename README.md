@@ -8,7 +8,7 @@
 
 1. On the [landing page](https://jitney-opal.vercel.app/), press **Replay the fifth rider**. You can also open [Trips](https://jitney-opal.vercel.app/app) and press **Try it** in **Try the fifth rider**. Jitney funds the demo wallets and adds four pledges while you watch the progress.
 2. Jitney opens **The fifth rider** as **Rider 5**. Press **Lock 12 JNY**. The price falls from 20 to 12 JNY and all five seats fill. Under **Riders**, the first three show **8 JNY back if settled now**.
-3. Press **Take my money back**, then **Lock 12 JNY** again. Watch **Closes in**. When the countdown finishes, press **Settle the trip**.
+3. Press **Take my money back**, then **Lock 12 JNY** again. Watch **Settlement opens in**. When the countdown finishes, press **Settle the trip**.
 4. Open the **Rider 5** wallet menu in the top right and select **Rider 1**. Press **Claim 8 JNY**, then **Try claiming again**. The first claim returns 8 JNY. The second shows **Already claimed** and the balance stays the same.
 5. Open **Receipts** and select any transaction link to see it on Stellar Expert Testnet.
 6. Go back to **Trips**, open **[Unfunded demo](https://jitney-opal.vercel.app/t/29)**, and press **Return full pledge**. The original rider gets their full pledge back. This is a shared example. Once all seed refunds have been returned, **Receipts** shows the original transfers.
